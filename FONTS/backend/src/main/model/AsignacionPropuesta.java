@@ -20,7 +20,7 @@ public class AsignacionPropuesta {
         }
         this.mision = mision;
         // copia propia: si quien la creó la modifica después, la propuesta no cambia
-        this.asignacion = new EnumMap<>(TRol.class);
+        this.asignacion = new TreeMap<>();
         for (Map.Entry<TRol, List<Secuaz>> e : asignacion.entrySet()) {
             this.asignacion.put(e.getKey(), Collections.unmodifiableList(new ArrayList<>(e.getValue())));
         }

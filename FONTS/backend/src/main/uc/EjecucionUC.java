@@ -185,7 +185,7 @@ public class EjecucionUC {
         if (asignacion == null) {
             throw new IllegalArgumentException("La asignacion no puede ser nula");
         }
-        Map<TRol, List<Secuaz>> resultado = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> resultado = new TreeMap<>();
         for (Map.Entry<String, List<Integer>> e : asignacion.entrySet()) {
             TRol rol = convertirRol(e.getKey());
             if (resultado.containsKey(rol)) {

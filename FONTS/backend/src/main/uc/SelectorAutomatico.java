@@ -321,7 +321,7 @@ public class SelectorAutomatico {
     private static Map<Mision, Map<TRol, List<Secuaz>>> assignarEquips(List<Mision> escollides, List<Secuaz> lliures) {
         //agrupem els lliures per rol UNA sola vegada, en una cua per rol (mantenint l'ordre original dins de cada rol)
         //aixi agafar el seguent secuaz d'un rol es poll(), O(1), en lloc de recorrer i esborrar d'una llista (O(s))
-        Map<TRol, Deque<Secuaz>> perRol = new EnumMap<>(TRol.class);
+        Map<TRol, Deque<Secuaz>> perRol = new TreeMap<>();
         for (Secuaz s : lliures) {
             perRol.computeIfAbsent(s.getEspecialidad(), r -> new ArrayDeque<>()).add(s);
         }
@@ -329,7 +329,7 @@ public class SelectorAutomatico {
 
         // primera passada: els encaixos (cada secuaz al puesto de la seva especialitat)
         for (Mision mision : escollides) {
-            Map<TRol, List<Secuaz>> equip = new EnumMap<>(TRol.class); //creo un mapa que determinara QUI ocupara la posició de cada rol (EnumMap per a que segueixi el mateix ordre en diferents execucions, el hashmap no fa aixo)
+            Map<TRol, List<Secuaz>> equip = new TreeMap<>(); //creo un mapa que determinara QUI ocupara la posició de cada rol (TreeMap per a que segueixi el mateix ordre en diferents execucions, el de TRol.compareTo, el hashmap no fa aixo)
             for (PlantillaRol pr : mision.getPlantillasRol()) { //recorro tota la plantilla que necessitare a la missio i assigno
                 List<Secuaz> assignats = new ArrayList<>();
                 Deque<Secuaz> cua = perRol.get(pr.getRol()); //la cua dels secuaços lliures d'aquell rol (null si no n'hi ha cap)

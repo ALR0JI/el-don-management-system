@@ -1,12 +1,17 @@
 Clases del modelo y enumerados (paquete main.model).
 
+Asalto.java                Rol de asalto (subclase de TRol)
 AsignacionPropuesta.java   Mision de una propuesta automatica con su equipo
 Azar.java                  Generador aleatorio compartido, con semilla
 Candidato.java             Candidato del mercado de secuaces
+Cerrajero.java             Rol de cerrajero (subclase de TRol)
+Conductor.java             Rol de conductor (subclase de TRol)
 Don.java                   El Don, con su caja y sus movimientos
 Ejecucion.java             Ejecucion de una mision
+Hacker.java                Rol de hacker (subclase de TRol)
 Mision.java                Mision con su plantilla y sus prerrequisitos
 MovimientoCaja.java        Movimiento de la caja del Don
+Negociador.java            Rol de negociador (subclase de TRol)
 Objeto.java                Objeto del mercado negro
 Participacion.java         Participacion de un secuaz en una ejecucion
 PlantillaRol.java          Rol y cantidad que pide una mision
@@ -21,5 +26,5 @@ TEstado.java               Enumerado de estados de una mision
 TEstadoSec.java            Enumerado de estados de un secuaz
 TMovimiento.java           Enumerado de tipos de movimiento
 TResultado.java            Enumerado de resultados de una ejecucion
-TRol.java                  Enumerado de roles
+TRol.java                  Clase abstracta de roles
 TUso.java                  Enumerado de usos de un objeto

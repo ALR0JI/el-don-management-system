@@ -1,57 +1,78 @@
 package main.model;
 
+import java.util.List;
+
 /**
  * @author Alejandro
+ *
+ * TRol es una clase y no una interfaz para poder redefinir las funciones entre otros
  */
-public enum TRol {
-    CONDUCTOR (15, 1500, 10),
-    ASALTO (20, 2000, 30),
-    HACKER (3, 300, 5),
-    CERRAJERO (5, 500, 15),
-    NEGOCIADOR (10, 1000, 10);
+public abstract class TRol implements Comparable<TRol> {
+    public static final TRol CONDUCTOR = new Conductor();
+    public static final TRol ASALTO = new Asalto();
+    public static final TRol HACKER = new Hacker();
+    public static final TRol CERRAJERO = new Cerrajero();
+    public static final TRol NEGOCIADOR = new Negociador();
 
-    private final double comision;
-    private final long fianzaBase;
-    private final double probMuerte;
+    private static final List<TRol> VALORES = List.of(CONDUCTOR, ASALTO, HACKER, CERRAJERO, NEGOCIADOR);
 
-    private TRol (double comision, long fianzaBase, double probMuerte) {
-        if (comision < 0 || comision > 100) {
-            throw new IllegalArgumentException("La comision debe ser un valor entre 0 y 100");
-        }
-        if (probMuerte < 0 || probMuerte > 100) {
-            throw new IllegalArgumentException("La probabilidad de muerte debe ser un valor entre 0 y 100");
-        }
-        if (fianzaBase <= 0) {
-            throw new IllegalArgumentException("La fianza base debe ser mayor que 0");
-        }
+    TRol() {}
 
-        this.comision = comision;
-        this.fianzaBase = fianzaBase;
-        this.probMuerte = probMuerte;
+    public abstract String name();
+
+    public abstract int getOrden();
+
+    public abstract double getComision();
+
+    public abstract long getFianzaBase();
+
+    public abstract double getProbMuerte();
+
+    public static TRol[] values() {
+        return VALORES.toArray(new TRol[0]);
     }
 
-    public double getComision() {
-        return comision;
-    }
-
-    public long getFianzaBase() {
-        return fianzaBase;
-    }
-
-    public double getProbMuerte() {
-        return probMuerte;
+    public static TRol valueOf(String nombre) {
+        if (nombre == null) {
+            throw new IllegalArgumentException("El nombre del rol no puede ser nulo");
+        }
+        for (TRol rol : VALORES) {
+            if (rol.name().equals(nombre)) return rol;
+        }
+        throw new IllegalArgumentException("No existe el rol " + nombre);
     }
 
     public double getProbDetencion() {
-        return 100 - probMuerte;
+        return 100 - getProbMuerte();
     }
 
     public boolean esConductor() {
-        return this == CONDUCTOR;
+        return false;
     }
 
     public TConsecuencia decidirConsecuencia(double tirada) {
-        if (tirada < probMuerte) return TConsecuencia.MUERTO;
+        if (tirada < getProbMuerte()) return TConsecuencia.MUERTO;
         else return TConsecuencia.DETENIDO;
+    }
+
+    // Redefinicion de las funciones (propias de Java y del Comparable)
+    @Override
+    public final int compareTo(TRol otro) {
+        return Integer.compare(getOrden(), otro.getOrden());
+    }
+
+    @Override
+    public final boolean equals(Object o) {
+        return this == o;
+    }
+
+    @Override
+    public final int hashCode() {
+        return getOrden();
+    }
+
+    @Override
+    public String toString() {
+        return name();
     }
 }

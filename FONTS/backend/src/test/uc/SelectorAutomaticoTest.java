@@ -57,7 +57,7 @@ public class SelectorAutomaticoTest {
 
 
     private static Mision mision(String nombre, long botin, double probFracaso, Object... plantilla) {
-        Map<TRol,Integer> map = new EnumMap<>(TRol.class);
+        Map<TRol,Integer> map = new TreeMap<>();
         for (int i = 0; i < plantilla.length; i += 2) map.put((TRol) plantilla[i], (Integer) plantilla[i+1]);
         return new Mision(nombre, "u", botin, probFracaso, null, map);
     }
@@ -135,7 +135,7 @@ public class SelectorAutomaticoTest {
             }
             if (personal > secuaces.size()) continue;
             elegidas.sort((a, b) -> Double.compare(peso(b), peso(a)));
-            Map<TRol, Integer> libres = new EnumMap<>(TRol.class);
+            Map<TRol, Integer> libres = new TreeMap<>();
             for (Secuaz s : secuaces) libres.merge(s.getEspecialidad(), 1, Integer::sum);
             double total = 0;
             for (Mision mi : elegidas) {
@@ -157,7 +157,7 @@ public class SelectorAutomaticoTest {
         List<Mision> misiones = new ArrayList<>();
         int demanda = 0;
         for (int i = 0; i < numMisiones; i++) {
-            Map<TRol, Integer> plantilla = new EnumMap<>(TRol.class);
+            Map<TRol, Integer> plantilla = new TreeMap<>();
             plantilla.put(TRol.CONDUCTOR, 1);
             int extra = 1 + r.nextInt(3);
             for (int j = 0; j < extra; j++) {

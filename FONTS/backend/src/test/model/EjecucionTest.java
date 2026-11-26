@@ -78,9 +78,9 @@ public class EjecucionTest {
     }
 
     // Equipo valido: cada secuaz en el puesto de su especialidad.
-    // EnumMap para que el orden sea siempre CONDUCTOR y luego HACKER (las tiradas dependen de ese orden)
+    // TreeMap para que el orden sea siempre CONDUCTOR y luego HACKER, el de TRol.compareTo (las tiradas dependen de ese orden)
     private Map<TRol, List<Secuaz>> asignacionValida() {
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.CONDUCTOR, List.of(conductor));
         asignacion.put(TRol.HACKER, List.of(hacker));
         return asignacion;
@@ -88,7 +88,7 @@ public class EjecucionTest {
 
     // Equipo con los dos secuaces cambiados de puesto (ninguno en su especialidad)
     private Map<TRol, List<Secuaz>> asignacionIntercambiada() {
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.CONDUCTOR, List.of(hacker));
         asignacion.put(TRol.HACKER, List.of(conductor));
         return asignacion;
@@ -143,7 +143,7 @@ public class EjecucionTest {
     // Comprueba que con 1 encaje de 2 puestos la probabilidad es la mitad de 100 - k
     @Test
     public void testProbabilidadParcial() {
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.CONDUCTOR, List.of(conductor));
         asignacion.put(TRol.HACKER, List.of(asalto));   // el asalto sustituye al hacker
 
@@ -272,7 +272,7 @@ public class EjecucionTest {
     // Comprueba que falta un puesto de la plantilla sin cubrir lanza excepcion
     @Test(expected = IllegalArgumentException.class)
     public void testIniciarPuestoSinCubrirExcepcion() {
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.CONDUCTOR, List.of(conductor));
 
         Ejecucion.iniciar(ID, mision, TEjecucion.MANUAL, HORA_INICIO, asignacion);
@@ -299,7 +299,7 @@ public class EjecucionTest {
     // Comprueba que un mismo secuaz en dos puestos lanza excepcion
     @Test(expected = IllegalArgumentException.class)
     public void testIniciarSecuazRepetidoExcepcion() {
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.CONDUCTOR, List.of(conductor));
         asignacion.put(TRol.HACKER, List.of(conductor));
 
@@ -309,7 +309,7 @@ public class EjecucionTest {
     // Comprueba que un secuaz nulo en el equipo lanza excepcion
     @Test(expected = IllegalArgumentException.class)
     public void testIniciarSecuazNuloExcepcion() {
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.CONDUCTOR, List.of(conductor));
         asignacion.put(TRol.HACKER, Arrays.asList((Secuaz) null));
 
@@ -487,7 +487,7 @@ public class EjecucionTest {
             when(s.esLibre()).thenReturn(true);
             asaltos.add(s);
         }
-        Map<TRol, List<Secuaz>> asignacion = new EnumMap<>(TRol.class);
+        Map<TRol, List<Secuaz>> asignacion = new TreeMap<>();
         asignacion.put(TRol.ASALTO, asaltos);
         tiradas(0.5);
 
