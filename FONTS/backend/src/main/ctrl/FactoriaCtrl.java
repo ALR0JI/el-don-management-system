@@ -44,6 +44,7 @@ public class FactoriaCtrl {
     public CtrlObjeto getCtrlObjeto() {
         if (ctrlObjeto == null) {
             ctrlObjeto = new CtrlObjeto();
+            ctrlObjeto.inicializarObjetos();
         }
         return ctrlObjeto;
     }
