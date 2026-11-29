@@ -108,4 +108,72 @@ public class TRolTest {
         assertEquals(TConsecuencia.DETENIDO, TRol.HACKER.decidirConsecuencia(10));
         assertEquals(TConsecuencia.MUERTO, TRol.CERRAJERO.decidirConsecuencia(10));
     }
+
+    //Comprueba que valueOf devuelve el rol correspondiente a cada nombre.
+    @Test
+    public void testValueOfValido() {
+        assertSame(TRol.CONDUCTOR, TRol.valueOf("CONDUCTOR"));
+        assertSame(TRol.ASALTO, TRol.valueOf("ASALTO"));
+        assertSame(TRol.HACKER, TRol.valueOf("HACKER"));
+        assertSame(TRol.CERRAJERO, TRol.valueOf("CERRAJERO"));
+        assertSame(TRol.NEGOCIADOR, TRol.valueOf("NEGOCIADOR"));
+    }
+
+    //Comprueba que valueOf con un nombre nulo lanza una excepción.
+    @Test(expected = IllegalArgumentException.class)
+    public void testValueOfNulo() {
+        TRol.valueOf(null);
+    }
+
+    //Comprueba que valueOf con un nombre que no existe lanza una excepción.
+    @Test(expected = IllegalArgumentException.class)
+    public void testValueOfInexistente() {
+        TRol.valueOf("ESPIA");
+    }
+
+    //Comprueba que cada rol devuelve su nombre.
+    @Test
+    public void testName() {
+        assertEquals("CONDUCTOR", TRol.CONDUCTOR.name());
+        assertEquals("ASALTO", TRol.ASALTO.name());
+        assertEquals("HACKER", TRol.HACKER.name());
+        assertEquals("CERRAJERO", TRol.CERRAJERO.name());
+        assertEquals("NEGOCIADOR", TRol.NEGOCIADOR.name());
+    }
+
+    //Comprueba que toString devuelve el nombre del rol.
+    @Test
+    public void testToString() {
+        assertEquals("CONDUCTOR", TRol.CONDUCTOR.toString());
+    }
+
+    //Comprueba que values devuelve los roles en el orden esperado.
+    @Test
+    public void testValuesOrden() {
+        TRol[] esperado = {TRol.CONDUCTOR, TRol.ASALTO, TRol.HACKER, TRol.CERRAJERO, TRol.NEGOCIADOR};
+        assertArrayEquals(esperado, TRol.values());
+    }
+
+    //Comprueba que compareTo ordena los roles según su orden.
+    @Test
+    public void testCompareTo() {
+        assertTrue(TRol.CONDUCTOR.compareTo(TRol.ASALTO) < 0);
+        assertTrue(TRol.NEGOCIADOR.compareTo(TRol.HACKER) > 0);
+        assertEquals(0, TRol.CERRAJERO.compareTo(TRol.CERRAJERO));
+    }
+
+    //Comprueba que un rol solo es igual a sí mismo.
+    @Test
+    public void testEquals() {
+        assertTrue(TRol.HACKER.equals(TRol.HACKER));
+        assertFalse(TRol.HACKER.equals(TRol.CERRAJERO));
+        assertFalse(TRol.HACKER.equals(null));
+    }
+
+    //Comprueba que hashCode devuelve el orden del rol.
+    //Hacker: orden 2
+    @Test
+    public void testHashCode() {
+        assertEquals(2, TRol.HACKER.hashCode());
+    }
 }
