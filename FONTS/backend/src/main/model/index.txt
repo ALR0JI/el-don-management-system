@@ -9,6 +9,7 @@ Conductor.java             Rol de conductor (subclase de TRol)
 Don.java                   El Don, con su caja y sus movimientos
 Ejecucion.java             Ejecucion de una mision
 Hacker.java                Rol de hacker (subclase de TRol)
+MercadoNegro.java          Calculo del coste y compra de objetos del mercado negro
 Mision.java                Mision con su plantilla y sus prerrequisitos
 MovimientoCaja.java        Movimiento de la caja del Don
 Negociador.java            Rol de negociador (subclase de TRol)

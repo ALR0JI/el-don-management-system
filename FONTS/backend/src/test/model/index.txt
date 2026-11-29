@@ -5,6 +5,7 @@ AzarTest.java
 CandidatoTest.java
 DonTest.java
 EjecucionTest.java
+MercadoNegroTest.java
 MisionTest.java
 MovimientoCajaTest.java
 ObjetoTest.java

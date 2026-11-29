@@ -3,7 +3,7 @@ Controladores de caso de uso y algoritmos (paquete main.uc).
 CtrlDominio.java          Controlador de dominio: unica comunicacion con presentacion, llama a los UC
 DatosUC.java              Importacion de secuaces y misiones
 EjecucionUC.java          Ejecucion manual y ronda automatica
-MercadoNegroUC.java       Mercado negro, pendiente de la segunda entrega
+MercadoNegroUC.java       Consulta y compra de objetos del mercado negro
 MisionesUC.java           Gestion de misiones
 PlanificacionUC.java      Planificacion de golpes
 Planificador.java         Algoritmo de planificacion (Kahn con cola de prioridad)
