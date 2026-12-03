@@ -49,17 +49,16 @@ public class DatosUC {
                 continue;
             }
 
-            // Se cogen todas las palabras menos la ultima, que es el rol, así que el nombre puede tener una o varias palabras
-            String nombre = String.join(" ", Arrays.copyOf(palabras, palabras.length - 1));
-            String textoRol = palabras[palabras.length - 1]; // Entrega 2: permitir añadir apodo
-
-            TRol rol;
-            try {
-                rol = StringToTRol(textoRol);
-                filas.add(new String[] {nombre, rol.name()});
-            } catch (IllegalArgumentException e) {                      // Si hay una excepcion se recoge para meterla en avisos
+            // El rol separa el nombre del apodo opcional
+            int posRol = buscarRol(palabras);
+            if (posRol < 0) {
                 avisos.add("Linea " + numLinea + ": rol invalido");
+                continue;
             }
+
+            String nombre = String.join(" ", Arrays.copyOfRange(palabras, 0, posRol));
+            String apodo = String.join(" ", Arrays.copyOfRange(palabras, posRol + 1, palabras.length));
+            filas.add(new String[] {nombre, StringToTRol(palabras[posRol]).name(), apodo});
         }
 
         return filas;
@@ -70,25 +69,27 @@ public class DatosUC {
             throw new IllegalArgumentException("La lista de secuaces no puede ser null");
         }
 
-        // filas viene de leerSecuaces asi que la primera posicion es el nombre y la segunda el rol
+        // filas viene de leerSecuaces asi que las posiciones son el nombre, el rol y el apodo
         List<String> nombres = new ArrayList<>();
         List<TRol> roles = new ArrayList<>();
+        List<String> apodos = new ArrayList<>();
         for (int i = 0; i < filas.size(); i++) {
             try {
                 String[] fila = filas.get(i);
-                comprobarFila(fila, 2);
+                comprobarFila(fila, 3);
                 if (fila[0].isBlank()) {
                     throw new IllegalArgumentException("El nombre no puede estar vacio");
                 }
                 nombres.add(fila[0].trim());
                 roles.add(StringToTRol(fila[1]));
+                apodos.add(textoOpcional(fila[2]));
             } catch (IllegalArgumentException e) {
                 throw new IllegalArgumentException("Secuaz en posicion " + (i + 1) + ": " + e.getMessage());
             }
         }
 
         for (int i = 0; i < filas.size(); i++) {
-            Secuaz secuaz = new Secuaz(ctrlSecuaz.siguienteId(), nombres.get(i), null, roles.get(i)); // Entrega 2: permitir añadir apodos
+            Secuaz secuaz = new Secuaz(ctrlSecuaz.siguienteId(), nombres.get(i), apodos.get(i), roles.get(i));
             ctrlSecuaz.insertar(secuaz);
         }
     }
@@ -117,7 +118,7 @@ public class DatosUC {
             try {
                 String[] fila = separarMision(linea);
                 // Aunque no se use la mision asi se reutilizan las validaciones de la constructora
-                new Mision(fila[0], null, StringToBotin(fila[1]), StringToProbabilidad(fila[3]), null, StringToPlantilla(fila[2]));
+                new Mision(fila[0], textoOpcional(fila[6]), StringToBotin(fila[1]), StringToProbabilidad(fila[3]), StringToDuracion(fila[5]), StringToPlantilla(fila[2]));
                 convertirDependencias(fila[4]);
                 filas.add(fila);
             } catch (IllegalArgumentException e) {
@@ -139,7 +140,7 @@ public class DatosUC {
         for (int i = 0; i < filas.size(); i++) {
             try {
                 String[] fila = filas.get(i);
-                comprobarFila(fila, 5);
+                comprobarFila(fila, 7);
                 String nombre = fila[0].trim();
 
                 if (ctrlMision.exists(nombre)) { // Solo se pueden agregar misiones nuevas
@@ -150,10 +151,10 @@ public class DatosUC {
                 }
 
                 Mision mision = new Mision( nombre,
-                                   null,        // Entrega 2
+                                            textoOpcional(fila[6]),
                                             StringToBotin(fila[1]),
                                             StringToProbabilidad(fila[3]),
-                                    null,       // Entrega 2
+                                            StringToDuracion(fila[5]),
                                             StringToPlantilla(fila[2]));
                 misiones.add(mision);
                 dependencias.put(nombre, convertirDependencias(fila[4]));
@@ -221,6 +222,39 @@ public class DatosUC {
             return TRol.valueOf(texto.trim().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("rol invalido: " + texto);
+        }
+    }
+
+    private boolean esRol(String texto) {
+        try {
+            StringToTRol(texto);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    // Se prioriza un rol escrito en mayusculas por si el nombre contiene una palabra que tambien es un rol
+    private int buscarRol(String[] palabras) {
+        for (int i = 1; i < palabras.length; i++) {
+            if (esRol(palabras[i]) && palabras[i].equals(palabras[i].toUpperCase(Locale.ROOT))) return i;
+        }
+        for (int i = 1; i < palabras.length; i++) {
+            if (esRol(palabras[i])) return i;
+        }
+        return -1;
+    }
+
+    private String textoOpcional(String texto) {
+        return texto.isBlank() ? null : texto.trim();
+    }
+
+    private Integer StringToDuracion(String texto) {
+        if (texto.isBlank()) return null;
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("la duracion no es un numero entero: " + texto);
         }
     }
 
@@ -344,7 +378,7 @@ public class DatosUC {
         boolean ordenCorrecto = abre1 >= 0 && abre1 < cierra1 && cierra1 < abre2 && abre2 < cierra2;
         boolean solo2Pares = linea.indexOf('[', abre1 + 1) == abre2 && linea.indexOf(']', cierra1 + 1) == cierra2;   // no hay mas de dos pares de corhcetes
 
-        if (!ordenCorrecto || !solo2Pares || !linea.substring(cierra2 + 1).isBlank()) {                                               // no hay nada mas despues del ultimo par de corchetes
+        if (!ordenCorrecto || !solo2Pares) {
             throw new IllegalArgumentException("Formato incorrecto: se esperaba Nombre Botin [ROL n ...] k [Dependencias]");
         }
 
@@ -354,12 +388,26 @@ public class DatosUC {
             throw new IllegalArgumentException("Formato incorrecto: se esperaba Nombre Botin [ROL n ...] k [Dependencias]");
         }
 
+        // Atributos opcionales tras las dependencias: primero la duracion (un entero) y despues la ubicacion
+        String opcionales = linea.substring(cierra2 + 1).trim();
+        String duracion = "";
+        String ubicacion = opcionales;
+        if (!opcionales.isEmpty()) {
+            String[] partes = opcionales.split("\\s+", 2);
+            if (partes[0].matches("-?\\d+")) {
+                duracion = partes[0];
+                ubicacion = partes.length > 1 ? partes[1] : "";
+            }
+        }
+
         return new String[] {
                 cabecera[0],
                 cabecera[1],
                 linea.substring(abre1 + 1, cierra1).trim(),
                 probabilidad[0],
-                linea.substring(abre2 + 1, cierra2).trim()
+                linea.substring(abre2 + 1, cierra2).trim(),
+                duracion,
+                ubicacion
         };
     }
 }

@@ -20,16 +20,16 @@
  5. Empezar Partida
  6. Mostrar Menu
 
-Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol
-Franklin | CONDUCTOR
-Cesar Vialpando | CONDUCTOR
-Trevor | ASALTO
-Packie McReary | ASALTO
-CJ | ASALTO
-Lester | HACKER
-Michael | CERRAJERO
-Tony Prince | NEGOCIADOR
-Roman | NEGOCIADOR
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol | Apodo
+Franklin | CONDUCTOR | 
+Cesar Vialpando | CONDUCTOR | 
+Trevor | ASALTO | 
+Packie McReary | ASALTO | 
+CJ | ASALTO | 
+Lester | HACKER | 
+Michael | CERRAJERO | 
+Tony Prince | NEGOCIADOR | 
+Roman | NEGOCIADOR | 
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -52,10 +52,10 @@ Volviendo al Driver Principal
  5. Empezar Partida
  6. Mostrar Menu
 
-Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol
-Franklin | CONDUCTOR
-Lester | HACKER
-Cesar Vialpando | CONDUCTOR
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol | Apodo
+Franklin | CONDUCTOR | 
+Lester | HACKER | 
+Cesar Vialpando | CONDUCTOR | 
 Avisos:
   Linea 2: esta vacia
   Linea 3: falta el nombre o el rol
@@ -105,7 +105,7 @@ Volviendo al Driver Principal
  5. Empezar Partida
  6. Mostrar Menu
 
-Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol | Apodo
   (ninguno)
 Avisos:
   El fichero esta vacio
@@ -131,14 +131,14 @@ Volviendo al Driver Principal
  5. Empezar Partida
  6. Mostrar Menu
 
-Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Botin | Plantilla | Probabilidad | Dependencias
-Robo_Licoreria | 20000 | Conductor 1 Asalto 2 | 10 | 
-Asalto_Furgon | 10000 | Conductor 1 Hacker 1 | 5 | 
-Asalto_A_Rectorado | 5000 | Conductor 1 Negociador 1 | 3 | 
-Infiltracion_Lifeinvader | 5000 | Conductor 1 Negociador 1 Asalto 1 | 15 | Asalto_Furgon Robo_Licoreria
-Golpe_Merryweather | 2000000 | Conductor 2 Asalto 2 Negociador 1 | 30 | Robo_Licoreria
-Atraco_LasVenturas | 70000000 | Conductor 1 Asalto 2 Negociador 2 | 50 | Infiltracion_Lifeinvader
-Three_Leaf_Clover | 500000000 | Conductor 1 Asalto 2 Negociador 2 Cerrajero 1 | 75 | Atraco_LasVenturas Golpe_Merryweather Asalto_A_Rectorado
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Botin | Plantilla | Probabilidad | Dependencias | Duracion | Ubicacion
+Robo_Licoreria | 20000 | Conductor 1 Asalto 2 | 10 |  |  | 
+Asalto_Furgon | 10000 | Conductor 1 Hacker 1 | 5 |  |  | 
+Asalto_A_Rectorado | 5000 | Conductor 1 Negociador 1 | 3 |  |  | 
+Infiltracion_Lifeinvader | 5000 | Conductor 1 Negociador 1 Asalto 1 | 15 | Asalto_Furgon Robo_Licoreria |  | 
+Golpe_Merryweather | 2000000 | Conductor 2 Asalto 2 Negociador 1 | 30 | Robo_Licoreria |  | 
+Atraco_LasVenturas | 70000000 | Conductor 1 Asalto 2 Negociador 2 | 50 | Infiltracion_Lifeinvader |  | 
+Three_Leaf_Clover | 500000000 | Conductor 1 Asalto 2 Negociador 2 Cerrajero 1 | 75 | Atraco_LasVenturas Golpe_Merryweather Asalto_A_Rectorado |  | 
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -161,9 +161,9 @@ Volviendo al Driver Principal
  5. Empezar Partida
  6. Mostrar Menu
 
-Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Botin | Plantilla | Probabilidad | Dependencias
-Robo_Banco | 9000 | Conductor 1 Asalto 1 | 20 | 
-Dep_Fantasma | 2000 | Conductor 1 | 10 | Mision_Fantasma
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Botin | Plantilla | Probabilidad | Dependencias | Duracion | Ubicacion
+Robo_Banco | 9000 | Conductor 1 Asalto 1 | 20 |  |  | 
+Dep_Fantasma | 2000 | Conductor 1 | 10 | Mision_Fantasma |  | 
 Avisos:
   Linea 2: el botin no es un numero entero: mucho
   Linea 3: la plantilla esta vacia
@@ -258,6 +258,109 @@ Volviendo al Driver Principal
 
 Opcion: Estado a filtrar (DISPONIBLE, BLOQUEADA, EN_CURSO, COMPLETADA, FALLIDA) (vacío = todos): nombreClave | ubicacion | botin | probFracaso | duracion | estado
   (ninguna)
+Volviendo al Driver Principal
+
+--- Menu principal ---
+ 1. Datos
+ 2. Tiempo
+ 3. Secuaces
+ 4. Misiones
+ 5. Planificacion de golpes
+ 6. Ejecucion y asignacion automatica
+ 7. Seguimiento
+ 8. Mostrar este menu
+ 0. Salir
+
+[Menu principal] Opcion: --- Driver de DatosUC ---
+ 0. Salir
+ 1. Leer Secuaces
+ 2. Confirmar Secuaces
+ 3. Leer Misiones
+ 4. Confirmar Misiones
+ 5. Empezar Partida
+ 6. Mostrar Menu
+
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Rol | Apodo
+Ana Lopez | CONDUCTOR | La Rapida
+Marc Hacker | HACKER | 
+Rosa Puig | ASALTO | La Jefa
+Joan | NEGOCIADOR | 
+Volviendo al Driver Principal
+
+--- Menu principal ---
+ 1. Datos
+ 2. Tiempo
+ 3. Secuaces
+ 4. Misiones
+ 5. Planificacion de golpes
+ 6. Ejecucion y asignacion automatica
+ 7. Seguimiento
+ 8. Mostrar este menu
+ 0. Salir
+
+[Menu principal] Opcion: --- Driver de DatosUC ---
+ 0. Salir
+ 1. Leer Secuaces
+ 2. Confirmar Secuaces
+ 3. Leer Misiones
+ 4. Confirmar Misiones
+ 5. Empezar Partida
+ 6. Mostrar Menu
+
+Opcion: Introduce la ruta del archivo (vacio = ruta por defecto): Nombre | Botin | Plantilla | Probabilidad | Dependencias | Duracion | Ubicacion
+Atraco_Joyeria | 8000 | Conductor 1 Asalto 1 | 20 |  | 24 | Paseo de Gracia
+Robo_Museo | 15000 | Conductor 1 Cerrajero 1 | 35 | Atraco_Joyeria | 48 | 
+Estafa_Casino | 30000 | Conductor 1 Negociador 1 | 25 |  |  | Casino de Barcelona
+Avisos:
+  Linea 4: La duracion de la mision ha de ser mayor que 0.
+Volviendo al Driver Principal
+
+--- Menu principal ---
+ 1. Datos
+ 2. Tiempo
+ 3. Secuaces
+ 4. Misiones
+ 5. Planificacion de golpes
+ 6. Ejecucion y asignacion automatica
+ 7. Seguimiento
+ 8. Mostrar este menu
+ 0. Salir
+
+[Menu principal] Opcion: --- Driver de DatosUC ---
+ 0. Salir
+ 1. Leer Secuaces
+ 2. Confirmar Secuaces
+ 3. Leer Misiones
+ 4. Confirmar Misiones
+ 5. Empezar Partida
+ 6. Mostrar Menu
+
+Opcion: Introduce la ruta del archivo a confirmar (vacio = ruta por defecto): Se han confirmado los secuaces
+Volviendo al Driver Principal
+
+--- Menu principal ---
+ 1. Datos
+ 2. Tiempo
+ 3. Secuaces
+ 4. Misiones
+ 5. Planificacion de golpes
+ 6. Ejecucion y asignacion automatica
+ 7. Seguimiento
+ 8. Mostrar este menu
+ 0. Salir
+
+[Menu principal] Opcion: --- Driver de DatosUC ---
+ 0. Salir
+ 1. Leer Secuaces
+ 2. Confirmar Secuaces
+ 3. Leer Misiones
+ 4. Confirmar Misiones
+ 5. Empezar Partida
+ 6. Mostrar Menu
+
+Opcion: Introduce la ruta del archivo a confirmar (vacio = ruta por defecto): Avisos:
+  Linea 4: La duracion de la mision ha de ser mayor que 0.
+Se han confirmado las misiones
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -406,8 +509,11 @@ Opcion: Estado a filtrar (DISPONIBLE, BLOQUEADA, EN_CURSO, COMPLETADA, FALLIDA) 
   Three_Leaf_Clover |  | 500000000 | 75.0 | 12 | BLOQUEADA
   Atraco_LasVenturas |  | 70000000 | 50.0 | 12 | BLOQUEADA
   Golpe_Merryweather |  | 2000000 | 30.0 | 12 | BLOQUEADA
+  Estafa_Casino | Casino de Barcelona | 30000 | 25.0 | 12 | DISPONIBLE
   Robo_Licoreria |  | 20000 | 10.0 | 12 | DISPONIBLE
+  Robo_Museo |  | 15000 | 35.0 | 48 | BLOQUEADA
   Asalto_Furgon |  | 10000 | 5.0 | 12 | DISPONIBLE
+  Atraco_Joyeria | Paseo de Gracia | 8000 | 20.0 | 24 | DISPONIBLE
   Asalto_A_Rectorado |  | 5000 | 3.0 | 12 | DISPONIBLE
   Infiltracion_Lifeinvader |  | 5000 | 15.0 | 12 | BLOQUEADA
 Volviendo al Driver Principal
@@ -438,15 +544,19 @@ Volviendo al Driver Principal
 11. Consultar ficha de secuaz
 
 Opcion: Especialidad (CONDUCTOR, ASALTO, HACKER, CERRAJERO, NEGOCIADOR) (vacio = todas): Estados separados por espacio (LIBRE, OCUPADO, DETENIDO, MUERTO, EXPULSADO) (vacio = todos): id | nombre | apodo | especialidad | estado
-1 | Franklin |  | CONDUCTOR | LIBRE
-2 | Cesar Vialpando |  | CONDUCTOR | LIBRE
-3 | Trevor |  | ASALTO | LIBRE
-4 | Packie McReary |  | ASALTO | LIBRE
-5 | CJ |  | ASALTO | LIBRE
-6 | Lester |  | HACKER | LIBRE
-7 | Michael |  | CERRAJERO | LIBRE
-8 | Tony Prince |  | NEGOCIADOR | LIBRE
-9 | Roman |  | NEGOCIADOR | LIBRE
+1 | Ana Lopez | La Rapida | CONDUCTOR | LIBRE
+2 | Marc Hacker |  | HACKER | LIBRE
+3 | Rosa Puig | La Jefa | ASALTO | LIBRE
+4 | Joan |  | NEGOCIADOR | LIBRE
+5 | Franklin |  | CONDUCTOR | LIBRE
+6 | Cesar Vialpando |  | CONDUCTOR | LIBRE
+7 | Trevor |  | ASALTO | LIBRE
+8 | Packie McReary |  | ASALTO | LIBRE
+9 | CJ |  | ASALTO | LIBRE
+10 | Lester |  | HACKER | LIBRE
+11 | Michael |  | CERRAJERO | LIBRE
+12 | Tony Prince |  | NEGOCIADOR | LIBRE
+13 | Roman |  | NEGOCIADOR | LIBRE
 Volviendo al Driver Principal
 
 --- Menu principal ---

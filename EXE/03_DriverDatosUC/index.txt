@@ -6,3 +6,5 @@ secuaces_errores.txt     Secuaces con lineas correctas y erroneas
 misiones_errores.txt     Misiones con lineas correctas y erroneas
 misiones_ciclo.txt       Dos misiones que dependen una de la otra
 vacio.txt                Fichero vacio
+secuaces_opcionales.txt  Secuaces con el apodo opcional (uno con un nombre que contiene un rol)
+misiones_opcionales.txt  Misiones con la duracion y la ubicacion opcionales

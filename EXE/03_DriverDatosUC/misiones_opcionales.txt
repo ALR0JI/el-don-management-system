@@ -1,0 +1,4 @@
+Atraco_Joyeria 8000 [Conductor 1 Asalto 1] 20 [] 24 Paseo de Gracia
+Robo_Museo 15000 [Conductor 1 Cerrajero 1] 35 [Atraco_Joyeria] 48
+Estafa_Casino 30000 [Conductor 1 Negociador 1] 25 [] Casino de Barcelona
+Duracion_Invalida 1000 [Conductor 1] 10 [] 0 Puerto

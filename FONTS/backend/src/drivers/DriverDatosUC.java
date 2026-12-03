@@ -112,7 +112,7 @@ public class DriverDatosUC {
         else {
             filas = uc.leerSecuaces(ruta, avisos);
         }
-        mostrarFilas("Nombre | Rol", filas);
+        mostrarFilas("Nombre | Rol | Apodo", filas);
         mostrarAvisos(avisos);
     }
 
@@ -141,7 +141,7 @@ public class DriverDatosUC {
         else {
             filas = uc.leerMisiones(ruta, avisos);
         }
-        mostrarFilas("Nombre | Botin | Plantilla | Probabilidad | Dependencias", filas);
+        mostrarFilas("Nombre | Botin | Plantilla | Probabilidad | Dependencias | Duracion | Ubicacion", filas);
         mostrarAvisos(avisos);
     }
 
