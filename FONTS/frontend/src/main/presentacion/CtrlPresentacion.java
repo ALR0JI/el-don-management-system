@@ -1,0 +1,259 @@
+package presentacion;
+
+import main.uc.CtrlDominio;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * @author Noa
+ */
+
+public class CtrlPresentacion {
+    private final CtrlDominio ctrlDominio;
+
+    public CtrlPresentacion() {
+        ctrlDominio = CtrlDominio.getInstance();
+    }
+
+    public void inicializarPresentacion() {
+    }
+
+
+    //Datos
+
+    public List<String[]> leerSecuaces(String ruta, List<String> avisos) {
+        return ctrlDominio.leerSecuaces(ruta, avisos);
+    }
+
+    public void confirmarSecuaces(List<String[]> filas) {
+        ctrlDominio.confirmarSecuaces(filas);
+    }
+
+    public List<String[]> leerMisiones(String ruta, List<String> avisos) {
+        return ctrlDominio.leerMisiones(ruta, avisos);
+    }
+
+    public void confirmarMisiones(List<String[]> filas) {
+        ctrlDominio.confirmarMisiones(filas);
+    }
+
+    public void empezarPartida() {
+        ctrlDominio.empezarPartida();
+    }
+
+
+    //Tiempo
+
+    public int horaActual() {
+        return ctrlDominio.horaActual();
+    }
+
+    public List<String[]> avanzarHora() {
+        return ctrlDominio.avanzarHora();
+    }
+
+
+    //Secuaces
+
+    public int añadirSecuaz(String nombre, String apodo, String especialidad) {
+        return ctrlDominio.añadirSecuaz(nombre, apodo, especialidad);
+    }
+
+    public void modificarSecuaz(int idSecuaz, String nombre, String apodo) {
+        ctrlDominio.modificarSecuaz(idSecuaz, nombre, apodo);
+    }
+
+    public String[] consultarSecuaz(int idSecuaz) {
+        return ctrlDominio.consultarSecuaz(idSecuaz);
+    }
+
+    public boolean expulsar(int idSecuaz) {
+        return ctrlDominio.expulsar(idSecuaz);
+    }
+
+    public boolean pagarFianza(int idSecuaz) {
+        return ctrlDominio.pagarFianza(idSecuaz);
+    }
+
+    public List<String[]> listarSecuaces(String especialidad, String... estados) {
+        return ctrlDominio.listarSecuaces(especialidad, estados);
+    }
+
+    public List<String[]> listarEnOfertaEspecialidad(String especialidad) {
+        return ctrlDominio.listarEnOfertaEspecialidad(especialidad);
+    }
+
+    public List<String[]> listarEnOferta() {
+        return ctrlDominio.listarEnOferta();
+    }
+
+    public boolean fichar(String nombreCandidato) {
+        return ctrlDominio.fichar(nombreCandidato);
+    }
+
+    public void renovarOferta() {
+        ctrlDominio.renovarOferta();
+    }
+
+
+    //Misiones
+
+    public void crearMision(String nombreClave, String ubicacion, long botin, double probFracaso,
+                            Integer duracion, Map<String, Integer> plantilla,
+                            List<String> prerrequisitos, Map<String, Integer> material) {
+        ctrlDominio.crearMision(nombreClave, ubicacion, botin, probFracaso, duracion, plantilla, prerrequisitos, material);
+    }
+
+    public void modificarMision(String nombreClave, String ubicacion, long botin, double probFracaso, Integer duracion) {
+        ctrlDominio.modificarMision(nombreClave, ubicacion, botin, probFracaso, duracion);
+    }
+
+    public void eliminarMision(String nombreClave) {
+        ctrlDominio.eliminarMision(nombreClave);
+    }
+
+    public void añadirPrerrequisito(String nombreClave, String nombrePrerrequisito) {
+        ctrlDominio.añadirPrerrequisito(nombreClave, nombrePrerrequisito);
+    }
+
+    public void eliminarPrerrequisito(String nombreClave, String nombrePrerrequisito) {
+        ctrlDominio.eliminarPrerrequisito(nombreClave, nombrePrerrequisito);
+    }
+
+    public void definirRolPlantilla(String nombreClave, String rol, int cantidad) {
+        ctrlDominio.definirRolPlantilla(nombreClave, rol, cantidad);
+    }
+
+    public void eliminarRolPlantilla(String nombreClave, String rol) {
+        ctrlDominio.eliminarRolPlantilla(nombreClave, rol);
+    }
+
+    public void definirMaterial(String nombreClave, String nombreObjeto, int cantidad) {
+        ctrlDominio.definirMaterial(nombreClave, nombreObjeto, cantidad);
+    }
+
+    public void eliminarMaterial(String nombreClave, String nombreObjeto) {
+        ctrlDominio.eliminarMaterial(nombreClave, nombreObjeto);
+    }
+
+    public String[] consultarMision(String nombreClave) {
+        return ctrlDominio.consultarMision(nombreClave);
+    }
+
+    public List<String[]> listarMisiones(String estado) {
+        return ctrlDominio.listarMisiones(estado);
+    }
+
+
+    //Mercado Negro
+
+    public List<String[]> consultarMercadoNegro(String categoria) {
+        return ctrlDominio.consultarMercadoNegro(categoria);
+    }
+
+    public String[] consultarArticulo(String nombreObjeto) {
+        return ctrlDominio.consultarArticulo(nombreObjeto);
+    }
+
+    public long previsualizarCoste(String nombreObjeto, int cantidad) {
+        return ctrlDominio.previsualizarCoste(nombreObjeto, cantidad);
+    }
+
+    public boolean pagarArticulo(String nombreObjeto, int cantidad) {
+        return ctrlDominio.pagarArticulo(nombreObjeto, cantidad);
+    }
+
+
+    //Planificacion
+
+    public List<String[]> planificarEstrategiaGlobal() {
+        return ctrlDominio.planificarEstrategiaGlobal();
+    }
+
+
+    //Ejecucion
+
+    public double previsualizarProbabilidad(String nombreClave, Map<String, List<Integer>> asignacion) {
+        return ctrlDominio.previsualizarProbabilidad(nombreClave, asignacion);
+    }
+
+    public boolean comprarMaterialFaltante(String nombreClave) {
+        return ctrlDominio.comprarMaterialFaltante(nombreClave);
+    }
+
+    public int ejecutarMision(String nombreClave, Map<String, List<Integer>> asignacion) {
+        return ctrlDominio.ejecutarMision(nombreClave, asignacion);
+    }
+
+    public List<String[]> proponerEjecucionAutomatica() {
+        return ctrlDominio.proponerEjecucionAutomatica();
+    }
+
+    public List<String> consultarExcluidasPropuesta() {
+        return ctrlDominio.consultarExcluidasPropuesta();
+    }
+
+    public List<String> confirmarEjecucionAutomatica() {
+        return ctrlDominio.confirmarEjecucionAutomatica();
+    }
+
+
+    //Seguimiento
+
+    public long consultarCaja() {
+        return ctrlDominio.consultarCaja();
+    }
+
+    public List<String[]> consultarMovimientos() {
+        return ctrlDominio.consultarMovimientos();
+    }
+
+    public List<String[]> listarEjecucionesEnCurso() {
+        return ctrlDominio.listarEjecucionesEnCurso();
+    }
+
+    public List<String[]> consultarHistorial() {
+        return ctrlDominio.consultarHistorial();
+    }
+
+    public int numeroNoLeidas() {
+        return ctrlDominio.numeroNoLeidas();
+    }
+
+    public List<String[]> abrirNotificaciones() {
+        return ctrlDominio.abrirNotificaciones();
+    }
+
+    public long estadoDeCuentas(int idSecuaz) {
+        return ctrlDominio.estadoDeCuentas(idSecuaz);
+    }
+
+    public String[] obtenerCompliceHabitual(int idSecuaz) {
+        return ctrlDominio.obtenerCompliceHabitual(idSecuaz);
+    }
+
+    public List<String[]> hojaDeServicios(int idSecuaz) {
+        return ctrlDominio.hojaDeServicios(idSecuaz);
+    }
+
+    public List<String[]> top3Operativos() {
+        return ctrlDominio.top3Operativos();
+    }
+
+    public List<String[]> top3GolpesHistoricos() {
+        return ctrlDominio.top3GolpesHistoricos();
+    }
+
+    public List<String[]> top3PuntosCalientes() {
+        return ctrlDominio.top3PuntosCalientes();
+    }
+
+    public List<String[]> cadenaPrerrequisitos(String nombreClave) {
+        return ctrlDominio.cadenaPrerrequisitos(nombreClave);
+    }
+
+    public List<String[]> desbloqueosPotenciales(String nombreClave) {
+        return ctrlDominio.desbloqueosPotenciales(nombreClave);
+    }
+}
