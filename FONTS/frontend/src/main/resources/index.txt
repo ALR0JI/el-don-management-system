@@ -1,0 +1,4 @@
+Recursos de la interfaz grafica.
+
+imagenes/   Imagenes de fondo de las pantallas
+fuentes/    Fuentes tipograficas (.ttf)

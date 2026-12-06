@@ -11,12 +11,35 @@ import java.util.Map;
 
 public class CtrlPresentacion {
     private final CtrlDominio ctrlDominio;
+    private final VistaPrincipal vistaPrincipal;
+    private final VistaTitulo vistaTitulo;
 
     public CtrlPresentacion() {
         ctrlDominio = CtrlDominio.getInstance();
+        vistaPrincipal = new VistaPrincipal(this);
+        vistaTitulo = new VistaTitulo(this);
     }
 
     public void inicializarPresentacion() {
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_TITULO, vistaTitulo);
+        // TODO: cuando exista la persistencia, pasar si hay una partida guardada.
+        vistaTitulo.mostrarContinuar(false);
+        vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_TITULO);
+        vistaPrincipal.hacerVisible();
+    }
+
+
+    //Navegacion
+
+    public void pulsarEmpezar() {
+        // TODO: si hay partida guardada, ir a la pantalla principal del juego;
+        // si no, ir a la pantalla de importar (VistaImportar, aún por hacer).
+    }
+
+    public void salir() {
+        // TODO: guardar la partida con la capa de persistencia antes de cerrar.
+        vistaPrincipal.cerrar();
+        System.exit(0);
     }
 
 

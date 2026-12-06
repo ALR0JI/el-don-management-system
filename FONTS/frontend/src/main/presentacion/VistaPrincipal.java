@@ -1,0 +1,65 @@
+package presentacion;
+
+import java.awt.CardLayout;
+import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.WindowConstants;
+
+/**
+ *
+ * @author Noa
+ */
+public class VistaPrincipal {
+
+    public static final String PANTALLA_TITULO = "titulo";
+    public static final String PANTALLA_IMPORTAR = "importar";
+
+    private final CtrlPresentacion iCtrlPresentacion;
+
+    private final JFrame frameVista = new JFrame("Gestiona Tus Atracos");
+    private final CardLayout layoutPantallas = new CardLayout();
+    private final JPanel panelContenidos = new JPanel(layoutPantallas);
+
+    public VistaPrincipal(CtrlPresentacion pCtrlPresentacion) {
+        iCtrlPresentacion = pCtrlPresentacion;
+        inicializarComponentes();
+    }
+
+    public void anadirPantalla(String nombre, JComponent pantalla) {
+        panelContenidos.add(pantalla, nombre);
+    }
+
+    public void mostrarPantalla(String nombre) {
+        layoutPantallas.show(panelContenidos, nombre);
+    }
+
+    public void hacerVisible() {
+        frameVista.pack();
+        frameVista.setLocationRelativeTo(null);
+        frameVista.setVisible(true);
+    }
+
+    public void cerrar() {
+        frameVista.dispose();
+    }
+
+    private void inicializarComponentes() {
+        // Fijamos el tamaño del contenido no del JFrame
+        panelContenidos.setPreferredSize(new Dimension(Estilo.ANCHO, Estilo.ALTO));
+        frameVista.setContentPane(panelContenidos);
+        frameVista.setResizable(false);
+
+        // Al cerrar no salimos directamente avisamos al controlador para que guarde antes.
+        frameVista.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        frameVista.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent event) {
+                iCtrlPresentacion.salir();
+            }
+        });
+    }
+}

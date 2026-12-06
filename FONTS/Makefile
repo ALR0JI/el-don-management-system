@@ -15,6 +15,7 @@ compile:
 	mkdir -p out/backend out/frontend
 	javac -encoding UTF-8 -d out/backend $(BACKEND_SRC)
 	javac -encoding UTF-8 -cp out/backend -d out/frontend $(FRONTEND_SRC)
+	cp -R frontend/src/main/resources/. out/frontend/
 
 run: compile
 	java -cp out/backend:out/frontend presentacion.Main
