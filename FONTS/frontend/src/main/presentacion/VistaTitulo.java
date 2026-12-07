@@ -1,11 +1,7 @@
 package presentacion;
 
-import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 
 /**
@@ -37,33 +33,13 @@ public class VistaTitulo extends PanelFondo {
     }
 
     private void inicializarComponentes() {
-        botonEmpezar.setFont(Estilo.fuenteTitulos(20f));
-        botonEmpezar.setForeground(Estilo.BLANCO);
-        botonEmpezar.setBackground(Estilo.MORADO_OSCURO);
-        botonEmpezar.setOpaque(true); // en Mac, sin esto no se pinta el color de fondo
-        botonEmpezar.setBorder(BorderFactory.createLineBorder(Estilo.BLANCO, 2));
-        botonEmpezar.setFocusPainted(false);
-        botonEmpezar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
+        Estilo.aplicarEstiloBoton(botonEmpezar, Estilo.MORADO_OSCURO, Estilo.ROSA, 20f);
         botonEmpezar.setBounds(430, 477, 260, 60);
 
         botonEmpezar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent event) {
                 actionPerformed_botonEmpezar(event);
-            }
-        });
-
-        //Cambia de color al pasar el raton por encima
-        botonEmpezar.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseEntered(MouseEvent event) {
-                botonEmpezar.setBackground(Estilo.ROSA);
-            }
-
-            @Override
-            public void mouseExited(MouseEvent event) {
-                botonEmpezar.setBackground(Estilo.MORADO_OSCURO);
             }
         });
 

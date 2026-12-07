@@ -1,13 +1,18 @@
 package presentacion;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.FontFormatException;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
 
 /**
  * Datos que se comparten en todos los ficheros de presentacion
@@ -18,11 +23,29 @@ public final class Estilo {
     public static final int ANCHO = 1120;
     public static final int ALTO = 630;
 
-    // Paleta
+    //Paleta
     public static final Color MORADO_OSCURO = new Color(0x2A0E3A);
     public static final Color ROSA = new Color(0xE8458B);
+    public static final Color ROSA_OSCURO = new Color(0xC9306F);
     public static final Color BLANCO = Color.WHITE;
     public static final Color SOMBRA = Color.BLACK;
+
+    //Paneles y tablas
+    public static final Color PANEL = new Color(0x1E0A2B);
+    public static final Color BORDE_PANEL = new Color(0x6B5A80);
+    public static final Color TEXTO = new Color(0xECE6F5);
+    public static final Color LAVANDA = new Color(0xB9A3E3);
+    public static final Color NARANJA = new Color(0xF2B37E);
+    public static final Color VERDE = new Color(0x7CDB8A);
+    public static final Color LINEA_TABLA = new Color(0x3A2550);
+    public static final Color SELECCION = new Color(0x6B2A57);
+
+    //Avisos
+    public static final Color AVISO_OK_FONDO = new Color(0x24402A);
+    public static final Color AVISO_OK_TEXTO = new Color(0xA8E29A);
+    public static final Color AVISO_FONDO = new Color(0x4A3220);
+    public static final Color AVISO_TEXTO = new Color(0xF7C79A);
+    public static final Color AVISO_NEUTRO_FONDO = new Color(0x2E1A3D);
 
     private static final String RUTA_FUENTE_TITULOS = "/fuentes/LilitaOne-Regular.ttf";
 
@@ -39,6 +62,36 @@ public final class Estilo {
             fuenteTitulos = cargarFuente(RUTA_FUENTE_TITULOS);
         }
         return fuenteTitulos.deriveFont(tamano);
+    }
+
+    public static Font fuenteTexto(int estilo, int tamano) {
+        return new Font(Font.SANS_SERIF, estilo, tamano);
+    }
+
+    /**
+     *Para que todos los botones tengan el mismo estilo
+     */
+    public static void aplicarEstiloBoton(JButton boton, Color colorNormal, Color colorEncima, float tamanoLetra) {
+        boton.setFont(fuenteTitulos(tamanoLetra));
+        boton.setForeground(BLANCO);
+        boton.setBackground(colorNormal);
+        boton.setOpaque(true); //para Mac
+        boton.setBorder(BorderFactory.createLineBorder(BLANCO, 2));
+        boton.setFocusPainted(false);
+        boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        //Cambia de color al pasar el raton por encima
+        boton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent event) {
+                boton.setBackground(colorEncima);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent event) {
+                boton.setBackground(colorNormal);
+            }
+        });
     }
 
     /**

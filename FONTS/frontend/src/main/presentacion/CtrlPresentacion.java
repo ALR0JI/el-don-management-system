@@ -13,16 +13,19 @@ public class CtrlPresentacion {
     private final CtrlDominio ctrlDominio;
     private final VistaPrincipal vistaPrincipal;
     private final VistaTitulo vistaTitulo;
+    private final VistaImportar vistaImportar;
 
     public CtrlPresentacion() {
         ctrlDominio = CtrlDominio.getInstance();
         vistaPrincipal = new VistaPrincipal(this);
         vistaTitulo = new VistaTitulo(this);
+        vistaImportar = new VistaImportar(this);
     }
 
     public void inicializarPresentacion() {
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_TITULO, vistaTitulo);
-        // TODO: cuando exista la persistencia, pasar si hay una partida guardada.
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_IMPORTAR, vistaImportar);
+        //Poner la persistencia aqui
         vistaTitulo.mostrarContinuar(false);
         vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_TITULO);
         vistaPrincipal.hacerVisible();
@@ -32,12 +35,11 @@ public class CtrlPresentacion {
     //Navegacion
 
     public void pulsarEmpezar() {
-        // TODO: si hay partida guardada, ir a la pantalla principal del juego;
-        // si no, ir a la pantalla de importar (VistaImportar, aún por hacer).
+        vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_IMPORTAR);
     }
 
     public void salir() {
-        // TODO: guardar la partida con la capa de persistencia antes de cerrar.
+        //Poner la persistencia aqui
         vistaPrincipal.cerrar();
         System.exit(0);
     }

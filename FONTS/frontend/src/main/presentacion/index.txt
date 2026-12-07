@@ -9,7 +9,7 @@ VistaPrincipal.java         Ventana principal (cambia de pantalla con un CardLay
 VistaTitulo.java            Pantalla de titulo
 VistaFormularioMision.java  Formulario de mision (vacio)
 VistaFormularioSecuaz.java  Formulario de secuaz (vacio)
-VistaImportar.java          Importacion de ficheros (vacio)
+VistaImportar.java          Pantalla de importar secuaces y misiones
 VistaMisiones.java          Listado de misiones (vacio)
 VistaPlanificacion.java     Planificacion de golpes (vacio)
 VistaRondaAutomatica.java   Ronda automatica (vacio)
