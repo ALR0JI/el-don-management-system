@@ -418,11 +418,44 @@ public class Mision{
     //PARA LA SEGUNDA ENTREGA
 
     public void añadirRequisitoMaterial(Objeto objeto, int cantidad) {
-        throw new UnsupportedOperationException("Pendiente 2.ª entrega!");
+        comprobarEditable();
+
+        if (objeto == null) {
+            throw new IllegalArgumentException("El objeto no puede ser nulo.");
+        }
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que 0.");
+        }
+
+        for (RequisitoMaterial r : requisitosMateriales) {
+            if (r.getObjeto() == objeto || r.getObjeto().getNombre().equals(objeto.getNombre())) {
+                throw new IllegalArgumentException("Ya existe un requisito de material configurado para el objeto: " + objeto.getNombre());
+            }
+        }
+
+        requisitosMateriales.add(new RequisitoMaterial(this, objeto, cantidad));
     }
 
     public void eliminarRequisitoMaterial(Objeto objeto) {
-        throw new UnsupportedOperationException("Pendiente 2.ª entrega!");
+        comprobarEditable();
+
+        if (objeto == null) {
+            throw new IllegalArgumentException("El objeto no puede ser nulo.");
+        }
+
+        RequisitoMaterial aEliminar = null;
+        for (RequisitoMaterial r : requisitosMateriales) {
+            if (r.getObjeto() == objeto || r.getObjeto().getNombre().equals(objeto.getNombre())) {
+                aEliminar = r;
+                break;
+            }
+        }
+
+        if (aEliminar == null) {
+            throw new IllegalArgumentException("El objeto " + objeto.getNombre() + " no forma parte de los requisitos de material.");
+        }
+
+        requisitosMateriales.remove(aEliminar);
     }
 
     public Map<Objeto, Integer> materialFaltante() {

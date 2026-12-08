@@ -26,6 +26,12 @@ public class MisionTest {
     @Mock
     private Ejecucion ejecucionMock;
 
+    @Mock
+    private Objeto objetoMock;
+
+    @Mock
+    private Objeto objetoMock2;
+
     @Before
     public void setUp() {
         plantillaValida = new HashMap<>();
@@ -272,5 +278,104 @@ public class MisionTest {
         assertEquals(1, desbloqueos.size());
         assertTrue(desbloqueos.contains(m2));
         assertFalse(desbloqueos.contains(m3));
+    }
+
+    //test de requisitos de material
+    @Test
+    public void testAñadirRequisitoMaterialValido() {
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 2);
+
+        assertEquals(1, misionPrincipal.getRequisitosMateriales().size());
+        assertEquals(objetoMock, misionPrincipal.getRequisitosMateriales().get(0).getObjeto());
+        assertEquals(2, misionPrincipal.getRequisitosMateriales().get(0).getCantidad());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testRechazarRequisitoMaterialNulo() {
+        misionPrincipal.añadirRequisitoMaterial(null, 2);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testRechazarRequisitoMaterialCantidadInvalida() {
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testRechazarRequisitoMaterialDuplicado() {
+        when(objetoMock.getNombre()).thenReturn("Taladro");
+        when(objetoMock2.getNombre()).thenReturn("Taladro");
+
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 1);
+        misionPrincipal.añadirRequisitoMaterial(objetoMock2, 3);
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void testAñadirRequisitoMaterialNoEditableSiTieneEjecuciones() {
+        when(ejecucionMock.estaEnCurso()).thenReturn(true);
+        misionPrincipal.registrarEjecucion(ejecucionMock);
+
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 1);
+    }
+
+    @Test
+    public void testEliminarRequisitoMaterialValido() {
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 2);
+
+        misionPrincipal.eliminarRequisitoMaterial(objetoMock);
+
+        assertTrue(misionPrincipal.getRequisitosMateriales().isEmpty());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testRechazarEliminarRequisitoMaterialNulo() {
+        misionPrincipal.eliminarRequisitoMaterial(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testRechazarEliminarRequisitoMaterialInexistente() {
+        when(objetoMock.getNombre()).thenReturn("Taladro");
+
+        misionPrincipal.eliminarRequisitoMaterial(objetoMock);
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void testEliminarRequisitoMaterialNoEditableSiTieneEjecuciones() {
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 1);
+        when(ejecucionMock.estaEnCurso()).thenReturn(true);
+        misionPrincipal.registrarEjecucion(ejecucionMock);
+
+        misionPrincipal.eliminarRequisitoMaterial(objetoMock);
+    }
+
+    @Test
+    public void testMaterialFaltanteYCoste() {
+        when(objetoMock.getNombre()).thenReturn("Taladro");
+        when(objetoMock.getStock()).thenReturn(1);
+        when(objetoMock.getPrecio()).thenReturn(1500L);
+
+        when(objetoMock2.getNombre()).thenReturn("C4");
+        when(objetoMock2.getStock()).thenReturn(5);
+        when(objetoMock2.getPrecio()).thenReturn(2000L);
+
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 3); // necesita 3, stock 1 -> faltan 2 (3000)
+        misionPrincipal.añadirRequisitoMaterial(objetoMock2, 2); // necesita 2, stock 5 -> faltan 0
+
+        Map<Objeto, Integer> faltante = misionPrincipal.materialFaltante();
+
+        assertEquals(1, faltante.size());
+        assertEquals(Integer.valueOf(2), faltante.get(objetoMock));
+        assertFalse(faltante.containsKey(objetoMock2));
+        assertEquals(3000L, misionPrincipal.costeMaterialFaltante());
+    }
+
+    @Test
+    public void testMaterialFaltanteVacioConStockSuficiente() {
+        when(objetoMock.getStock()).thenReturn(5);
+        when(objetoMock.getPrecio()).thenReturn(1500L);
+
+        misionPrincipal.añadirRequisitoMaterial(objetoMock, 2);
+
+        assertTrue(misionPrincipal.materialFaltante().isEmpty());
+        assertEquals(0L, misionPrincipal.costeMaterialFaltante());
     }
 }
