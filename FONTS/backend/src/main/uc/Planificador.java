@@ -14,38 +14,36 @@ import java.util.PriorityQueue;
  */
 public class Planificador {
 
-    //se aplica el algoritmo de Khant para devolver una secuencia valida de ejeucion que devuelva 
-    //el mayor numero de botin posible 
+    //Se aplica el algoritmo de Kahn para devolver una secuencia válida de ejecución que devuelva
+    //el mayor número de botín posible.
     public List<Mision> planificarGolpes(List<Mision> misiones) {
         if (misiones == null) {
             throw new IllegalArgumentException("La lista de misiones no puede ser nula.");
         }
 
         Map<Mision, Integer> gradoEntrada = new HashMap<>();
-        Map<Mision, List<Mision>> adjacencia = new HashMap<>(); //mapa de cada mision y las que dependen de ella
 
-        //inicializar gradoEntrada y adjacencia para todas las misiones que no esten ya completadas
+        //Inicializar gradoEntrada para todas las misiones que no estén ya completadas
         for (Mision m : misiones) {
             if (m.getEstado() != TEstado.COMPLETADA) {
                 gradoEntrada.put(m, 0);
-                adjacencia.put(m, new ArrayList<>());
             }
         }
 
-        //construir el grafo de dependencias y calcular grados de entrada
+        //Calcular grados de entrada a partir de los prerrequisitos
         for (Mision m : gradoEntrada.keySet()) {
             for (Mision pre : m.getPrerrequisitos()) {
                 if (gradoEntrada.containsKey(pre)) {
-                    adjacencia.get(pre).add(m);
                     gradoEntrada.put(m, gradoEntrada.get(m) + 1);
                 }
             }
         }
 
-        //priority queue que ordena las misiones sin dependencias de mayor a menor botin
+        //PriorityQueue que ordena las misiones sin dependencias de mayor a menor botín
         PriorityQueue<Mision> libres = new PriorityQueue<>(
-            (m1, m2) -> m1.getBotin() != m2.getBotin() ? Long.compare(m2.getBotin(), m1.getBotin())
-                    : m1.getNombreClave().compareTo(m2.getNombreClave()) //a igual botin, por nombre clave
+                (m1, m2) -> m1.getBotin() != m2.getBotin()
+                        ? Long.compare(m2.getBotin(), m1.getBotin())
+                        : m1.getNombreClave().compareTo(m2.getNombreClave())
         );
 
         for (Map.Entry<Mision, Integer> entry : gradoEntrada.entrySet()) {
@@ -56,16 +54,14 @@ public class Planificador {
 
         List<Mision> planOrdenado = new ArrayList<>();
 
-        //añade las misiones por prioridad a planOrdenado y recalcula 
-        //el gradEntrada eliminando la mision añadida 
         while (!libres.isEmpty()) {
             Mision actual = libres.poll();
             planOrdenado.add(actual);
 
-            for (Mision dependiente : adjacencia.get(actual)) {
+            for (Mision dependiente : actual.getDependientes()) {
+                if (!gradoEntrada.containsKey(dependiente)) continue;
                 int nuevoGrado = gradoEntrada.get(dependiente) - 1;
                 gradoEntrada.put(dependiente, nuevoGrado);
-                
                 if (nuevoGrado == 0) {
                     libres.add(dependiente);
                 }
@@ -73,7 +69,8 @@ public class Planificador {
         }
 
         if (planOrdenado.size() != gradoEntrada.size()) {
-            throw new IllegalStateException("No se puede generar el plan ordenado porque existe una dependencia circular.");
+            throw new IllegalStateException(
+                    "No se puede generar el plan ordenado porque existe una dependencia circular.");
         }
 
         return planOrdenado;
