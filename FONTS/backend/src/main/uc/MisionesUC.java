@@ -233,6 +233,57 @@ public class MisionesUC{
         return stringsMision(mision);
     }
 
+    // Devuelve 4 vectores de strings:
+    // plantilla: (rol1, cant1, rol2, cant2, etc)
+    // material: (obj1, necesario1, enStock1, obj2, necesario2, enStock2, etc)
+    // prerrequisitos: (nombre1, nombre2, etc)
+    // dependientes: (nombre1, nombre2, etc)
+    public List<String[]> consultarDetallesMision(String nombreClave) {
+        Mision mision = obtenerMision(nombreClave);
+
+        List<PlantillaRol> plantillas = mision.getPlantillasRol();
+        String[] vecPlantilla = new String[plantillas.size() * 2]; //se multiplica por 2 pq por cada rol es rol + cantidad
+        int i = 0;
+        for (PlantillaRol pr : plantillas) {
+            vecPlantilla[i++] = pr.getRol().name();
+            vecPlantilla[i++] = String.valueOf(pr.getCantidad());
+        }
+
+        List<RequisitoMaterial> materiales = mision.getRequisitosMateriales();
+        String[] vecMaterial = new String[materiales.size() * 3];   // se multiplica por 3 pq por cada material es nombre, 
+                                                                    // lo q hace falta y el stock
+        i = 0;
+        for (RequisitoMaterial rm : materiales) {
+            vecMaterial[i++] = rm.getObjeto().getNombre();
+            vecMaterial[i++] = String.valueOf(rm.getCantidad());
+            vecMaterial[i++] = String.valueOf(rm.getObjeto().getStock());
+        }
+
+        List<Mision> prereqs = mision.getPrerrequisitos();
+        String[] vecPrereqs = new String[prereqs.size()];
+        for (int j = 0; j < prereqs.size(); j++) {
+            vecPrereqs[j] = prereqs.get(j).getNombreClave();
+        }
+
+        List<Mision> deps = mision.getDependientes();
+        String[] vecDeps = new String[deps.size()];
+        for (int j = 0; j < deps.size(); j++) {
+            vecDeps[j] = deps.get(j).getNombreClave();
+        }
+
+        List<String[]> detalles = new ArrayList<>(4);
+        detalles.add(vecPlantilla);
+        detalles.add(vecMaterial);
+        detalles.add(vecPrereqs);
+        detalles.add(vecDeps);
+        return detalles;
+    }
+
+    public long consultarCosteMaterialFaltante(String nombreClave) {
+        Mision mision = obtenerMision(nombreClave);
+        return mision.costeMaterialFaltante();
+    }
+
     //devuelve las misiones ordenadoas por estado y botin
     public List<String[]> listarMisiones(String estadoStr) {
         TEstado estadoFiltro = null;

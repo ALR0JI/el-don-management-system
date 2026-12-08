@@ -164,6 +164,14 @@ public class CtrlDominio {
         return misionesUC.consultarMision(nombreClave);
     }
 
+    public List<String[]> consultarDetallesMision(String nombreClave) {
+        return misionesUC.consultarDetallesMision(nombreClave);
+    }
+
+    public long consultarCosteMaterialFaltante(String nombreClave) {
+        return misionesUC.consultarCosteMaterialFaltante(nombreClave);
+    }
+
     public List<String[]> listarMisiones(String estado) {
         return misionesUC.listarMisiones(estado);
     }
