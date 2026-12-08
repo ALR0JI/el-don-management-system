@@ -9,10 +9,38 @@ import main.model.*;
  * @author Pol
  */
 
+/*
+ Genera una propuesta automática de asignación de secuaces a misiones
+ mediante un algoritmo genético. El proceso sigue 5 pasos:
+
+ 1. PREPARAR: Filtrar las misiones utilizables (no completadas, con
+    dependencias satisfechas) y los secuaces disponibles (libres, no
+    heridos). Ordenar las misiones por peso descendente. Contar los
+    secuaces libres por rol para la evaluación de encajes.
+
+ 2. CREAR POBLACIÓN INICIAL: Generar N = 50 cromosomas aleatorios.
+    Cada cromosoma es un boolean[] de tamaño M (número de misiones
+    utilizables), donde true indica que la misión se incluye en la
+    propuesta.
+
+ 3. REPETIR G = 100 GENERACIONES: En cada generación, evaluar la
+    población (fitness de cada cromosoma), guardar el mejor cromosoma
+    visto hasta el momento y construir la siguiente generación
+    aplicando selección por torneo (k = 3), cruce con pivote
+    (probabilidad = 60%) y mutación bit-flip (probabilidad = 1%).
+
+ 4. ASIGNAR EQUIPOS: Con el mejor cromosoma encontrado, asignar el
+    equipo real de secuaces a cada misión seleccionada (las que
+    tienen true en el cromosoma), calculando su probabilidad de
+    éxito y beneficio esperado.
+
+ 5. DEVOLVER PROPUESTA: Construir y devolver la PropuestaAutomatica
+    con las misiones elegidas (con equipo, probabilidad y beneficio),
+    y las misiones excluidas con el motivo de su exclusión. */
 
 public class SelectorAutomatico {
 
-    // Hiperparàmetres (De Jong)
+    // Hiperparámetros (Grefenstette)
     private static final double PROB_CROSS = 60;
     private static final double PROB_MUTACIO = 1;
     private static final int GENERACIONS = 100;
@@ -21,10 +49,10 @@ public class SelectorAutomatico {
 
     public static PropuestaAutomatica proponer(List<Mision> misiones, List<Secuaz> secuaces, long caja) {
 
-        //fem el random referenciant a la classe Azar per poder saber de quina semilla agafem (ens vindrà bé per l'experimentació)
+        //Usamos la clase Azar para obtener el Random con semilla conocida (útil para la experimentación)
         Random random = Azar.getInstance();
 
-        //misiones i secuaces que arriben com a parametres son TOTS els que hi ha, no filtra per estat, aixi que s'han de filtrar les dues:
+        //Las misiones y secuaces que llegan como parámetros son TODOS los que hay, sin filtrar por estado; hay que filtrar ambas listas:
         List<Mision> misionesDisponibles = new ArrayList<>();
         for (Mision m : misiones) {
             if (m.puedeIniciarse()) misionesDisponibles.add(m);
@@ -34,44 +62,44 @@ public class SelectorAutomatico {
             if (s.esLibre()) secuacesDisponibles.add(s);
         }
 
-        //comptem els sequaços lliures per rol UNA sola vegada (abans es feia a cada avaluacio de cromosoma)
+        //Contamos los secuaces libres por rol UNA sola vez (antes se hacía en cada evaluación de cromosoma)
         Map<TRol, Integer> basePorRol = contarDisponibles(secuacesDisponibles);
 
-        //fem aixo per crear tots els cromosomes
+        //Creamos la población inicial de cromosomas
         List<boolean[]> poblacio = crearPoblacio(TAMANY_POBLACIO, misionesDisponibles.size(), random);
 
-        //ordenem missió per pes decreixent (funció pes ho calcula) (pes es la w = botí * (1/n)(100-k))
+        //Ordenamos misiones por peso decreciente (función pes lo calcula) (peso = botín * (1/n)(100-k))
         misionesDisponibles.sort((a, b) -> Double.compare(pes(b), pes(a)));
 
-        double[] valors = new double[poblacio.size()]; //on emmagatzemarem el fitness de cada cromosoma
+        double[] valors = new double[poblacio.size()]; //donde almacenaremos el fitness de cada cromosoma
 
-        //paso 3: genetic
+        //Paso 3: algoritmo genético
         int numMissions = misionesDisponibles.size();
-        boolean[] millor = new boolean[numMissions];   // el cromosoma buit (no fer res) val 0
+        boolean[] millor = new boolean[numMissions];   // el cromosoma vacío (no hacer nada) vale 0
         double valorMillor = 0.0;
 
         for (int g = 0; g <= GENERACIONS; g++) {
             valors = avaluar(poblacio, misionesDisponibles, secuacesDisponibles.size(), basePorRol, caja);
-            //posicio i de valors = fitness del cromosoma que hi ha en la posicio i de poblacio
+            //posición i de valors = fitness del cromosoma en la posición i de poblacio
 
             for (int i = 0; i < poblacio.size(); i++) {
                 if (valors[i] > valorMillor) {
                     valorMillor = valors[i];
-                    //faig que "millor" apunti al millor cromosoma que tenim en aquell moment
+                    //Hacemos que "millor" apunte al mejor cromosoma encontrado hasta el momento
                     millor = poblacio.get(i).clone();
-                    //es posa el .clone() perque si no el poses, si aquell element mutés o s'alterés en una
-                    //generació posterior, millor també canviaria perque estaria apuntant encara a aquell element
-                    //(el qual ja no te perque ser el millor)
+                    //Se usa .clone() porque sin él, si ese elemento mutase en una generación posterior,
+                    //millor también cambiaría al seguir apuntando al mismo array
+                    //(que ya no tiene por qué ser el mejor)
                 }
             }
 
             if (g < GENERACIONS) {
-                //mentre no hagi arribat al final segueixo barrejant pares i creant fills
+                //Mientras no hayamos llegado al final, seguimos mezclando padres y creando hijos
                 poblacio = novaGeneracio(poblacio, valors, random);
             }
         }
 
-        //missions excloses (necessiten mes sequaços dels que hi ha lliures)
+        //Misiones excluidas (necesitan más secuaces de los que hay libres)
         List<String> excluidas = new ArrayList<>();
         for (Mision mis : misionesDisponibles) {
             if (mis.getPersonalTotal() > secuacesDisponibles.size()) {
@@ -80,12 +108,12 @@ public class SelectorAutomatico {
             }
         }
 
-        //en el cas que tots els fitness siguin 0, vol dir que totes les missions estan excloses
+        //Si todos los fitness son 0, todas las misiones están excluidas
         if (valorMillor <= 0) {
             return new PropuestaAutomatica(new ArrayList<>(), excluidas);
         }
 
-        //ja tenim el millor cromosoma, ara construim la proposta per fer el return:
+        //Ya tenemos el mejor cromosoma, ahora construimos la propuesta para devolver:
         List<Mision> escollides = new ArrayList<>();
         for (int i = 0; i < numMissions; i++) {
             if (millor[i]) escollides.add(misionesDisponibles.get(i));
@@ -99,17 +127,17 @@ public class SelectorAutomatico {
             Map<TRol, List<Secuaz>> equip = equips.get(mision);
             double probExit = Ejecucion.calcularProbabilidadExito(mision, equip);
             double benefici = mision.getBotin() * probExit / 100.0 - costes.get(mision);
-            if (benefici > 0) { //filtrem, es ridicul afegir a proposta si no ens dona benefici
+            if (benefici > 0) { //Filtramos: no tiene sentido añadir a la propuesta si no da beneficio
                 asignaciones.add(new AsignacionPropuesta(mision, equip, probExit, benefici));
             }
         }
 
-        //missions que no entren a la ronda perque no queden prou sequaços lliures
+        //Misiones que no entran en la ronda
         Set<Mision> proposadas = new HashSet<>();
         for (AsignacionPropuesta ap : asignaciones) proposadas.add(ap.getMision());
         for (Mision mis : misionesDisponibles) {
             if (!proposadas.contains(mis) && mis.getPersonalTotal() <= secuacesDisponibles.size()) {
-                excluidas.add(mis.getNombreClave() + ": no quedan secuaces libres suficientes en esta ronda");
+                excluidas.add(mis.getNombreClave() + ": no seleccionada por el algoritmo de optimización en esta ronda");
             }
         }
 
@@ -148,14 +176,14 @@ public class SelectorAutomatico {
                 escollides.add(misiones.get(i));
                 numSecuacesNecesarios += misiones.get(i).getPersonalTotal();
             }
-            //cas base, si es necessiten mes sequaços dels que es tenen fitness = 0
+            //Caso base: si se necesitan más secuaces de los disponibles, fitness = 0
             if (numSecuacesNecesarios > numSecuacesDisponibles) {
                 return 0.0;
             }
         }
 
-        //copia del contador de sequaços per rol (calcularEncajes el va restant, i no volem tocar l'original)
-        //es fa despres del tall de dalt: els cromosomes inviables ni paguen la copia
+        //Copia del contador de secuaces por rol (calcularEncajes lo va restando y no queremos tocar el original)
+        //Se hace después del corte de arriba: los cromosomas inviables ni pagan la copia
         Map<TRol, Integer> secuacesPorRol = new HashMap<>(basePorRol);
 
         Map<Mision, Integer> encaixosMissio = calcularEncajes(escollides, secuacesPorRol);
@@ -169,7 +197,7 @@ public class SelectorAutomatico {
         return fitnessTotal;
     }
 
-    //el 100 del numerador es perque probabilitat fracas en % i no entre 0 i 1
+    //El 100 del numerador es porque probabilidad de fracaso está en % y no entre 0 y 1
     private static double pes(Mision m) {
         return m.getBotin() * (100 - m.getProbFracaso()) / (100.0 * m.getPersonalTotal());
     }
@@ -181,11 +209,11 @@ public class SelectorAutomatico {
         for (Mision mision : escollides) {
             int totalEncajes = 0;
 
-            for (PlantillaRol pr : mision.getPlantillasRol()) { //recorro tota la plantilla necessaria per la missio
-                int secDisponiblesRol = secuacesPorRol.getOrDefault(pr.getRol(), 0); //miro el contador de sequaços disponibles per aquell rol
-                int encajesLocal = Math.min(secDisponiblesRol, pr.getCantidad()); //amb el min m'asseguro: si tinc 1 i necessito 2, agafo 1. Si tinc 2 i necessito 1, agafo 1.
-                secuacesPorRol.put(pr.getRol(), secDisponiblesRol - encajesLocal); //actualitzo el contador del rol (resto tants com hagi assignat)
-                totalEncajes += encajesLocal; //aixo es per cada rol, pero necessito el total d'encaixos de TOTS els rols
+            for (PlantillaRol pr : mision.getPlantillasRol()) { //Recorro toda la plantilla necesaria para la misión
+                int secDisponiblesRol = secuacesPorRol.getOrDefault(pr.getRol(), 0); //Miro el contador de secuaces disponibles para ese rol
+                int encajesLocal = Math.min(secDisponiblesRol, pr.getCantidad()); //Con el min me aseguro: si tengo 1 y necesito 2, cojo 1; si tengo 2 y necesito 1, cojo 1
+                secuacesPorRol.put(pr.getRol(), secDisponiblesRol - encajesLocal); //Actualizo el contador del rol (resto los que haya asignado)
+                totalEncajes += encajesLocal; //Esto es por cada rol, pero necesito el total de encajes de TODOS los roles
 
             }
 
@@ -194,7 +222,7 @@ public class SelectorAutomatico {
         return resultado;
     }
 
-    //per omplir el mapa creat de comptador de sequaços separats per rol
+    //Para llenar el mapa contador de secuaces separados por rol
     private static Map<TRol, Integer> contarDisponibles(List<Secuaz> libres) {
         Map<TRol, Integer> secuacesPorRol = new HashMap<>();
         for (Secuaz s : libres) {
@@ -206,7 +234,7 @@ public class SelectorAutomatico {
 
 
     private static boolean[] torneig(List<boolean[]> poblacio, double[] valors, Random random) {
-        int k = 3; //PARAMETRE QUE PODEM CANVIAR DESPRES DE REALITZAR ESTUDI
+        int k = 3; //Parámetro que cambiaremos tras realizar el estudio experimental
 
         int millor = random.nextInt(poblacio.size());
         for (int i = 1; i < k; i++) {
@@ -218,7 +246,7 @@ public class SelectorAutomatico {
         return poblacio.get(millor);
     }
 
-    //pel genètic, ho fem servir per omplir matriu "valors" amb tots els fitness, tenint en compte el material i tot
+    //Para el genético: llena el array "valors" con el fitness de cada cromosoma, teniendo en cuenta el material
     private static double[] avaluar(List<boolean[]> poblacio, List<Mision> misiones,
                                     int numSecuaces, Map<TRol, Integer> basePorRol, long caja) {
         double[] valors = new double[poblacio.size()];
@@ -230,12 +258,12 @@ public class SelectorAutomatico {
 
     private static List<boolean[]> crossover(boolean[] pare1, boolean[] pare2, Random random) {
         int m = pare1.length;
-        //creo un punt de tall aleatori per separar pare1 i pare2:
+        //Creo un punto de corte aleatorio para separar pare1 y pare2:
         int pivot = (m == 0) ? 0 : random.nextInt(m);
         boolean[] fill1 = new boolean[m];
         boolean[] fill2 = new boolean[m];
         for (int i = 0; i < m; i++) {
-            //si la posicio que estic consultant està abans del punt de tall, agafo del pare1, sino agafo del pare2
+            //Si la posición está antes del punto de corte, cojo de pare1; si no, de pare2
             fill1[i] = (i < pivot) ? pare1[i] : pare2[i];
             fill2[i] = (i < pivot) ? pare2[i] : pare1[i];
         }
@@ -277,11 +305,14 @@ public class SelectorAutomatico {
         return nova;
     }
 
-    // crida a la funció de fitness feta anteriroment i resta el cost del material
+    //Llama a la función de fitness y resta el coste del material
+
+    //Nota: el parámetro caja se recibe pero no se utiliza actualmente.
+    //Está previsto para penalizar propuestas cuyo coste material exceda la caja disponible.
     private static double fitnessAmbMaterial(boolean[] cromosoma, List<Mision> misiones,
                                              int numSecuaces, Map<TRol, Integer> basePorRol, long caja) {
         double f = fitness(cromosoma, misiones, numSecuaces, basePorRol);
-        if (f <= 0) return 0.0;     // impossible o sense benefici
+        if (f <= 0) return 0.0;     // imposible o sin beneficio
 
         List<Mision> escollides = new ArrayList<>();
         for (int i = 0; i < misiones.size(); i++) {
@@ -297,7 +328,7 @@ public class SelectorAutomatico {
         return Math.max(0.0, f - costeTotal);
     }
 
-    // cost del material que falta de cada missio, repartint l'stock en l'ordre de les escollides
+    //Coste del material que falta de cada misión, repartiendo el stock en el orden de las escogidas
     private static Map<Mision, Long> costesMaterial(List<Mision> escollides) {
         Map<Objeto, Integer> stockRestant = new HashMap<>();
         Map<Mision, Long> costes = new HashMap<>();
@@ -317,32 +348,32 @@ public class SelectorAutomatico {
         return costes;
     }
 
-    //part d'assignacio (nomes ho fem amb el millor cromosoma)
+    //Parte de asignación (solo se hace con el mejor cromosoma)
     private static Map<Mision, Map<TRol, List<Secuaz>>> assignarEquips(List<Mision> escollides, List<Secuaz> lliures) {
-        //agrupem els lliures per rol UNA sola vegada, en una cua per rol (mantenint l'ordre original dins de cada rol)
-        //aixi agafar el seguent secuaz d'un rol es poll(), O(1), en lloc de recorrer i esborrar d'una llista (O(s))
+        //Agrupamos los libres por rol UNA sola vez, en una cola por rol (manteniendo el orden original dentro de cada rol)
+        //Así coger el siguiente secuaz de un rol es poll(), O(1), en lugar de recorrer y borrar de una lista (O(s))
         Map<TRol, Deque<Secuaz>> perRol = new TreeMap<>();
         for (Secuaz s : lliures) {
             perRol.computeIfAbsent(s.getEspecialidad(), r -> new ArrayDeque<>()).add(s);
         }
         Map<Mision, Map<TRol, List<Secuaz>>> equips = new LinkedHashMap<>();
 
-        // primera passada: els encaixos (cada secuaz al puesto de la seva especialitat)
+        //Primera pasada: los encajes (cada secuaz al puesto de su especialidad)
         for (Mision mision : escollides) {
-            Map<TRol, List<Secuaz>> equip = new TreeMap<>(); //creo un mapa que determinara QUI ocupara la posició de cada rol (TreeMap per a que segueixi el mateix ordre en diferents execucions, el de TRol.compareTo, el hashmap no fa aixo)
-            for (PlantillaRol pr : mision.getPlantillasRol()) { //recorro tota la plantilla que necessitare a la missio i assigno
+            Map<TRol, List<Secuaz>> equip = new TreeMap<>(); //TreeMap para que siga el mismo orden en distintas ejecuciones (TRol.compareTo); HashMap no garantiza eso
+            for (PlantillaRol pr : mision.getPlantillasRol()) { //Recorro toda la plantilla que necesitaré en la misión y asigno
                 List<Secuaz> assignats = new ArrayList<>();
-                Deque<Secuaz> cua = perRol.get(pr.getRol()); //la cua dels secuaços lliures d'aquell rol (null si no n'hi ha cap)
+                Deque<Secuaz> cua = perRol.get(pr.getRol()); //La cola de secuaces libres de ese rol (null si no hay ninguno)
                 while (cua != null && !cua.isEmpty() && assignats.size() < pr.getCantidad()) {
-                    assignats.add(cua.poll()); //poll treu el primer de la cua en O(1)
+                    assignats.add(cua.poll()); //poll saca el primero de la cola en O(1)
                 }
                 equip.put(pr.getRol(), assignats);
             }
             equips.put(mision, equip);
         }
 
-        // els que sobren, de menor a major salari: ja estan agrupats per rol, aixi que nomes cal ordenar els ROLS
-        //per comissio (com a molt 5) i anar posant les seves cues una darrere l'altra
+        //Los que sobran, de menor a mayor salario: ya están agrupados por rol, así que solo hay que ordenar los ROLES
+        //por comisión (como mucho 5) e ir poniendo sus colas una detrás de otra
         List<TRol> rolsPerSalari = new ArrayList<>(perRol.keySet());
         rolsPerSalari.sort((a, b) -> Double.compare(a.getComision(), b.getComision()));
         Deque<Secuaz> sobrants = new ArrayDeque<>();
@@ -350,7 +381,7 @@ public class SelectorAutomatico {
             sobrants.addAll(perRol.get(rol));
         }
 
-        // un cop ordenats simplement omplim de dalt a baix
+        //Una vez ordenados simplemente llenamos de arriba a abajo
         for (Mision mision : escollides) {
             for (PlantillaRol pr : mision.getPlantillasRol()) {
                 List<Secuaz> assignats = equips.get(mision).get(pr.getRol());
