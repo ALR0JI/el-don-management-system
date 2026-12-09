@@ -45,6 +45,7 @@ public class SelectorAutomatico {
     private static final double PROB_MUTACIO = 1;
     private static final int GENERACIONS = 100;
     private static final int TAMANY_POBLACIO = 50;
+    private static final int TAMANY_TORNEIG = 3;
 
 
     public static PropuestaAutomatica proponer(List<Mision> misiones, List<Secuaz> secuaces, long caja) {
@@ -234,7 +235,7 @@ public class SelectorAutomatico {
 
 
     private static boolean[] torneig(List<boolean[]> poblacio, double[] valors, Random random) {
-        int k = 3; //Parámetro que cambiaremos tras realizar el estudio experimental
+        int k = TAMANY_TORNEIG; //Parámetro que cambiaremos tras realizar el estudio experimental
 
         int millor = random.nextInt(poblacio.size());
         for (int i = 1; i < k; i++) {
