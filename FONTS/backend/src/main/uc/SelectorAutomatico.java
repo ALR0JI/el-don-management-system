@@ -18,7 +18,7 @@ import main.model.*;
     heridos). Ordenar las misiones por peso descendente. Contar los
     secuaces libres por rol para la evaluación de encajes.
 
- 2. CREAR POBLACIÓN INICIAL: Generar N = 50 cromosomas aleatorios.
+ 2. CREAR POBLACIÓN INICIAL: Generar N = 300 cromosomas aleatorios.
     Cada cromosoma es un boolean[] de tamaño M (número de misiones
     utilizables), donde true indica que la misión se incluye en la
     propuesta.
@@ -40,11 +40,11 @@ import main.model.*;
 
 public class SelectorAutomatico {
 
-    // Hiperparámetros (Grefenstette)
+    // Hiperparámetros (Obtenidos a partir del estudio experimental)
     private static final double PROB_CROSS = 60;
     private static final double PROB_MUTACIO = 1;
     private static final int GENERACIONS = 100;
-    private static final int TAMANY_POBLACIO = 50;
+    private static final int TAMANY_POBLACIO = 300;
     private static final int TAMANY_TORNEIG = 3;
 
 
