@@ -155,8 +155,8 @@ Volviendo al Driver Principal
 Opcion: mision | probExito (%) | beneficioEsperado | equipo
   Robo_Licoreria | 60.00 | 12000.00 | CONDUCTOR[1 Franklin] ASALTO[2 Trevor, 3 Lester]
 Misiones excluidas:
-  Asalto_Furgon: no quedan secuaces libres suficientes en esta ronda
-  Asalto_A_Rectorado: no quedan secuaces libres suficientes en esta ronda
+  Asalto_Furgon: no seleccionada por el algoritmo de optimización en esta ronda
+  Asalto_A_Rectorado: no seleccionada por el algoritmo de optimización en esta ronda
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -232,7 +232,7 @@ Opcion: mision | probExito (%) | beneficioEsperado | equipo
   Asalto_Furgon | 95.00 | 9500.00 | CONDUCTOR[1 Franklin] HACKER[3 Lester]
 Misiones excluidas:
   Golpe_Merryweather: necesita 5 secuaces y solo hay 3 libres
-  Asalto_A_Rectorado: no quedan secuaces libres suficientes en esta ronda
+  Asalto_A_Rectorado: no seleccionada por el algoritmo de optimización en esta ronda
 Volviendo al Driver Principal
 
 --- Menu principal ---

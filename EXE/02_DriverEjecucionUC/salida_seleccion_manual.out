@@ -477,8 +477,8 @@ Volviendo al Driver Principal
 
 Opcion: Introduce el numero de horas a avanzar: Se han avanzado 12 horas y han terminado las siguientes misiones: 
 ID | Nombre Clave | Resultado
-1 | Robo_Licoreria | FRACASO
-2 | Asalto_Furgon | EXITO
+1 | Robo_Licoreria | EXITO
+2 | Asalto_Furgon | FRACASO
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -511,8 +511,8 @@ Volviendo al Driver Principal
  15. Mostrar Menú
 
 Opcion: ID | Nombre | Tipo | Inicio | Fin | Tiempo Restante | Resultado | Leida | Botin | Total Cobrado | Comision Don | Num Muertos | Num Detenidos | Material Perdido | Probabilidad Exito
-2 | Asalto_Furgon | MANUAL | 0 | 12 | 0 | EXITO | false | 10000 | 2000 | 8000 | 0 | 0 |  | 47.5
-1 | Robo_Licoreria | MANUAL | 0 | 12 | 0 | FRACASO | false | 20000 | 0 | 0 | 0 | 0 |  | 60.0
+2 | Asalto_Furgon | MANUAL | 0 | 12 | 0 | FRACASO | false | 10000 | 0 | 0 | 0 | 1 |  | 47.5
+1 | Robo_Licoreria | MANUAL | 0 | 12 | 0 | EXITO | false | 20000 | 7600 | 12400 | 0 | 0 |  | 60.0
 Volviendo al Driver Principal
 
 --- Menu principal ---

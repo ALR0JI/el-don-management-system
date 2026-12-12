@@ -268,10 +268,10 @@ Volviendo al Driver Principal
  0. Salir
 
 Opcion: mision | probExito (%) | beneficioEsperado | equipo
-  Golpe_Merryweather | 70.00 | 1400000.00 | CONDUCTOR[1 Franklin, 2 Cesar Vialpando] ASALTO[3 Trevor, 4 Packie McReary] NEGOCIADOR[9 Roman]
-  Infiltracion_Lifeinvader | 28.33 | 1416.67 | CONDUCTOR[6 Lester] ASALTO[5 CJ] NEGOCIADOR[7 Michael]
+  Golpe_Merryweather | 70.00 | 1400000.00 | CONDUCTOR[1 Franklin, 2 Cesar Vialpando] ASALTO[3 Trevor, 4 Packie McReary] NEGOCIADOR[8 Tony Prince]
+  Infiltracion_Lifeinvader | 56.67 | 2833.33 | CONDUCTOR[6 Lester] ASALTO[5 CJ] NEGOCIADOR[9 Roman]
 Misiones excluidas:
-  Asalto_A_Rectorado: no quedan secuaces libres suficientes en esta ronda
+  Asalto_A_Rectorado: no seleccionada por el algoritmo de optimización en esta ronda
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -319,8 +319,8 @@ Volviendo al Driver Principal
 
 Opcion: Introduce el numero de horas a avanzar: Se han avanzado 12 horas y han terminado las siguientes misiones: 
 ID | Nombre Clave | Resultado
-4 | Golpe_Merryweather | FRACASO
-5 | Infiltracion_Lifeinvader | FRACASO
+4 | Golpe_Merryweather | EXITO
+5 | Infiltracion_Lifeinvader | EXITO
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -352,7 +352,7 @@ Volviendo al Driver Principal
  14. Desbloqueos Potenciales
  15. Mostrar Menú
 
-Opcion: El valor de caja es: 17200
+Opcion: El valor de caja es: 420550
 Volviendo al Driver Principal
 
 --- Menu principal ---
@@ -387,6 +387,8 @@ Volviendo al Driver Principal
 Opcion: ID | Momento | Tipo | Concepto | Importe
 1 | 12 | COMISION | Comisión Robo_Licoreria | 9000
 2 | 12 | COMISION | Comisión Asalto_Furgon | 8200
+3 | 24 | COMISION | Comisión Golpe_Merryweather | 400000
+4 | 24 | COMISION | Comisión Infiltracion_Lifeinvader | 3350
 Volviendo al Driver Principal
 
 --- Menu principal ---
