@@ -463,7 +463,7 @@ public class SelectorAutomaticoTest {
         Mision m = mision("M1", 1000, 0, TRol.CONDUCTOR, 1);
         requiere(m, objeto("Ganzua", 100, 0), 2);
 
-        PropuestaAutomatica p = SelectorAutomatico.proponer(List.of(m), List.of(secuaz(1, TRol.CONDUCTOR)), 0);
+        PropuestaAutomatica p = SelectorAutomatico.proponer(List.of(m), List.of(secuaz(1, TRol.CONDUCTOR)), 1000000);
 
         assertEquals(800.0, asignacionDe(p, m).getBeneficioEsperado(), DELTA);
     }
@@ -492,10 +492,28 @@ public class SelectorAutomaticoTest {
         requiere(b, llave, 1);
         List<Secuaz> libres = List.of(secuaz(1, TRol.CONDUCTOR), secuaz(2, TRol.CONDUCTOR));
 
-        PropuestaAutomatica p = SelectorAutomatico.proponer(List.of(b, a), libres, 0);
+        PropuestaAutomatica p = SelectorAutomatico.proponer(List.of(b, a), libres, 1000000);
 
         assertEquals(10000.0, asignacionDe(p, a).getBeneficioEsperado(), DELTA);
         assertEquals(7000.0, asignacionDe(p, b).getBeneficioEsperado(), DELTA);
+    }
+
+    //Comprueba que no se propone material que el Don no puede pagar: con 3000 en caja se propone A
+    //(10000 - 3000 de material, mejor que los 5000 de B), pero con 1000 no llega y se propone B.
+    @Test
+    public void testMaterialQueNoSePuedePagarNoSePropone() {
+        Mision a = mision("A", 10000, 0, TRol.CONDUCTOR, 1);
+        Mision b = mision("B", 5000, 0, TRol.CONDUCTOR, 1);
+        requiere(a, objeto("Explosivo", 1000, 0), 3);
+        List<Secuaz> libres = List.of(secuaz(1, TRol.CONDUCTOR));
+
+        PropuestaAutomatica conDinero = SelectorAutomatico.proponer(List.of(a, b), libres, 3000);
+        PropuestaAutomatica sinDinero = SelectorAutomatico.proponer(List.of(a, b), libres, 1000);
+
+        assertEquals(7000.0, asignacionDe(conDinero, a).getBeneficioEsperado(), DELTA);
+        assertNull(asignacionDe(conDinero, b));
+        assertNull(asignacionDe(sinDinero, a));
+        assertEquals(5000.0, asignacionDe(sinDinero, b).getBeneficioEsperado(), DELTA);
     }
 
     // ---------- Reproducibilidad y efectos laterales ----------

@@ -306,10 +306,9 @@ public class SelectorAutomatico {
         return nova;
     }
 
-    //Llama a la función de fitness y resta el coste del material
-
-    //Nota: el parámetro caja se recibe pero no se utiliza actualmente.
-    //Está previsto para penalizar propuestas cuyo coste material exceda la caja disponible.
+    //Llama a la función de fitness y resta el coste del material.
+    //Si el Don no puede pagar el material que falta, la combinación es imposible (fitness 0),
+    //igual que cuando no hay secuaces suficientes.
     private static double fitnessAmbMaterial(boolean[] cromosoma, List<Mision> misiones,
                                              int numSecuaces, Map<TRol, Integer> basePorRol, long caja) {
         double f = fitness(cromosoma, misiones, numSecuaces, basePorRol);
@@ -324,7 +323,7 @@ public class SelectorAutomatico {
         for (long cost : costesMaterial(escollides).values()) {
             costeTotal += cost;
         }
-
+        if (costeTotal > caja) return 0.0;   // el Don no puede pagar el material: combinación imposible
 
         return Math.max(0.0, f - costeTotal);
     }
