@@ -17,6 +17,14 @@ public class VistaPrincipal {
 
     public static final String PANTALLA_TITULO = "titulo";
     public static final String PANTALLA_IMPORTAR = "importar";
+    public static final String PANTALLA_INICIO = "inicio";
+    public static final String PANTALLA_MISIONES = "misiones";
+    public static final String PANTALLA_SECUACES = "secuaces";
+    public static final String PANTALLA_WANTEDIN = "wantedin";
+    public static final String PANTALLA_MERCADO = "mercado";
+    public static final String PANTALLA_PLANIFICACION = "planificacion";
+    public static final String PANTALLA_RONDA = "ronda";
+    public static final String PANTALLA_ESTADISTICAS = "estadisticas";
 
     private final CtrlPresentacion iCtrlPresentacion;
 
@@ -45,6 +53,10 @@ public class VistaPrincipal {
 
     public void cerrar() {
         frameVista.dispose();
+    }
+    
+    public JFrame getFrame() {
+        return frameVista;
     }
 
     private void inicializarComponentes() {

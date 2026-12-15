@@ -14,17 +14,20 @@ public class CtrlPresentacion {
     private final VistaPrincipal vistaPrincipal;
     private final VistaTitulo vistaTitulo;
     private final VistaImportar vistaImportar;
+    private final VistaMisiones vistaMisiones;
 
     public CtrlPresentacion() {
         ctrlDominio = CtrlDominio.getInstance();
         vistaPrincipal = new VistaPrincipal(this);
         vistaTitulo = new VistaTitulo(this);
         vistaImportar = new VistaImportar(this);
+        vistaMisiones = new VistaMisiones(this);
     }
 
     public void inicializarPresentacion() {
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_TITULO, vistaTitulo);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_IMPORTAR, vistaImportar);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_MISIONES, vistaMisiones);
         //Poner la persistencia aqui
         vistaTitulo.mostrarContinuar(false);
         vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_TITULO);
@@ -36,6 +39,23 @@ public class CtrlPresentacion {
 
     public void pulsarEmpezar() {
         vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_IMPORTAR);
+    }
+
+    public void mostrarPantalla(String nombre) {
+        if (VistaPrincipal.PANTALLA_MISIONES.equals(nombre)) {
+            vistaMisiones.actualizar();
+        }
+        vistaPrincipal.mostrarPantalla(nombre);
+    }
+
+    public void abrirFormularioMision(String nombreClave) {
+        VistaFormularioMision dialogo = new VistaFormularioMision(vistaPrincipal.getFrame(), this, nombreClave);
+        dialogo.setVisible(true);
+    }
+
+    public void abrirEjecutar(String nombreClave) {
+        // VistaEjecutar dialogo = new VistaEjecutar(vistaPrincipal.getFrame(), this, nombreClave);
+        // dialogo.setVisible(true);
     }
 
     public void salir() {
@@ -168,6 +188,14 @@ public class CtrlPresentacion {
 
     public List<String[]> listarMisiones(String estado) {
         return ctrlDominio.listarMisiones(estado);
+    }
+
+    public List<String[]> consultarDetallesMision(String nombreClave) {
+        return ctrlDominio.consultarDetallesMision(nombreClave);
+    }
+
+    public long consultarCosteMaterialFaltante(String nombreClave) {
+        return ctrlDominio.consultarCosteMaterialFaltante(nombreClave);
     }
 
 
