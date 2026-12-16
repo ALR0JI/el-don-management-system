@@ -8,6 +8,8 @@ import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Locale;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -152,15 +154,29 @@ public class VistaMisiones extends JPanel {
         panelExpediente.add(crearTarjetaMetrica("Duración", labelExpDuracion, Estilo.BLANCO, 242, 100, 104, 64));
 
         //detalles
-        configurarLabelDetalle(labelExpPlantilla, 18, 178, 328, 38);
-        configurarLabelDetalle(labelExpMaterial, 18, 220, 328, 44);
-        configurarLabelDetalle(labelExpPrerrequisitos, 18, 268, 328, 38);
-        configurarLabelDetalle(labelExpDesbloquea, 18, 310, 328, 38);
+        JPanel panelDetalles = new JPanel();
+        panelDetalles.setLayout(new BoxLayout(panelDetalles, BoxLayout.Y_AXIS));
+        panelDetalles.setBackground(Estilo.PANEL);
 
-        panelExpediente.add(labelExpPlantilla);
-        panelExpediente.add(labelExpMaterial);
-        panelExpediente.add(labelExpPrerrequisitos);
-        panelExpediente.add(labelExpDesbloquea);
+        configurarLabelDetalle(labelExpPlantilla);
+        configurarLabelDetalle(labelExpMaterial);
+        configurarLabelDetalle(labelExpPrerrequisitos);
+        configurarLabelDetalle(labelExpDesbloquea);
+
+        panelDetalles.add(labelExpPlantilla);
+        panelDetalles.add(Box.createVerticalStrut(8));
+        panelDetalles.add(labelExpMaterial);
+        panelDetalles.add(Box.createVerticalStrut(8));
+        panelDetalles.add(labelExpPrerrequisitos);
+        panelDetalles.add(Box.createVerticalStrut(8));
+        panelDetalles.add(labelExpDesbloquea);
+
+        JScrollPane scrollDetalles = new JScrollPane(panelDetalles);
+        scrollDetalles.setBorder(BorderFactory.createEmptyBorder());
+        scrollDetalles.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollDetalles.getViewport().setBackground(Estilo.PANEL);
+        scrollDetalles.setBounds(18, 174, 328, 180);
+        panelExpediente.add(scrollDetalles);
 
         //botones
         Estilo.aplicarEstiloBoton(botonEjecutar, Estilo.ROSA, Estilo.ROSA_OSCURO, 18f);
@@ -464,11 +480,10 @@ public class VistaMisiones extends JPanel {
         return tarjeta;
     }
 
-    private void configurarLabelDetalle(JLabel label, int x, int y, int ancho, int alto) {
+    private void configurarLabelDetalle(JLabel label) {
         label.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
         label.setForeground(Estilo.TEXTO);
-        label.setVerticalAlignment(SwingConstants.TOP);
-        label.setBounds(x, y, ancho, alto);
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
     private void configurarRenderersTabla() {
@@ -523,7 +538,8 @@ public class VistaMisiones extends JPanel {
     }
 
     private static String formatearLineaDetalle(String etiqueta, String contenidoHtml) {
-        return "<html><font color='#B9A3E3'>" + etiqueta + "&nbsp;&nbsp;</font>" + contenidoHtml + "</html>";
+        return "<html><div style='width: 235px;'><font color='#B9A3E3'>" + etiqueta + "  </font>"
+                + contenidoHtml + "</div></html>";
     }
 
     private static String formatearPlantillaHTML(String[] vecPlantilla) {
@@ -546,9 +562,7 @@ public class VistaMisiones extends JPanel {
         }
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i + 2 < vecMaterial.length; i += 3) {
-            if (sb.length() > 0) {
-                sb.append(", ");
-            }
+            sb.append("<br>- ");
             String objeto = vecMaterial[i];
             int necesario = Integer.parseInt(vecMaterial[i + 1]);
             int enStock = Integer.parseInt(vecMaterial[i + 2]);

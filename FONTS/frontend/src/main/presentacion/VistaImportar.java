@@ -211,7 +211,6 @@ public class VistaImportar extends PanelFondo {
         empezarPartida();
     }
 
-    //Se cambiara cuando se haga empezar partida del dominio
     private void empezarPartida() {
         try {
             iCtrlPresentacion.empezarPartida();
@@ -221,7 +220,6 @@ public class VistaImportar extends PanelFondo {
                     "Pendiente", JOptionPane.INFORMATION_MESSAGE);
         }
     }
-
 
     //Construir la interfaz
 

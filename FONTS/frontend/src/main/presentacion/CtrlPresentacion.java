@@ -15,6 +15,8 @@ public class CtrlPresentacion {
     private final VistaTitulo vistaTitulo;
     private final VistaImportar vistaImportar;
     private final VistaMisiones vistaMisiones;
+    private final VistaPlanificacion vistaPlanificacion;
+    private final VistaEstadisticas vistaEstadisticas;
 
     public CtrlPresentacion() {
         ctrlDominio = CtrlDominio.getInstance();
@@ -22,12 +24,16 @@ public class CtrlPresentacion {
         vistaTitulo = new VistaTitulo(this);
         vistaImportar = new VistaImportar(this);
         vistaMisiones = new VistaMisiones(this);
+        vistaPlanificacion = new VistaPlanificacion(this);
+        vistaEstadisticas = new VistaEstadisticas(this);
     }
 
     public void inicializarPresentacion() {
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_TITULO, vistaTitulo);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_IMPORTAR, vistaImportar);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_MISIONES, vistaMisiones);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_PLANIFICACION, vistaPlanificacion);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_ESTADISTICAS, vistaEstadisticas);
         //Poner la persistencia aqui
         vistaTitulo.mostrarContinuar(false);
         vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_TITULO);
@@ -44,6 +50,10 @@ public class CtrlPresentacion {
     public void mostrarPantalla(String nombre) {
         if (VistaPrincipal.PANTALLA_MISIONES.equals(nombre)) {
             vistaMisiones.actualizar();
+        } else if (VistaPrincipal.PANTALLA_PLANIFICACION.equals(nombre)) {
+            vistaPlanificacion.actualizar();
+        } else if (VistaPrincipal.PANTALLA_ESTADISTICAS.equals(nombre)) {
+            vistaEstadisticas.actualizar();
         }
         vistaPrincipal.mostrarPantalla(nombre);
     }
@@ -54,8 +64,8 @@ public class CtrlPresentacion {
     }
 
     public void abrirEjecutar(String nombreClave) {
-        // VistaEjecutar dialogo = new VistaEjecutar(vistaPrincipal.getFrame(), this, nombreClave);
-        // dialogo.setVisible(true);
+        VistaEjecutar dialogo = new VistaEjecutar(vistaPrincipal.getFrame(), this, nombreClave);
+        dialogo.setVisible(true);
     }
 
     public void salir() {

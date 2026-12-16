@@ -198,7 +198,7 @@ public class VistaFormularioMision extends JDialog {
         panelMaterial.add(scrollMaterial);
         panelMaterial.putClientProperty("contenedor", listaMaterial);
 
-        JLabel notaMaterial = new JLabel("Del catálogo · 0 = no hace falta");
+        JLabel notaMaterial = new JLabel("Del catálogo, 0 = no hace falta");
         notaMaterial.setFont(Estilo.fuenteTexto(Font.PLAIN, 11));
         notaMaterial.setForeground(Estilo.LAVANDA);
         notaMaterial.setBounds(14, 344, 196, 16);
