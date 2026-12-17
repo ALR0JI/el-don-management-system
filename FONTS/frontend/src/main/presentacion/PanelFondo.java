@@ -12,16 +12,22 @@ import javax.swing.JPanel;
  * @author Noa
  */
 
-//Se hace aparte porque lo utilizan todas las vistas
+//Se hace aparte porque lo utilizan varias vistas
 public class PanelFondo extends JPanel {
 
-    private final BufferedImage fondo;
+    private BufferedImage fondo;
 
     public PanelFondo(String rutaImagen) {
         fondo = Estilo.imagen(rutaImagen);
         setLayout(null);
         setPreferredSize(new Dimension(Estilo.ANCHO, Estilo.ALTO));
         setBackground(Estilo.MORADO_OSCURO);
+    }
+
+    //Lo usa el panel principal para cambiar la imagen según la hora
+    public void cambiarFondo(BufferedImage nuevoFondo) {
+        fondo = nuevoFondo;
+        repaint();
     }
 
     @Override

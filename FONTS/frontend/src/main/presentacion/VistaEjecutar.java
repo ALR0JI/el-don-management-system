@@ -51,7 +51,7 @@ public class VistaEjecutar extends JDialog {
     private final JLabel labelEstadoEquipo = new JLabel();
 
     //panel material
-    private final DefaultTableModel modeloMaterial = crearModelo("Material", "Necesita", "Tienes");
+    private final DefaultTableModel modeloMaterial = Estilo.crearModelo("Material", "Necesita", "Tienes");
     private final JTable tablaMaterial = new JTable(modeloMaterial);
     private final List<Boolean> filasMaterialFaltante = new ArrayList<>();
     private final JLabel labelAvisoMaterial = new JLabel();
@@ -138,7 +138,9 @@ public class VistaEjecutar extends JDialog {
         JPanel panelMaterial = crearTarjetaSeccion("MATERIAL", 508, 220, 408, 246);
         panelRaiz.add(panelMaterial);
 
-        configurarTabla(tablaMaterial, 226, 72, 72);
+        Estilo.configurarTabla(tablaMaterial, 226, 72, 72);
+        tablaMaterial.setFont(Estilo.fuenteTexto(Font.PLAIN, 12));
+        tablaMaterial.setRowSelectionAllowed(false);
         configurarRenderersMaterial();
 
         JScrollPane scrollMaterial = new JScrollPane(tablaMaterial);
@@ -447,34 +449,6 @@ public class VistaEjecutar extends JDialog {
 
         for (int col = 0; col < 3; col++) {
             tablaMaterial.getColumnModel().getColumn(col).setCellRenderer(renderer);
-        }
-    }
-
-    private static DefaultTableModel crearModelo(String... columnas) {
-        return new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
-    }
-
-    private void configurarTabla(JTable tabla, int... anchos) {
-        tabla.setFont(Estilo.fuenteTexto(Font.PLAIN, 12));
-        tabla.setRowHeight(26);
-        tabla.setBackground(Estilo.PANEL);
-        tabla.setForeground(Estilo.TEXTO);
-        tabla.setGridColor(Estilo.LINEA_TABLA);
-        tabla.setSelectionBackground(Estilo.SELECCION);
-        tabla.setSelectionForeground(Estilo.BLANCO);
-        tabla.setFillsViewportHeight(true);
-        tabla.setRowSelectionAllowed(false);
-        tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getTableHeader().setFont(Estilo.fuenteTexto(Font.BOLD, 12));
-        tabla.getTableHeader().setBackground(Estilo.PANEL);
-        tabla.getTableHeader().setForeground(Estilo.LAVANDA);
-        for (int i = 0; i < anchos.length; i++) {
-            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
         }
     }
 

@@ -46,7 +46,7 @@ public class VistaMisiones extends JPanel {
             "Todas", "Disponible", "En curso", "Completada", "Fallida", "Bloqueada"
     });
     private final JLabel labelContador = new JLabel("0 misiones  ordenadas por botín");
-    private final DefaultTableModel modeloMisiones = crearModelo("Misión", "Estado", "Botín", "Fallo", "Duración");
+    private final DefaultTableModel modeloMisiones = Estilo.crearModelo("Misión", "Estado", "Botín", "Fallo", "Duración");
     private final JTable tablaMisiones = new JTable(modeloMisiones);
 
     // panel derecho
@@ -117,7 +117,8 @@ public class VistaMisiones extends JPanel {
         panelContenido.add(labelContador);
 
         //tabla misiones
-        configurarTabla(tablaMisiones, 200, 120, 130, 75, 95);
+        Estilo.configurarTabla(tablaMisiones, 200, 120, 130, 75, 95);
+        tablaMisiones.setRowHeight(32);
         tablaMisiones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         configurarRenderersTabla();
 
@@ -508,33 +509,6 @@ public class VistaMisiones extends JPanel {
         tablaMisiones.getColumnModel().getColumn(2).setCellRenderer(derecha);
         tablaMisiones.getColumnModel().getColumn(3).setCellRenderer(derecha);
         tablaMisiones.getColumnModel().getColumn(4).setCellRenderer(derecha);
-    }
-
-    private static DefaultTableModel crearModelo(String... columnas) {
-        return new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
-    }
-
-    private void configurarTabla(JTable tabla, int... anchos) {
-        tabla.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        tabla.setRowHeight(32);
-        tabla.setBackground(Estilo.PANEL);
-        tabla.setForeground(Estilo.TEXTO);
-        tabla.setGridColor(Estilo.LINEA_TABLA);
-        tabla.setSelectionBackground(Estilo.SELECCION);
-        tabla.setSelectionForeground(Estilo.BLANCO);
-        tabla.setFillsViewportHeight(true);
-        tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getTableHeader().setFont(Estilo.fuenteTexto(Font.BOLD, 12));
-        tabla.getTableHeader().setBackground(Estilo.PANEL);
-        tabla.getTableHeader().setForeground(Estilo.LAVANDA);
-        for (int i = 0; i < anchos.length; i++) {
-            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
-        }
     }
 
     private static String formatearLineaDetalle(String etiqueta, String contenidoHtml) {

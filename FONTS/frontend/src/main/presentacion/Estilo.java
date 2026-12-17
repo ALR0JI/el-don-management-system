@@ -13,6 +13,8 @@ import java.net.URL;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * Datos que se comparten en todos los ficheros de presentacion
@@ -92,6 +94,40 @@ public final class Estilo {
                 boton.setBackground(colorNormal);
             }
         });
+    }
+
+    /**
+     * Modelo de tabla de solo lectura con las columnas indicadas.
+     */
+    public static DefaultTableModel crearModelo(String... columnas) {
+        return new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return false;
+            }
+        };
+    }
+
+    /**
+     * Para que todas las tablas tengan el mismo estilo.
+     * Los anchos se aplican a las columnas en orden.
+     */
+    public static void configurarTabla(JTable tabla, int... anchos) {
+        tabla.setFont(fuenteTexto(Font.PLAIN, 13));
+        tabla.setRowHeight(26);
+        tabla.setBackground(PANEL);
+        tabla.setForeground(TEXTO);
+        tabla.setGridColor(LINEA_TABLA);
+        tabla.setSelectionBackground(SELECCION);
+        tabla.setSelectionForeground(BLANCO);
+        tabla.setFillsViewportHeight(true);
+        tabla.getTableHeader().setReorderingAllowed(false);
+        tabla.getTableHeader().setFont(fuenteTexto(Font.BOLD, 12));
+        tabla.getTableHeader().setBackground(PANEL);
+        tabla.getTableHeader().setForeground(LAVANDA);
+        for (int i = 0; i < anchos.length; i++) {
+            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
+        }
     }
 
     /**

@@ -46,14 +46,14 @@ public class VistaImportar extends PanelFondo {
     //Apartado de Secuaces
     private final JLabel labelFicheroBanda = new JLabel(SIN_FICHERO);
     private final JButton botonImportarBanda = new JButton("IMPORTAR");
-    private final DefaultTableModel modeloBanda = crearModelo("Nombre", "Rol");
+    private final DefaultTableModel modeloBanda = Estilo.crearModelo("Nombre", "Rol");
     private final JTable tablaBanda = new JTable(modeloBanda);
     private final JTextArea textoAvisosBanda = new JTextArea();
 
     //Apartado de Misiones
     private final JLabel labelFicheroGolpes = new JLabel(SIN_FICHERO);
     private final JButton botonImportarGolpes = new JButton("IMPORTAR");
-    private final DefaultTableModel modeloGolpes = crearModelo("Misión", "Botín", "Plantilla", "Fallo", "Depende de");
+    private final DefaultTableModel modeloGolpes = Estilo.crearModelo("Misión", "Botín", "Plantilla", "Fallo", "Depende de");
     private final JTable tablaGolpes = new JTable(modeloGolpes);
     private final JTextArea textoAvisosGolpes = new JTextArea();
 
@@ -82,7 +82,7 @@ public class VistaImportar extends PanelFondo {
         add(labelDon);
 
         //Panel Secuaces
-        configurarTabla(tablaBanda, 170, 118);
+        Estilo.configurarTabla(tablaBanda, 170, 118);
         JPanel panelBanda = crearPanel("LA BANDA", labelFicheroBanda, botonImportarBanda,
                 tablaConNota(tablaBanda,
                         "El apodo no sale aquí,<br>pero se verá en la partida."),
@@ -91,7 +91,7 @@ public class VistaImportar extends PanelFondo {
         add(panelBanda);
 
         //Panel Misiones
-        configurarTabla(tablaGolpes, 140, 100, 100, 44, 82);
+        Estilo.configurarTabla(tablaGolpes, 140, 100, 100, 44, 82);
         JPanel panelGolpes = crearPanel("LOS GOLPES", labelFicheroGolpes, botonImportarGolpes,
                 tablaConNota(tablaGolpes,
                         "C conductor · A asalto · H hacker · Ce cerrajero · N negociador<br>"
@@ -282,33 +282,6 @@ public class VistaImportar extends PanelFondo {
         panel.add(new JScrollPane(tabla), BorderLayout.CENTER);
         panel.add(labelNota, BorderLayout.SOUTH);
         return panel;
-    }
-
-    private static DefaultTableModel crearModelo(String... columnas) {
-        return new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
-    }
-
-    private void configurarTabla(JTable tabla, int... anchos) {
-        tabla.setFont(Estilo.fuenteTexto(java.awt.Font.PLAIN, 13));
-        tabla.setRowHeight(26);
-        tabla.setBackground(Estilo.PANEL);
-        tabla.setForeground(Estilo.TEXTO);
-        tabla.setGridColor(Estilo.LINEA_TABLA);
-        tabla.setSelectionBackground(Estilo.SELECCION);
-        tabla.setSelectionForeground(Estilo.BLANCO);
-        tabla.setFillsViewportHeight(true);
-        tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getTableHeader().setFont(Estilo.fuenteTexto(java.awt.Font.BOLD, 12));
-        tabla.getTableHeader().setBackground(Estilo.PANEL);
-        tabla.getTableHeader().setForeground(Estilo.LAVANDA);
-        for (int i = 0; i < anchos.length; i++) {
-            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
-        }
     }
 
 

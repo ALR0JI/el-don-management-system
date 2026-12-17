@@ -43,7 +43,7 @@ public class VistaEstadisticas extends JPanel {
     private final JLabel labelTituloSaldo = new JLabel("Saldo actual en caja");
     private final JLabel labelSaldoCaja = new JLabel("$0");
 
-    private final DefaultTableModel modeloMovimientos = crearModelo(
+    private final DefaultTableModel modeloMovimientos = Estilo.crearModelo(
             "ID", "Hora", "Tipo", "Concepto", "Importe");
     private final JTable tablaMovimientos = new JTable(modeloMovimientos);
 
@@ -114,7 +114,8 @@ public class VistaEstadisticas extends JPanel {
         panelCaja.add(labelSaldoCaja);
 
         //tabla movimientos
-        configurarTabla(tablaMovimientos, 64, 96, 120, 564, 160);
+        Estilo.configurarTabla(tablaMovimientos, 64, 96, 120, 564, 160);
+        tablaMovimientos.setRowHeight(30);
         tablaMovimientos.setRowSelectionAllowed(false);
         tablaMovimientos.setFocusable(false);
         configurarRenderersTabla();
@@ -327,33 +328,6 @@ public class VistaEstadisticas extends JPanel {
                 return c;
             }
         });
-    }
-
-    private static DefaultTableModel crearModelo(String... columnas) {
-        return new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
-    }
-
-    private void configurarTabla(JTable tabla, int... anchos) {
-        tabla.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        tabla.setRowHeight(30);
-        tabla.setBackground(Estilo.PANEL);
-        tabla.setForeground(Estilo.TEXTO);
-        tabla.setGridColor(Estilo.LINEA_TABLA);
-        tabla.setSelectionBackground(Estilo.SELECCION);
-        tabla.setSelectionForeground(Estilo.BLANCO);
-        tabla.setFillsViewportHeight(true);
-        tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getTableHeader().setFont(Estilo.fuenteTexto(Font.BOLD, 12));
-        tabla.getTableHeader().setBackground(Estilo.PANEL);
-        tabla.getTableHeader().setForeground(Estilo.LAVANDA);
-        for (int i = 0; i < anchos.length; i++) {
-            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
-        }
     }
 
     private static String formatearEstado(String estadoRaw) {

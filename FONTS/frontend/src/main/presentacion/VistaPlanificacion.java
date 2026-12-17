@@ -39,7 +39,7 @@ public class VistaPlanificacion extends JPanel {
     private final JLabel labelBotinPendiente = new JLabel("$0");
 
     //tabla
-    private final DefaultTableModel modeloPlanificacion = crearModelo(
+    private final DefaultTableModel modeloPlanificacion = Estilo.crearModelo(
             "#", "Misión", "Ubicación", "Estado", "Botín", "Fallo", "Duración");
     private final JTable tablaPlanificacion = new JTable(modeloPlanificacion);
 
@@ -92,7 +92,8 @@ public class VistaPlanificacion extends JPanel {
         panelContenido.add(labelBotinPendiente);
 
         //tabla orden recomendado
-        configurarTabla(tablaPlanificacion, 46, 230, 230, 140, 160, 110, 120);
+        Estilo.configurarTabla(tablaPlanificacion, 46, 230, 230, 140, 160, 110, 120);
+        tablaPlanificacion.setRowHeight(34);
         tablaPlanificacion.setRowSelectionAllowed(false);
         tablaPlanificacion.setFocusable(false);
         configurarRenderersTabla();
@@ -195,33 +196,6 @@ public class VistaPlanificacion extends JPanel {
         derecha.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 12));
         tablaPlanificacion.getColumnModel().getColumn(5).setCellRenderer(derecha);
         tablaPlanificacion.getColumnModel().getColumn(6).setCellRenderer(derecha);
-    }
-
-    private static DefaultTableModel crearModelo(String... columnas) {
-        return new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
-    }
-
-    private void configurarTabla(JTable tabla, int... anchos) {
-        tabla.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        tabla.setRowHeight(34);
-        tabla.setBackground(Estilo.PANEL);
-        tabla.setForeground(Estilo.TEXTO);
-        tabla.setGridColor(Estilo.LINEA_TABLA);
-        tabla.setSelectionBackground(Estilo.SELECCION);
-        tabla.setSelectionForeground(Estilo.BLANCO);
-        tabla.setFillsViewportHeight(true);
-        tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getTableHeader().setFont(Estilo.fuenteTexto(Font.BOLD, 12));
-        tabla.getTableHeader().setBackground(Estilo.PANEL);
-        tabla.getTableHeader().setForeground(Estilo.LAVANDA);
-        for (int i = 0; i < anchos.length; i++) {
-            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
-        }
     }
 
     private static String formatearEstado(String estadoRaw) {
