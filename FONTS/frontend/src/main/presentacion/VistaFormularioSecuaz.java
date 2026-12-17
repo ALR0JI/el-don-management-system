@@ -1,0 +1,187 @@
+package presentacion;
+
+import java.awt.Font;
+import java.awt.Frame;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Locale;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+/**
+ * @author Pol
+ */
+public class VistaFormularioSecuaz extends JDialog {
+
+    private static final String[] ESPECIALIDADES = {
+            "Conductor", "Asalto", "Hacker", "Cerrajero", "Negociador"
+    };
+
+    private final CtrlPresentacion iCtrlPresentacion;
+    private final Integer idSecuaz;
+
+    private final JLabel labelTitulo = new JLabel();
+    private final JLabel labelSubtitulo = new JLabel("Los campos con * son obligatorios");
+    private final JTextField campoNombre = new JTextField();
+    private final JTextField campoApodo = new JTextField();
+    private final JComboBox<String> comboEspecialidad = new JComboBox<>(ESPECIALIDADES);
+    private final JLabel labelNotaEspecialidad = new JLabel("Al editar, la especialidad no se puede cambiar.");
+
+    private final JButton botonCancelar = new JButton("CANCELAR");
+    private final JButton botonGuardar = new JButton("GUARDAR");
+
+    public VistaFormularioSecuaz(Frame owner, CtrlPresentacion pCtrlPresentacion, Integer pIdSecuaz) {
+        super(owner, true);
+        iCtrlPresentacion = pCtrlPresentacion;
+        idSecuaz = pIdSecuaz;
+        inicializarComponentes();
+        if (idSecuaz != null) {
+            cargarSecuaz();
+        }
+        setLocationRelativeTo(owner);
+    }
+
+    private void inicializarComponentes() {
+        setUndecorated(true);
+        setSize(440, 412);
+
+        JPanel panelRaiz = new JPanel(null);
+        panelRaiz.setBackground(Estilo.PANEL);
+        panelRaiz.setBorder(BorderFactory.createLineBorder(Estilo.BLANCO, 2));
+        setContentPane(panelRaiz);
+
+        boolean editando = idSecuaz != null;
+
+        labelTitulo.setText(editando ? "EDITAR SECUAZ" : "NUEVO SECUAZ");
+        labelTitulo.setFont(Estilo.fuenteTitulos(28f));
+        labelTitulo.setForeground(Estilo.BLANCO);
+        labelTitulo.setBounds(24, 20, 392, 34);
+        panelRaiz.add(labelTitulo);
+
+        labelSubtitulo.setFont(Estilo.fuenteTexto(Font.PLAIN, 12));
+        labelSubtitulo.setForeground(Estilo.LAVANDA);
+        labelSubtitulo.setBounds(24, 54, 392, 18);
+        panelRaiz.add(labelSubtitulo);
+
+        anadirEtiqueta(panelRaiz, "Nombre *", 92);
+        configurarCampo(campoNombre, 112);
+        panelRaiz.add(campoNombre);
+
+        anadirEtiqueta(panelRaiz, "Apodo *", 160);
+        configurarCampo(campoApodo, 180);
+        panelRaiz.add(campoApodo);
+
+        anadirEtiqueta(panelRaiz, "Especialidad *", 228);
+        comboEspecialidad.setFont(Estilo.fuenteTexto(Font.PLAIN, 14));
+        comboEspecialidad.setBackground(Estilo.AVISO_NEUTRO_FONDO);
+        comboEspecialidad.setForeground(Estilo.TEXTO);
+        comboEspecialidad.setBounds(24, 248, 392, 36);
+        comboEspecialidad.setEnabled(!editando);
+        panelRaiz.add(comboEspecialidad);
+
+        labelNotaEspecialidad.setFont(Estilo.fuenteTexto(Font.PLAIN, 11));
+        labelNotaEspecialidad.setForeground(Estilo.LAVANDA);
+        labelNotaEspecialidad.setBounds(24, 288, 392, 16);
+        labelNotaEspecialidad.setVisible(editando);
+        panelRaiz.add(labelNotaEspecialidad);
+
+        Estilo.aplicarEstiloBoton(botonCancelar, Estilo.MORADO_OSCURO, Estilo.ROSA, 16f);
+        botonCancelar.setBounds(24, 340, 188, 48);
+        panelRaiz.add(botonCancelar);
+
+        Estilo.aplicarEstiloBoton(botonGuardar, Estilo.ROSA, Estilo.ROSA_OSCURO, 16f);
+        botonGuardar.setBounds(228, 340, 188, 48);
+        panelRaiz.add(botonGuardar);
+
+        getRootPane().setDefaultButton(botonGuardar);
+
+        botonCancelar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                actionPerformed_botonCancelar(event);
+            }
+        });
+        botonGuardar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                actionPerformed_botonGuardar(event);
+            }
+        });
+    }
+
+    private void cargarSecuaz() {
+        try {
+            String[] s = iCtrlPresentacion.consultarSecuaz(idSecuaz);
+            campoNombre.setText(s[1]);
+            campoApodo.setText(s[2]);
+            comboEspecialidad.setSelectedItem(capitalizar(s[3]));
+        } catch (RuntimeException e) {
+            mostrarError("No se ha podido cargar el secuaz", e.getMessage());
+        }
+    }
+
+
+    private void actionPerformed_botonCancelar(ActionEvent event) {
+        dispose();
+    }
+
+    private void actionPerformed_botonGuardar(ActionEvent event) {
+        String nombre = campoNombre.getText().trim();
+        String apodo = campoApodo.getText().trim();
+        String especialidad = (String) comboEspecialidad.getSelectedItem();
+
+        if (nombre.isEmpty() || apodo.isEmpty() || especialidad == null) {
+            JOptionPane.showMessageDialog(this, "Rellena el nombre, el apodo y la especialidad.",
+                    "Faltan datos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            if (idSecuaz == null) {
+                iCtrlPresentacion.añadirSecuaz(nombre, apodo, especialidad.toUpperCase(Locale.ROOT));
+            } else {
+                iCtrlPresentacion.modificarSecuaz(idSecuaz, nombre, apodo);
+            }
+            dispose();
+        } catch (RuntimeException e) {
+            mostrarError("No se ha podido guardar", e.getMessage());
+        }
+    }
+
+
+    private void anadirEtiqueta(JPanel panel, String texto, int y) {
+        JLabel label = new JLabel(texto);
+        label.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
+        label.setForeground(Estilo.LAVANDA);
+        label.setBounds(24, y, 392, 18);
+        panel.add(label);
+    }
+
+    private void configurarCampo(JTextField campo, int y) {
+        campo.setFont(Estilo.fuenteTexto(Font.PLAIN, 14));
+        campo.setBackground(Estilo.AVISO_NEUTRO_FONDO);
+        campo.setForeground(Estilo.TEXTO);
+        campo.setCaretColor(Estilo.BLANCO);
+        campo.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Estilo.BORDE_PANEL, 1),
+                BorderFactory.createEmptyBorder(2, 10, 2, 10)));
+        campo.setBounds(24, y, 392, 36);
+    }
+
+    private static String capitalizar(String texto) {
+        if (texto == null || texto.isEmpty()) {
+            return "";
+        }
+        return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
+    }
+
+    private void mostrarError(String titulo, String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
+    }
+}

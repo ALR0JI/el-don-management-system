@@ -18,6 +18,10 @@ public class CtrlPresentacion {
     private final VistaMisiones vistaMisiones;
     private final VistaPlanificacion vistaPlanificacion;
     private final VistaEstadisticas vistaEstadisticas;
+    private final VistaSecuaces vistaSecuaces;
+    private final VistaWantedIn vistaWantedIn;
+    private final VistaMercadoNegro vistaMercadoNegro;
+    private final VistaRondaAutomatica vistaRondaAutomatica;
 
     public CtrlPresentacion() {
         ctrlDominio = CtrlDominio.getInstance();
@@ -28,6 +32,10 @@ public class CtrlPresentacion {
         vistaMisiones = new VistaMisiones(this);
         vistaPlanificacion = new VistaPlanificacion(this);
         vistaEstadisticas = new VistaEstadisticas(this);
+        vistaSecuaces = new VistaSecuaces(this);
+        vistaWantedIn = new VistaWantedIn(this);
+        vistaMercadoNegro = new VistaMercadoNegro(this);
+        vistaRondaAutomatica = new VistaRondaAutomatica(this);
     }
 
     public void inicializarPresentacion() {
@@ -37,6 +45,10 @@ public class CtrlPresentacion {
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_MISIONES, vistaMisiones);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_PLANIFICACION, vistaPlanificacion);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_ESTADISTICAS, vistaEstadisticas);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_SECUACES, vistaSecuaces);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_WANTEDIN, vistaWantedIn);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_MERCADO, vistaMercadoNegro);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_RONDA, vistaRondaAutomatica);
         //Poner la persistencia aqui
         vistaTitulo.mostrarContinuar(false);
         vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_TITULO);
@@ -59,6 +71,14 @@ public class CtrlPresentacion {
             vistaPlanificacion.actualizar();
         } else if (VistaPrincipal.PANTALLA_ESTADISTICAS.equals(nombre)) {
             vistaEstadisticas.actualizar();
+        } else if (VistaPrincipal.PANTALLA_SECUACES.equals(nombre)) {
+            vistaSecuaces.actualizar();
+        } else if (VistaPrincipal.PANTALLA_WANTEDIN.equals(nombre)) {
+            vistaWantedIn.actualizar();
+        } else if (VistaPrincipal.PANTALLA_MERCADO.equals(nombre)) {
+            vistaMercadoNegro.actualizar();
+        } else if (VistaPrincipal.PANTALLA_RONDA.equals(nombre)) {
+            vistaRondaAutomatica.actualizar();
         }
         vistaPrincipal.mostrarPantalla(nombre);
     }
@@ -70,6 +90,16 @@ public class CtrlPresentacion {
 
     public void abrirEjecutar(String nombreClave) {
         VistaEjecutar dialogo = new VistaEjecutar(vistaPrincipal.getFrame(), this, nombreClave);
+        dialogo.setVisible(true);
+    }
+
+    public void abrirFormularioSecuaz(Integer idSecuaz) {
+        VistaFormularioSecuaz dialogo = new VistaFormularioSecuaz(vistaPrincipal.getFrame(), this, idSecuaz);
+        dialogo.setVisible(true);
+    }
+
+    public void abrirEstadisticasSecuaz(int idSecuaz) {
+        VistaEstadisticasSecuaz dialogo = new VistaEstadisticasSecuaz(vistaPrincipal.getFrame(), this, idSecuaz);
         dialogo.setVisible(true);
     }
 
