@@ -202,6 +202,13 @@ public class VistaPanelInicio extends PanelFondo {
                 actionPerformed_botonAvanzar(event);
             }
         });
+
+        botonMenu.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                actionPerformed_botonMenu(event);
+            }
+        });
     }
 
     private JPanel crearPanelGolpes() {
@@ -330,6 +337,10 @@ public class VistaPanelInicio extends PanelFondo {
                     "Golpes terminados", JOptionPane.INFORMATION_MESSAGE);
         }
         actualizar();
+    }
+
+    private void actionPerformed_botonMenu(ActionEvent event) {
+        iCtrlPresentacion.abrirMenu();
     }
 
     private void actionPerformed_botonSeccion(String pantalla) {

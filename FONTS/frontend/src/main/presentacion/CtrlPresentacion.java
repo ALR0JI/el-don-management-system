@@ -103,6 +103,11 @@ public class CtrlPresentacion {
         dialogo.setVisible(true);
     }
 
+    public void abrirMenu() {
+        VistaMenu dialogo = new VistaMenu(vistaPrincipal.getFrame(), this);
+        dialogo.setVisible(true);
+    }
+
     public void salir() {
         //Poner la persistencia aqui
         vistaPrincipal.cerrar();
