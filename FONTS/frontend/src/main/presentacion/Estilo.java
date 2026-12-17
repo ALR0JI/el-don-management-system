@@ -10,6 +10,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.util.Locale;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -128,6 +129,13 @@ public final class Estilo {
         for (int i = 0; i < anchos.length; i++) {
             tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
         }
+    }
+
+    /**
+     * Dinero con puntos de miles: 1250000 -> "$1.250.000".
+     */
+    public static String formatearDinero(long cantidad) {
+        return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
     }
 
     /**

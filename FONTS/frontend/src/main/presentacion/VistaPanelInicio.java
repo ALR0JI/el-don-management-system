@@ -5,7 +5,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.util.List;
-import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -68,7 +67,7 @@ public class VistaPanelInicio extends PanelFondo {
      */
     public void actualizar() {
         int hora = iCtrlPresentacion.horaActual();
-        labelCaja.setText(formatearDinero(iCtrlPresentacion.consultarCaja()));
+        labelCaja.setText(Estilo.formatearDinero(iCtrlPresentacion.consultarCaja()));
         labelDia.setText(formatearHora(hora));
         labelHoraJuego.setText("Hora de juego " + hora);
         actualizarFondo(hora);
@@ -200,6 +199,13 @@ public class VistaPanelInicio extends PanelFondo {
             @Override
             public void actionPerformed(ActionEvent event) {
                 actionPerformed_botonAvanzar(event);
+            }
+        });
+
+        botonAvisos.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                actionPerformed_botonAvisos(event);
             }
         });
 
@@ -339,6 +345,11 @@ public class VistaPanelInicio extends PanelFondo {
         actualizar();
     }
 
+    private void actionPerformed_botonAvisos(ActionEvent event) {
+        iCtrlPresentacion.abrirAvisos();
+        actualizar();
+    }
+
     private void actionPerformed_botonMenu(ActionEvent event) {
         iCtrlPresentacion.abrirMenu();
     }
@@ -358,10 +369,6 @@ public class VistaPanelInicio extends PanelFondo {
         return total;
     }
 
-    private static String formatearDinero(long cantidad) {
-        return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
-    }
-    
     private static String formatearHora(int hora) {
         int dia = hora / 24 + 1;
         int horaDelDia = hora % 24;
