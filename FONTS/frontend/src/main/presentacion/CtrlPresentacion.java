@@ -14,6 +14,7 @@ public class CtrlPresentacion {
     private final VistaPrincipal vistaPrincipal;
     private final VistaTitulo vistaTitulo;
     private final VistaImportar vistaImportar;
+    private final VistaPanelInicio vistaPanelInicio;
     private final VistaMisiones vistaMisiones;
     private final VistaPlanificacion vistaPlanificacion;
     private final VistaEstadisticas vistaEstadisticas;
@@ -23,6 +24,7 @@ public class CtrlPresentacion {
         vistaPrincipal = new VistaPrincipal(this);
         vistaTitulo = new VistaTitulo(this);
         vistaImportar = new VistaImportar(this);
+        vistaPanelInicio = new VistaPanelInicio(this);
         vistaMisiones = new VistaMisiones(this);
         vistaPlanificacion = new VistaPlanificacion(this);
         vistaEstadisticas = new VistaEstadisticas(this);
@@ -31,6 +33,7 @@ public class CtrlPresentacion {
     public void inicializarPresentacion() {
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_TITULO, vistaTitulo);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_IMPORTAR, vistaImportar);
+        vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_INICIO, vistaPanelInicio);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_MISIONES, vistaMisiones);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_PLANIFICACION, vistaPlanificacion);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_ESTADISTICAS, vistaEstadisticas);
@@ -48,7 +51,9 @@ public class CtrlPresentacion {
     }
 
     public void mostrarPantalla(String nombre) {
-        if (VistaPrincipal.PANTALLA_MISIONES.equals(nombre)) {
+        if (VistaPrincipal.PANTALLA_INICIO.equals(nombre)) {
+            vistaPanelInicio.actualizar();
+        } else if (VistaPrincipal.PANTALLA_MISIONES.equals(nombre)) {
             vistaMisiones.actualizar();
         } else if (VistaPrincipal.PANTALLA_PLANIFICACION.equals(nombre)) {
             vistaPlanificacion.actualizar();

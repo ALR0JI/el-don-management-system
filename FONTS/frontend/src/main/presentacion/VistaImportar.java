@@ -215,10 +215,8 @@ public class VistaImportar extends PanelFondo {
         try {
             iCtrlPresentacion.empezarPartida();
         } catch (UnsupportedOperationException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Los datos se han guardado, pero la partida todavía no se puede empezar.",
-                    "Pendiente", JOptionPane.INFORMATION_MESSAGE);
         }
+        iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
     //Construir la interfaz
