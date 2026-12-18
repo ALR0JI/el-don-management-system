@@ -18,6 +18,10 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla de estadísticas de la partida. Muestra la caja del Don y la lista de los últimos movimientos. 
+ * También muestra los tres secuaces que han hecho más misiones, las tres misiones con mayor botín y 
+ * los tres puntos calientes, es decir, las misiones en las que más veces se ha fracasado.
+ *
  * @author Adrià
  */
 public class VistaEstadisticas extends JPanel {
@@ -47,11 +51,17 @@ public class VistaEstadisticas extends JPanel {
             "ID", "Hora", "Tipo", "Concepto", "Importe");
     private final JTable tablaMovimientos = new JTable(modeloMovimientos);
 
+    /**
+     * Crea la pantalla de estadísticas e inicializa sus componentes visuales.
+     *
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaEstadisticas(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, las tarjetas de rankings, el panel de movimientos de caja, la tabla y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -136,6 +146,9 @@ public class VistaEstadisticas extends JPanel {
     }
 
     //recarga los tres rankings, el saldo en caja y el historial de movimientos
+    /**
+     * Recarga desde el controlador los tres rankings, el saldo actual de la caja del Don y el historial de movimientos mostrado del más reciente al más antiguo.
+     */
     public void actualizar() {
         List<String[]> operativos;
         List<String[]> golpes;
@@ -175,6 +188,7 @@ public class VistaEstadisticas extends JPanel {
         }
     }
 
+    /** Actualiza las tres posiciones de la tarjeta del ranking de operativos con más golpes realizados. */
     private void actualizarTopOperativos(List<String[]> operativos) {
         for (int i = 0; i < 3; i++) {
             if (i < operativos.size()) {
@@ -195,6 +209,7 @@ public class VistaEstadisticas extends JPanel {
         }
     }
 
+    /** Actualiza las tres posiciones de la tarjeta del ranking de golpes con mayor botín objetivo. */
     private void actualizarTopGolpes(List<String[]> golpes) {
         for (int i = 0; i < 3; i++) {
             if (i < golpes.size()) {
@@ -212,6 +227,7 @@ public class VistaEstadisticas extends JPanel {
         }
     }
 
+    /** Actualiza las tres posiciones de la tarjeta de puntos calientes con más intentos fallidos. */
     private void actualizarTopCalientes(List<String[]> calientes) {
         for (int i = 0; i < 3; i++) {
             if (i < calientes.size()) {
@@ -233,12 +249,14 @@ public class VistaEstadisticas extends JPanel {
 
     //acciones
 
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
     //formateo interfaz
 
+    /** Crea una tarjeta de ranking con título, subtítulo y tres etiquetas de fila posicionadas en el panel. */
     private JPanel crearTarjetaTop(String titulo, String subtitulo, JLabel[] filas,
                                    int x, int y, int ancho, int alto) {
         JPanel tarjeta = new JPanel(null);
@@ -273,6 +291,7 @@ public class VistaEstadisticas extends JPanel {
         return tarjeta;
     }
 
+    /** Genera el HTML formateado de una fila de ranking con puesto, texto principal, subtítulo y métrica destacada. */
     private static String formatearFilaRanking(int puesto, String principal, String secundario,
                                                String metrica, String colorMetricaHex) {
         return "<html><table width='288' cellpadding='0' cellspacing='0'><tr>"
@@ -283,10 +302,13 @@ public class VistaEstadisticas extends JPanel {
                 + metrica + "</b></font></td>"
                 + "</tr></table></html>";
     }
+
+    /** Genera el HTML formateado de una posición vacía de ranking con el puesto y el texto indicados. */
     private static String formatearFilaVacia(int puesto, String texto) {
-        return "<html><font color='#B9A3E3'>#" + puesto + "  " + texto + "</font></html>";
+        return "<html><font color='#B9A3E3'>#" + puesto + "  " + texto + "</font></html>";
     }
 
+    /** Configura los renderizadores de la tabla de movimientos para alinear columnas y colorear tipos e importes. */
     private void configurarRenderersTabla() {
         //columna id (0) y hora (1)
         DefaultTableCellRenderer centroLavanda = new DefaultTableCellRenderer();
@@ -330,6 +352,7 @@ public class VistaEstadisticas extends JPanel {
         });
     }
 
+    /** Convierte un estado de misión en texto legible para mostrarlo en la interfaz. */
     private static String formatearEstado(String estadoRaw) {
         if (estadoRaw == null || estadoRaw.isEmpty()) {
             return "";
@@ -340,6 +363,7 @@ public class VistaEstadisticas extends JPanel {
         return capitalizar(estadoRaw);
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -347,10 +371,12 @@ public class VistaEstadisticas extends JPanel {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Formatea una cantidad monetaria con el símbolo de dólar y separadores de miles. */
     private static String formatearDinero(long cantidad) {
         return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
     }
 
+    /** Convierte una cantidad monetaria en texto al formato con símbolo de dólar y separadores de miles. */
     private static String formatearDineroStr(String cantidadStr) {
         try {
             return formatearDinero(Long.parseLong(cantidadStr.trim()));
@@ -359,6 +385,7 @@ public class VistaEstadisticas extends JPanel {
         }
     }
 
+    /** Formatea el importe de un movimiento anteponiendo el signo menos si es un gasto o negativo y el signo más en caso contrario. */
     private static String formatearImporteMovimiento(String importeStr, String tipoRaw) {
         try {
             long valor = Long.parseLong(importeStr.trim());
@@ -370,6 +397,7 @@ public class VistaEstadisticas extends JPanel {
         }
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

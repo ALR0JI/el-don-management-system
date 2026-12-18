@@ -25,6 +25,10 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla de gestión de las misiones. Lista las misiones según su estado y muestra el detalle de la seleccionada. 
+ * Desde aquí se crean y modifican misiones, se eliminan, se consulta el análisis de impacto de la seleccionada, con su cadena de 
+ * prerrequisitos y las misiones que desbloquearía al completarse, y se abre la ejecución manual de una misión.
+ *
  * @author Adrià
  */
 public class VistaMisiones extends JPanel {
@@ -69,11 +73,17 @@ public class VistaMisiones extends JPanel {
     private final JButton botonImpacto = new JButton("IMPACTO");
     private final JButton botonEliminar = new JButton("ELIMINAR");
 
+    /**
+     * Crea la pantalla de gestión de misiones e inicializa sus componentes visuales.
+     *
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaMisiones(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, los filtros, la tabla de misiones, el panel de expediente, los botones y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -258,8 +268,9 @@ public class VistaMisiones extends JPanel {
         });
     }
 
-    
-    //recarga la tabla de misiones y mantiene o actualiza el expediente seleccionado.
+    /**
+     * Recarga la tabla de misiones según el filtro de estado activo, actualiza el contador y mantiene o actualiza el expediente seleccionado.
+     */
     public void actualizar() {
         String seleccionPrevia = misionSeleccionada;
         String filtroDominio = convertirFiltroEstado((String) comboEstado.getSelectedItem());
@@ -306,19 +317,23 @@ public class VistaMisiones extends JPanel {
     }
 
     //acciones
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
+    /** Abre el formulario de creación de una nueva misión y recarga la lista al cerrarlo. */
     private void actionPerformed_botonNuevoGolpe(ActionEvent event) {
         iCtrlPresentacion.abrirFormularioMision(null);
         actualizar();
     }
 
+    /** Recarga la tabla al cambiar el filtro de estado seleccionado. */
     private void actionPerformed_comboEstado(ActionEvent event) {
         actualizar();
     }
 
+    /** Carga en el panel de expediente la misión correspondiente a la fila seleccionada en la tabla. */
     private void seleccionarFilaTabla() {
         int fila = tablaMisiones.getSelectedRow();
         if (fila >= 0) {
@@ -327,6 +342,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Abre el diálogo de ejecución manual para la misión seleccionada y recarga la lista al cerrarlo. */
     private void actionPerformed_botonEjecutar(ActionEvent event) {
         if (misionSeleccionada == null) {
             return;
@@ -335,6 +351,7 @@ public class VistaMisiones extends JPanel {
         actualizar();
     }
 
+    /** Abre el formulario de edición para la misión seleccionada y recarga la lista al cerrarlo. */
     private void actionPerformed_botonEditar(ActionEvent event) {
         if (misionSeleccionada == null) {
             return;
@@ -343,6 +360,7 @@ public class VistaMisiones extends JPanel {
         actualizar();
     }
 
+    /** Muestra un cuadro de diálogo con la cadena de prerrequisitos y los desbloqueos potenciales de la misión seleccionada. */
     private void actionPerformed_botonImpacto(ActionEvent event) {
         if (misionSeleccionada == null) {
             return;
@@ -377,6 +395,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Pide confirmación, elimina la misión seleccionada y actualiza la pantalla. */
     private void actionPerformed_botonEliminar(ActionEvent event) {
         if (misionSeleccionada == null) {
             return;
@@ -397,6 +416,7 @@ public class VistaMisiones extends JPanel {
     }
 
     //cargar el panel derecho
+    /** Consulta los datos y detalles de la misión indicada, rellena el panel de expediente y actualiza el estado de sus botones. */
     private void cargarExpediente(String nombreClave) {
         try {
             String[] datos = iCtrlPresentacion.consultarMision(nombreClave);
@@ -435,6 +455,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Restablece el panel de expediente a su estado vacío y desactiva sus botones de acción. */
     private void limpiarExpediente() {
         misionSeleccionada = null;
         labelExpNombre.setText("Sin selección");
@@ -449,6 +470,7 @@ public class VistaMisiones extends JPanel {
         actualizarEstadoBotonesExpediente(false, false);
     }
 
+    /** Habilita o deshabilita los botones del expediente y ajusta el estilo del botón de ejecutar según si hay selección y si es ejecutable. */
     private void actualizarEstadoBotonesExpediente(boolean haySeleccion, boolean ejecutable) {
         botonEjecutar.setEnabled(haySeleccion && ejecutable);
         botonEjecutar.setBackground(haySeleccion && ejecutable ? Estilo.ROSA : Estilo.AVISO_NEUTRO_FONDO);
@@ -460,6 +482,7 @@ public class VistaMisiones extends JPanel {
     }
 
     //formateo interfaz
+    /** Crea una tarjeta de métrica con título y etiqueta de valor posicionada en el panel. */
     private JPanel crearTarjetaMetrica(String titulo, JLabel labelValor, Color colorValor,
                                        int x, int y, int ancho, int alto) {
         JPanel tarjeta = new JPanel(null);
@@ -481,12 +504,14 @@ public class VistaMisiones extends JPanel {
         return tarjeta;
     }
 
+    /** Aplica la fuente, el color y la alineación comunes a una etiqueta de detalle del expediente. */
     private void configurarLabelDetalle(JLabel label) {
         label.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
         label.setForeground(Estilo.TEXTO);
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
+    /** Configura los renderizadores de la tabla de misiones para colorear el estado y alinear a la derecha las columnas numéricas. */
     private void configurarRenderersTabla() {
         //columna estado
         tablaMisiones.getColumnModel().getColumn(1).setCellRenderer(new DefaultTableCellRenderer() {
@@ -511,11 +536,13 @@ public class VistaMisiones extends JPanel {
         tablaMisiones.getColumnModel().getColumn(4).setCellRenderer(derecha);
     }
 
+    /** Envuelve una etiqueta y su contenido HTML en un bloque formateado para el panel de expediente. */
     private static String formatearLineaDetalle(String etiqueta, String contenidoHtml) {
-        return "<html><div style='width: 235px;'><font color='#B9A3E3'>" + etiqueta + "  </font>"
+        return "<html><div style='width: 235px;'><font color='#B9A3E3'>" + etiqueta + "  </font>"
                 + contenidoHtml + "</div></html>";
     }
 
+    /** Formatea el vector de plantilla de roles como texto HTML legible separado por comas. */
     private static String formatearPlantillaHTML(String[] vecPlantilla) {
         if (vecPlantilla == null || vecPlantilla.length == 0) {
             return "<font color='#ECE6F5'>-</font>";
@@ -530,6 +557,7 @@ public class VistaMisiones extends JPanel {
         return "<font color='#ECE6F5'>" + sb + "</font>";
     }
 
+    /** Formatea el vector de material requerido en HTML destacando en naranja los objetos con stock insuficiente. */
     private static String formatearMaterialHTML(String[] vecMaterial) {
         if (vecMaterial == null || vecMaterial.length == 0) {
             return "<font color='#ECE6F5'>-</font>";
@@ -553,6 +581,7 @@ public class VistaMisiones extends JPanel {
         return sb.toString();
     }
 
+    /** Formatea un vector de nombres de misiones como texto HTML separado por comas. */
     private static String formatearListaHTML(String[] nombres) {
         if (nombres == null || nombres.length == 0) {
             return "<font color='#ECE6F5'>-</font>";
@@ -560,6 +589,7 @@ public class VistaMisiones extends JPanel {
         return "<font color='#ECE6F5'>" + String.join(", ", nombres) + "</font>";
     }
 
+    /** Convierte la opción seleccionada en el filtro de estado al valor esperado por el dominio, o {@code null} si son todas. */
     private static String convertirFiltroEstado(String seleccion) {
         if (seleccion == null || "Todas".equals(seleccion)) {
             return null;
@@ -570,6 +600,7 @@ public class VistaMisiones extends JPanel {
         return seleccion.toUpperCase(Locale.ROOT);
     }
 
+    /** Convierte un estado de misión en texto legible para mostrarlo en la interfaz. */
     private static String formatearEstado(String estadoRaw) {
         if (estadoRaw == null || estadoRaw.isEmpty()) {
             return "";
@@ -580,6 +611,7 @@ public class VistaMisiones extends JPanel {
         return capitalizar(estadoRaw);
     }
 
+    /** Devuelve el color de interfaz asociado al estado formateado de la misión. */
     private static Color colorEstado(String estadoBonito) {
         switch (estadoBonito) {
             case "Disponible":
@@ -593,6 +625,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Devuelve el código de color hexadecimal asociado al estado formateado de la misión. */
     private static String colorHexEstado(String estadoBonito) {
         switch (estadoBonito) {
             case "Disponible":
@@ -606,6 +639,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -613,6 +647,7 @@ public class VistaMisiones extends JPanel {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Formatea una cantidad monetaria con el símbolo de dólar y separadores de miles. */
     private static String formatearBotin(String botin) {
         try {
             return String.format(Locale.forLanguageTag("es-ES"), "$%,d", Long.parseLong(botin.trim()));
@@ -621,6 +656,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Formatea un valor numérico como porcentaje con un decimal si no es entero. */
     private static String formatearPorcentaje(String valorStr) {
         try {
             double val = Double.parseDouble(valorStr.trim());
@@ -633,6 +669,7 @@ public class VistaMisiones extends JPanel {
         }
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

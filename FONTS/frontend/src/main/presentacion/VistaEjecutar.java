@@ -28,6 +28,11 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Diálogo que se abre desde VistaMisiones para ejecutar una misión de forma manual. 
+ * Muestra el resumen de la misión y permite elegir un secuaz libre para cada puesto de la plantilla, incluso fuera de su especialidad. 
+ * Con el equipo elegido muestra la probabilidad de éxito y compara el material que necesita la misión con el que se tiene,
+ * si falta, indica cuánto cuesta, y ese material se compra automáticamente al ejecutar la misión. 
+ *
  * @author Adrià
  */
 public class VistaEjecutar extends JDialog {
@@ -60,6 +65,13 @@ public class VistaEjecutar extends JDialog {
     private final JButton botonCancelar = new JButton("CANCELAR");
     private final JButton botonEjecutar = new JButton("¡A POR ELLOS!");
 
+    /**
+     * Crea el diálogo de ejecución manual para la misión indicada, carga sus datos y calcula el estado inicial del equipo.
+     *
+     * @param owner ventana padre del diálogo
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     * @param nombreClave nombre en clave de la misión que se va a ejecutar
+     */
     public VistaEjecutar(Frame owner, CtrlPresentacion pCtrlPresentacion, String nombreClave) {
         super(owner, true);
         iCtrlPresentacion = pCtrlPresentacion;
@@ -71,6 +83,7 @@ public class VistaEjecutar extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+    /** Configura el tamaño, el diseño visual, los paneles, los controles y los eventos del diálogo. */
     private void inicializarComponentes() {
         setUndecorated(true);
         setSize(940, 540);
@@ -185,6 +198,7 @@ public class VistaEjecutar extends JDialog {
         });
     }
 
+    /** Carga el resumen de la misión, crea los desplegables de cada puesto y rellena la tabla de material requerido. */
     private void cargarDatosMision() {
         try {
             String[] datos = iCtrlPresentacion.consultarMision(misionNombre);
@@ -276,6 +290,7 @@ public class VistaEjecutar extends JDialog {
         }
     }
 
+    /** Crea el desplegable de un puesto colocando primero a los secuaces libres cuya especialidad coincide con el rol. */
     private JComboBox<OpcionSecuaz> crearComboPuesto(String rolPuesto, List<String[]> secuacesLibres) {
         JComboBox<OpcionSecuaz> combo = new JComboBox<>();
         combo.setFont(Estilo.fuenteTexto(Font.PLAIN, 12));
@@ -307,6 +322,7 @@ public class VistaEjecutar extends JDialog {
         return combo;
     }
 
+    /** Recalcula la probabilidad de éxito, actualiza los avisos y habilita o deshabilita el botón de ejecutar según la asignación actual. */
     private void recalcularEstado() {
         Map<String, List<Integer>> asignacion = new LinkedHashMap<>();
         boolean incompleto = false;
@@ -361,10 +377,12 @@ public class VistaEjecutar extends JDialog {
     }
 
     //acciones
+    /** Cierra el diálogo al pulsar el botón de cancelar. */
     private void actionPerformed_botonCancelar(ActionEvent event) {
         dispose();
     }
 
+    /** Compra el material faltante si procede, inicia la ejecución de la misión y cierra el diálogo. */
     private void actionPerformed_botonEjecutar(ActionEvent event) {
         Map<String, List<Integer>> asignacion = recogerAsignacion();
 
@@ -394,6 +412,7 @@ public class VistaEjecutar extends JDialog {
         }
     }
 
+    /** Recoge los identificadores de los secuaces seleccionados en los desplegables agrupados por rol. */
     private Map<String, List<Integer>> recogerAsignacion() {
         Map<String, List<Integer>> asignacion = new LinkedHashMap<>();
         for (Map.Entry<String, List<JComboBox<OpcionSecuaz>>> entry : combosPorRol.entrySet()) {
@@ -410,12 +429,14 @@ public class VistaEjecutar extends JDialog {
     }
 
     //auxiliares
+    /** Habilita o deshabilita el botón de ejecutar y ajusta sus colores. */
     private void actualizarBotonEjecutar(boolean activo) {
         botonEjecutar.setEnabled(activo);
         botonEjecutar.setBackground(activo ? Estilo.ROSA : Estilo.AVISO_NEUTRO_FONDO);
         botonEjecutar.setForeground(activo ? Estilo.BLANCO : Estilo.BORDE_PANEL);
     }
 
+    /** Crea un panel con borde y título para una sección del diálogo. */
     private JPanel crearTarjetaSeccion(String titulo, int x, int y, int ancho, int alto) {
         JPanel panel = new JPanel(null);
         panel.setBackground(Estilo.PANEL);
@@ -431,6 +452,7 @@ public class VistaEjecutar extends JDialog {
         return panel;
     }
 
+    /** Configura el renderizador de la tabla de material para alinear columnas y resaltar en naranja los objetos que faltan. */
     private void configurarRenderersMaterial() {
         DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
             @Override
@@ -452,6 +474,7 @@ public class VistaEjecutar extends JDialog {
         }
     }
 
+    /** Formatea el vector de plantilla de roles en un texto legible separado por comas. */
     private static String formatearPlantillaTexto(String[] vecPlantilla) {
         if (vecPlantilla == null || vecPlantilla.length == 0) {
             return "-";
@@ -466,6 +489,7 @@ public class VistaEjecutar extends JDialog {
         return sb.toString();
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -473,6 +497,7 @@ public class VistaEjecutar extends JDialog {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Formatea una cantidad monetaria con el símbolo de dólar y separadores de miles. */
     private static String formatearBotin(String botin) {
         try {
             return String.format(Locale.forLanguageTag("es-ES"), "$%,d", Long.parseLong(botin.trim()));
@@ -481,6 +506,7 @@ public class VistaEjecutar extends JDialog {
         }
     }
 
+    /** Formatea un valor numérico como porcentaje con un decimal si no es entero. */
     private static String formatearPorcentaje(String valorStr) {
         try {
             double val = Double.parseDouble(valorStr.trim());
@@ -493,21 +519,25 @@ public class VistaEjecutar extends JDialog {
         }
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }
 
+    /** Elemento auxiliar de los desplegables de equipo que guarda el identificador, nombre y especialidad de un secuaz. */
     private static class OpcionSecuaz {
         final int id;
         final String nombre;
         final String especialidad;
 
+        /** Crea una opción de secuaz para los desplegables de asignación. */
         OpcionSecuaz(int id, String nombre, String especialidad) {
             this.id = id;
             this.nombre = nombre;
             this.especialidad = especialidad;
         }
 
+        /** Devuelve el texto visible del secuaz en el desplegable, o un marcador si no hay selección. */
         @Override
         public String toString() {
             if (id < 0) {

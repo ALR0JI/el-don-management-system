@@ -30,6 +30,9 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 /**
+ * Formulario para crear una misión o modificar una existente. Además de los datos básicos de la misión, 
+ * permite definir su plantilla de roles, el material que necesita y sus prerrequisitos.
+ *
  * @author Adrià
  */
 public class VistaFormularioMision extends JDialog {
@@ -74,6 +77,14 @@ public class VistaFormularioMision extends JDialog {
     private final JButton botonCancelar = new JButton("CANCELAR");
     private final JButton botonGuardar = new JButton("GUARDAR GOLPE");
 
+    /**
+     * Crea el diálogo de formulario para dar de alta una nueva misión o editar una existente, 
+     * carga los catálogos disponibles y actualiza el total de la plantilla.
+     *
+     * @param owner ventana padre del diálogo
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     * @param nombreClave nombre en clave de la misión que se va a editar, o {@code null} si es una creación
+     */
     public VistaFormularioMision(Frame owner, CtrlPresentacion pCtrlPresentacion, String nombreClave) {
         super(owner, true);
         iCtrlPresentacion = pCtrlPresentacion;
@@ -88,6 +99,9 @@ public class VistaFormularioMision extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+    /** Configura el tamaño, el diseño visual, las secciones de datos, plantilla, prerrequisitos y material, 
+     * los botones y los eventos del diálogo. 
+     * */
     private void inicializarComponentes() {
         setUndecorated(true);
         setSize(940, 530);
@@ -233,6 +247,7 @@ public class VistaFormularioMision extends JDialog {
         });
     }
 
+    /** Carga las misiones existentes como casillas de prerrequisitos y los artículos del mercado negro con sus selectores de cantidad. */
     private void cargarCatalogos() {
         JPanel panelRaiz = (JPanel) getContentPane();
         JPanel listaPrereqs = (JPanel) panelRaiz.getClientProperty("listaPrereqs");
@@ -304,6 +319,7 @@ public class VistaFormularioMision extends JDialog {
         }
     }
 
+    /** Rellena los campos del formulario con los datos actuales de la misión que se edita y guarda su plantilla, material y prerrequisitos originales. */
     private void cargarDatosEdicion() {
         try {
             String[] datos = iCtrlPresentacion.consultarMision(misionEditar);
@@ -354,10 +370,12 @@ public class VistaFormularioMision extends JDialog {
     }
 
     //acciones
+    /** Cierra el diálogo al pulsar el botón de cancelar. */
     private void actionPerformed_botonCancelar(ActionEvent event) {
         dispose();
     }
 
+    /** Valida los campos del formulario, recoge la configuración elegida, crea o actualiza la misión y cierra el diálogo. */
     private void actionPerformed_botonGuardar(ActionEvent event) {
         String nombre = campoNombre.getText().trim();
         String ubicacion = campoUbicacion.getText().trim();
@@ -415,6 +433,7 @@ public class VistaFormularioMision extends JDialog {
         }
     }
 
+    /** Actualiza los datos básicos de la misión y aplica únicamente las diferencias en plantilla, prerrequisitos y material respecto al estado original. */
     private void guardarEdicion(String ubicacion, long botin, double probFracaso, Integer duracion,
                                 Map<String, Integer> nuevaPlantilla,
                                 List<String> nuevosPrereqs,
@@ -479,6 +498,7 @@ public class VistaFormularioMision extends JDialog {
     }
 
     //auxiliares
+    /** Crea un panel con borde y título para una sección del formulario. */
     private JPanel crearTarjetaSeccion(String titulo, int x, int y, int ancho, int alto) {
         JPanel panel = new JPanel(null);
         panel.setBackground(Estilo.PANEL);
@@ -494,6 +514,7 @@ public class VistaFormularioMision extends JDialog {
         return panel;
     }
 
+    /** Añade una etiqueta y un campo de texto con estilo al panel en la posición vertical indicada. */
     private void agregarCampoTexto(JPanel panel, String etiqueta, JTextField campo, int y) {
         JLabel label = new JLabel(etiqueta);
         label.setFont(Estilo.fuenteTexto(Font.PLAIN, 12));
@@ -512,6 +533,7 @@ public class VistaFormularioMision extends JDialog {
         panel.add(campo);
     }
 
+    /** Crea un selector numérico entero con estilo propio entre los valores mínimo y máximo indicados. */
     private JSpinner crearSpinner(int min, int max) {
         JSpinner spinner = new JSpinner(new SpinnerNumberModel(0, min, max, 1));
         spinner.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
@@ -523,6 +545,7 @@ public class VistaFormularioMision extends JDialog {
         return spinner;
     }
 
+    /** Recalcula y actualiza la etiqueta con el número total de secuaces asignados en la plantilla. */
     private void actualizarTotalEquipo() {
         int total = 0;
         for (JSpinner sp : spinnersRoles.values()) {
@@ -531,6 +554,7 @@ public class VistaFormularioMision extends JDialog {
         labelTotalEquipo.setText("Equipo: " + total + (total == 1 ? " secuaz" : " secuaces"));
     }
 
+    /** Recoge en un mapa las claves cuyo selector numérico tiene un valor mayor que cero. */
     private Map<String, Integer> recogerSpinners(Map<String, JSpinner> mapa) {
         Map<String, Integer> resultado = new LinkedHashMap<>();
         for (Map.Entry<String, JSpinner> entry : mapa.entrySet()) {
@@ -542,6 +566,7 @@ public class VistaFormularioMision extends JDialog {
         return resultado;
     }
 
+    /** Recoge los nombres en clave de las misiones marcadas como prerrequisitos. */
     private List<String> recogerPrerrequisitos() {
         List<String> resultado = new ArrayList<>();
         for (Map.Entry<String, JCheckBox> entry : checksPrerrequisitos.entrySet()) {
@@ -552,6 +577,7 @@ public class VistaFormularioMision extends JDialog {
         return resultado;
     }
 
+    /** Formatea un valor numérico omitiendo los decimales si es entero o mostrando un decimal en caso contrario. */
     private static String formatearNumeroSinCeros(String valorStr) {
         try {
             double val = Double.parseDouble(valorStr.trim());
@@ -564,6 +590,7 @@ public class VistaFormularioMision extends JDialog {
         }
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

@@ -19,6 +19,9 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla que muestra la estrategia global calculada por el planificador, es decir, 
+ * el orden en que conviene ejecutar las misiones según sus dependencias.
+ *
  * @author Adrià
  */
 public class VistaPlanificacion extends JPanel {
@@ -43,11 +46,17 @@ public class VistaPlanificacion extends JPanel {
             "#", "Misión", "Ubicación", "Estado", "Botín", "Fallo", "Duración");
     private final JTable tablaPlanificacion = new JTable(modeloPlanificacion);
 
+    /**
+     * Crea la pantalla de planificación e inicializa sus componentes visuales.
+     *
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaPlanificacion(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, la cabecera interna, el resumen del botín pendiente, la tabla y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -113,7 +122,9 @@ public class VistaPlanificacion extends JPanel {
         });
     }
 
-    //recarga la tabla con el orden estratégico global y suma el botín pendiente
+    /**
+     * Recarga la tabla con el orden estratégico global devuelto por el controlador y actualiza el botín pendiente total.
+     */
     public void actualizar() {
         List<String[]> plan;
         try {
@@ -150,12 +161,14 @@ public class VistaPlanificacion extends JPanel {
 
     //acciones
 
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
     //formateo interfaz
 
+    /** Configura los renderizadores de la tabla para alinear las columnas y colorear los estados y el botín. */
     private void configurarRenderersTabla() {
         //columna #
         DefaultTableCellRenderer centroLavanda = new DefaultTableCellRenderer();
@@ -198,6 +211,7 @@ public class VistaPlanificacion extends JPanel {
         tablaPlanificacion.getColumnModel().getColumn(6).setCellRenderer(derecha);
     }
 
+    /** Convierte un estado de misión en texto legible para mostrarlo en la interfaz. */
     private static String formatearEstado(String estadoRaw) {
         if (estadoRaw == null || estadoRaw.isEmpty()) {
             return "";
@@ -208,6 +222,7 @@ public class VistaPlanificacion extends JPanel {
         return capitalizar(estadoRaw);
     }
 
+    /** Devuelve el color de interfaz asociado al estado formateado de la misión. */
     private static Color colorEstado(String estadoBonito) {
         switch (estadoBonito) {
             case "Disponible":
@@ -221,6 +236,7 @@ public class VistaPlanificacion extends JPanel {
         }
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -228,6 +244,7 @@ public class VistaPlanificacion extends JPanel {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Formatea una cantidad monetaria con el símbolo de dólar y separadores de miles. */
     private static String formatearBotin(String botin) {
         try {
             return String.format(Locale.forLanguageTag("es-ES"), "$%,d", Long.parseLong(botin.trim()));
@@ -236,6 +253,7 @@ public class VistaPlanificacion extends JPanel {
         }
     }
 
+    /** Formatea un valor numérico como porcentaje con un decimal si no es entero. */
     private static String formatearPorcentaje(String valorStr) {
         try {
             double val = Double.parseDouble(valorStr.trim());
@@ -248,6 +266,7 @@ public class VistaPlanificacion extends JPanel {
         }
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }
