@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Controlador del caso de uso Consultar orden de misiones secuenciales (planificación de golpes). Recibe el algoritmo y el almacén por la constructora.
+ *
  * @author Adrià
  */
 public class PlanificacionUC {
@@ -14,6 +16,13 @@ public class PlanificacionUC {
     private final Planificador planificador;
     private final CtrlMision ctrlMision;
 
+    /**
+     * Crea el controlador de planificación con el algoritmo y el almacén de misiones indicados.
+     *
+     * @param planificador algoritmo de planificación
+     * @param ctrlMision almacén de misiones
+     * @throws IllegalArgumentException si alguno de los parámetros es nulo
+     */
     public PlanificacionUC(Planificador planificador, CtrlMision ctrlMision) {
         if (planificador == null || ctrlMision == null) {
             throw new IllegalArgumentException("Ninguno de los parametros de entrada pueden ser nulos.");
@@ -22,7 +31,7 @@ public class PlanificacionUC {
         this.ctrlMision = ctrlMision;
     }
 
-    //convierte un objeto Mision en una fila de strings: {nombreClave, ubicacion, botin, probFracaso, duracion, estado}
+    /** Convierte una misión en fila {nombreClave, ubicación, botín, probFracaso, duración, estado}. */
     private String[] filaMision(Mision m) {
         String[] resultado = new String[6];
         resultado[0] = m.getNombreClave();
@@ -52,7 +61,12 @@ public class PlanificacionUC {
         return resultado;
     }
 
-    //llama al algoritmo planificador secuencial
+    /**
+     * Pide al Planificador el orden de todas las misiones y lo devuelve como filas de texto.
+     *
+     * @return lista de filas {nombreClave, ubicación, botín, probFracaso, duración, estado} en el orden de ejecución planificado
+     * @throws RuntimeException si el planificador detecta un ciclo en las dependencias entre misiones
+     */
     public List<String[]> planificarEstrategiaGlobal() {
         List<Mision> todasLasMisiones = ctrlMision.all();
         List<Mision> planOrdenado = planificador.planificarGolpes(todasLasMisiones);

@@ -10,24 +10,34 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
+ * Controlador de los casos de uso de Misiones: alta, edición, baja y consulta.
+ *
  * @author Adrià
  */
 public class MisionesUC{
     private final CtrlMision ctrlMision;
     private final CtrlObjeto ctrlObjeto;
 
+    /**
+     * Crea el controlador obteniendo los almacenes de misiones y objetos de FactoriaCtrl.
+     */
     public MisionesUC() {
         this.ctrlMision = FactoriaCtrl.getInstance().getCtrlMision(); 
         this.ctrlObjeto = FactoriaCtrl.getInstance().getCtrlObjeto(); 
     }
 
-    //constructor manual
+    /**
+     * Crea el controlador utilizando los almacenes de misiones y objetos indicados.
+     *
+     * @param ctrlMision almacén de misiones
+     * @param ctrlObjeto almacén de objetos
+     */
     public MisionesUC(CtrlMision ctrlMision, CtrlObjeto ctrlObjeto) {
         this.ctrlMision = ctrlMision;
         this.ctrlObjeto = ctrlObjeto;
     }
 
-    //devuelve la misión con el nombreClave indicado (uso interno)
+    /** Busca la misión con el nombre en clave indicado o lanza una excepción si no existe. */
     private Mision obtenerMision(String nombreClave) {
         Mision m = ctrlMision.get(nombreClave);
         if (m == null) {
@@ -36,7 +46,7 @@ public class MisionesUC{
         return m;
     }
 
-    //convierte un string de un rol en TRol, sin distinguir mayúsculas y minúsculas
+    /** Convierte un texto en rol, sin distinguir mayúsculas. */
     private TRol convertirRol(String rolStr) {
         if (rolStr == null) {
             throw new IllegalArgumentException("El rol no puede ser nulo");
@@ -48,7 +58,7 @@ public class MisionesUC{
         }
     }
 
-    //convierte un string de un estado en TEstado
+    /** Convierte un texto en estado. */
     private TEstado convertirEstado(String estadoStr) {
         if (estadoStr == null) {
             throw new IllegalArgumentException("El estado no puede ser nulo");
@@ -60,7 +70,7 @@ public class MisionesUC{
         }
     }
 
-    //convierte un objeto Mision en una strings de strings: {nombreClave, ubicacion, botin, probFracaso, duracion, estado}
+    /** Convierte una misión en fila de texto. */
     private String[] stringsMision(Mision m) {
         String[] resultado = new String[6];
         resultado[0] = m.getNombreClave();
@@ -90,7 +100,19 @@ public class MisionesUC{
         return resultado;
     }
 
-    // Crear nueva misión (la plantilla entra como Map<String, Integer> para no usar TRol fuera)
+    /**
+     * Crea una misión con su plantilla, prerrequisitos y material.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param ubicacion ubicación del golpe (opcional)
+     * @param botin botín que se obtiene si la misión tiene éxito
+     * @param probFracaso probabilidad de fracaso k (%) con la plantilla óptima (0 - 100)
+     * @param duracion horas de juego que tarda una ejecución, o {@code null} para usar la duración por defecto
+     * @param plantilla cantidad de secuaces requerida para cada rol
+     * @param prerrequisitos nombres en clave de las misiones prerrequisito
+     * @param material cantidad requerida de cada objeto del mercado negro
+     * @throws IllegalArgumentException si ya existe una misión con ese nombre clave, algún rol, prerrequisito u objeto no existe, o alguno de los datos de la misión, la plantilla, los prerrequisitos o el material no es válido
+     */
     public void crearMision(String nombreClave, String ubicacion, long botin, double probFracaso,
                             Integer duracion, Map<String, Integer> plantilla,
                             List<String> prerrequisitos, Map<String, Integer> material) {
@@ -147,6 +169,17 @@ public class MisionesUC{
 
     }
 
+    /**
+     * Modifica los datos básicos (duración 12 si es null).
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param ubicacion nueva ubicación del golpe (opcional)
+     * @param botin nuevo botín de la misión
+     * @param probFracaso nueva probabilidad de fracaso k (%) con la plantilla óptima (0 - 100)
+     * @param duracion nueva duración en horas de juego, o {@code null} para establecer 12
+     * @throws IllegalArgumentException si la misión no existe o alguno de los nuevos parámetros no es válido
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void modificarMision(String nombreClave, String ubicacion, long botin, double probFracaso, Integer duracion) {
         Mision mision = obtenerMision(nombreClave);
         mision.setUbicacion(ubicacion); 
@@ -159,24 +192,56 @@ public class MisionesUC{
         }
     }
     
+    /**
+     * Desvincula la misión y la borra del almacén.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @throws IllegalArgumentException si la misión no existe
+     * @throws IllegalStateException si hay otras misiones que dependen de ella o si ya tiene ejecuciones registradas
+     */
     public void eliminarMision(String nombreClave) {
         Mision mision = obtenerMision(nombreClave);
         mision.desvincular(); //lanza excepción si tiene dependientes o ejecuciones 
         ctrlMision.eliminar(nombreClave); 
     }
 
+    /**
+     * Añade una dependencia.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param nombrePrerrequisito nombre en clave de la misión que se añade como prerrequisito
+     * @throws IllegalArgumentException si alguna de las misiones no existe, es la propia misión, ya es un prerrequisito o se crearía un ciclo de dependencias
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void añadirPrerrequisito(String nombreClave, String nombrePrerrequisito) {
         Mision mision = obtenerMision(nombreClave);
         Mision prereq = obtenerMision(nombrePrerrequisito);
         mision.añadirPrerrequisito(prereq); 
     }
 
+    /**
+     * Quita una dependencia.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param nombrePrerrequisito nombre en clave del prerrequisito que se elimina
+     * @throws IllegalArgumentException si alguna de las misiones no existe o no es un prerrequisito directo
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void eliminarPrerrequisito(String nombreClave, String nombrePrerrequisito) {
         Mision mision = obtenerMision(nombreClave);
         Mision prereq = obtenerMision(nombrePrerrequisito);
         mision.eliminarPrerrequisito(prereq); 
     }
 
+    /**
+     * Cambia la cantidad de un rol o lo añade a la plantilla.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param rolStr nombre del rol
+     * @param cantidad número de secuaces requeridos para ese rol
+     * @throws IllegalArgumentException si la misión o el rol no existen, o la cantidad no es mayor que 0
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void definirRolPlantilla(String nombreClave, String rolStr, int cantidad) {
         Mision mision = obtenerMision(nombreClave);
         TRol rol = convertirRol(rolStr);
@@ -193,12 +258,29 @@ public class MisionesUC{
         }
     }
 
+    /**
+     * Quita un rol de la plantilla.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param rolStr nombre del rol que se elimina
+     * @throws IllegalArgumentException si la misión o el rol no existen, es CONDUCTOR o no forma parte de la plantilla
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void eliminarRolPlantilla(String nombreClave, String rolStr) {
         Mision mision = obtenerMision(nombreClave);
         TRol rol = convertirRol(rolStr);
         mision.eliminarPlantillaRol(rol); 
     }
 
+    /**
+     * Cambia la cantidad de un requisito de material o lo añade.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param nombreObjeto nombre del objeto requerido
+     * @param cantidad unidades necesarias del objeto
+     * @throws IllegalArgumentException si la misión o el objeto no existen, o la cantidad no es mayor que 0
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void definirMaterial(String nombreClave, String nombreObjeto, int cantidad) {
         Mision mision = obtenerMision(nombreClave);
         Objeto objeto = ctrlObjeto.get(nombreObjeto);
@@ -219,6 +301,14 @@ public class MisionesUC{
         }
     }
 
+    /**
+     * Quita un requisito de material.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param nombreObjeto nombre del objeto cuyo requisito se elimina
+     * @throws IllegalArgumentException si la misión o el objeto no existen, o el objeto no forma parte de los requisitos de material
+     * @throws IllegalStateException si la misión ya tiene ejecuciones registradas
+     */
     public void eliminarMaterial(String nombreClave, String nombreObjeto) {
         Mision mision = obtenerMision(nombreClave);
         Objeto objeto = ctrlObjeto.get(nombreObjeto);
@@ -228,16 +318,26 @@ public class MisionesUC{
         mision.eliminarRequisitoMaterial(objeto); 
     }
 
+    /**
+     * Devuelve {nombreClave, ubicación, botín, probFracaso, duración, estado} (auxiliar).
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @return fila de texto {nombreClave, ubicación, botín, probFracaso, duración, estado}
+     * @throws IllegalArgumentException si la misión no existe
+     */
     public String[] consultarMision(String nombreClave) {
         Mision mision = obtenerMision(nombreClave);
         return stringsMision(mision);
     }
 
-    // Devuelve 4 vectores de strings:
-    // plantilla: (rol1, cant1, rol2, cant2, etc)
-    // material: (obj1, necesario1, enStock1, obj2, necesario2, enStock2, etc)
-    // prerrequisitos: (nombre1, nombre2, etc)
-    // dependientes: (nombre1, nombre2, etc)
+    /**
+     * Devuelve los detalles de la misión en cuatro vectores de texto: plantilla ({rol, cantidad, ...}), 
+     * material ({objeto, necesario, enStock, ...}), prerrequisitos y dependientes.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @return lista con los cuatro vectores de detalle de la misión
+     * @throws IllegalArgumentException si la misión no existe
+     */
     public List<String[]> consultarDetallesMision(String nombreClave) {
         Mision mision = obtenerMision(nombreClave);
 
@@ -279,12 +379,25 @@ public class MisionesUC{
         return detalles;
     }
 
+    /**
+     * Devuelve el coste total del material que falta para ejecutar la misión.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @return coste total del material faltante según el stock actual
+     * @throws IllegalArgumentException si la misión no existe
+     */
     public long consultarCosteMaterialFaltante(String nombreClave) {
         Mision mision = obtenerMision(nombreClave);
         return mision.costeMaterialFaltante();
     }
 
-    //devuelve las misiones ordenadoas por estado y botin
+    /**
+     * Lista las misiones (filtradas por estado si se indica) ordenadas por botín descendente.
+     *
+     * @param estadoStr estado por el que filtrar, o {@code null} o vacío para listar todas
+     * @return lista de filas {nombreClave, ubicación, botín, probFracaso, duración, estado} ordenadas por botín de mayor a menor
+     * @throws IllegalArgumentException si el estado indicado no existe
+     */
     public List<String[]> listarMisiones(String estadoStr) {
         TEstado estadoFiltro = null;
         if (estadoStr != null && !estadoStr.trim().isEmpty()) {

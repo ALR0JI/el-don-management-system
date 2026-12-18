@@ -9,11 +9,18 @@ import main.model.TCategoria;
 import main.model.TUso;
 
 /**
+ * Almacén en memoria de los artículos del mercado negro indexados por nombre. 
+ * Incluye inicializarObjetos() para cargar el catálogo predefinido de 25 artículos repartidos en las cinco categorías.
+ *
  * @author Alejandro
+ * @author Adrià
  */
 public class CtrlObjeto {
     private final Map<String, Objeto> objetos = new LinkedHashMap<>();
 
+    /**
+     * Carga el catálogo predefinido de 25 artículos del mercado negro repartidos en las cinco categorías. Si el almacén ya contiene objetos, no realiza ningún cambio.
+     */
     public void inicializarObjetos() {
         if (!objetos.isEmpty()) return;
 
@@ -54,18 +61,41 @@ public class CtrlObjeto {
 
     }
 
+    /**
+     * Devuelve el objeto asociado al nombre indicado, o {@code null} si no existe.
+     *
+     * @param nombre nombre del objeto que se consulta
+     * @return objeto registrado con ese nombre, o {@code null} si no se encuentra
+     */
     public Objeto get(String nombre) {
         return objetos.get(nombre);
     }
 
+    /**
+     * Indica si existe un objeto registrado con el nombre indicado.
+     *
+     * @param nombre nombre del objeto que se comprueba
+     * @return {@code true} si existe un objeto con ese nombre, {@code false} en caso contrario
+     */
     public boolean exists(String nombre) {
         return objetos.containsKey(nombre);
     }
 
+    /**
+     * Devuelve una lista no modificable con todos los objetos registrados en el almacén.
+     *
+     * @return copia inmutable de todos los objetos del almacén
+     */
     public List<Objeto> all() {
         return List.copyOf(objetos.values());
     }
 
+    /**
+     * Inserta un objeto en el almacén indexado por su nombre.
+     *
+     * @param objeto objeto que se añade al almacén
+     * @throws IllegalArgumentException si el objeto es nulo o ya existe otro objeto con el mismo nombre
+     */
     public void insertar(Objeto objeto) {
         if (objeto == null) {
             throw new IllegalArgumentException("El objeto no puede ser null");

@@ -10,12 +10,21 @@ import java.util.Map;
 import java.util.PriorityQueue;
 
 /**
+ * Algoritmo de planificación de golpes: orden topológico priorizando el mayor botín entre las misiones listas.
+ *
  * @author Adrià
  */
 public class Planificador {
 
-    //Se aplica el algoritmo de Kahn para devolver una secuencia válida de ejecución que devuelva
-    //el mayor número de botín posible.
+
+    /**
+     * Algoritmo de Kahn con una cola de prioridad por botín. Ignora las misiones COMPLETADAS y lanza una excepción si detecta un ciclo.
+     *
+     * @param misiones lista de misiones que se quieren planificar
+     * @return lista de misiones no completadas en orden topológico, priorizando las de mayor botín
+     * @throws IllegalArgumentException si la lista de misiones es nula
+     * @throws IllegalStateException si existe una dependencia circular entre las misiones
+     */
     public List<Mision> planificarGolpes(List<Mision> misiones) {
         if (misiones == null) {
             throw new IllegalArgumentException("La lista de misiones no puede ser nula.");
