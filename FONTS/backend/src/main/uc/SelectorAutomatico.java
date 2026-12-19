@@ -6,37 +6,24 @@ import java.util.*;
 import main.model.*;
 
 /**
+ * Genera la propuesta de la ronda automática con un algoritmo genético.
+ * <ol>
+ * <li>Prepara los datos: misiones que se pueden iniciar, ordenadas por peso
+ * ({@code botín * (100 - k) / (100 * N)}), secuaces libres y cuántos hay de cada rol.</li>
+ * <li>Crea una población inicial aleatoria. Cada cromosoma es un {@code boolean[]}
+ * con una posición por misión: {@code true} si la misión entra en la ronda.</li>
+ * <li>Durante varias generaciones evalúa la población, guarda el mejor cromosoma
+ * y crea la siguiente con selección por torneo, cruce con pivote aleatorio y
+ * mutación bit a bit. El fitness es la suma de peso por encajes de cada misión
+ * menos el coste del material, y vale 0 si faltan secuaces o dinero.</li>
+ * <li>Con el mejor cromosoma asigna el equipo de cada misión: primero los
+ * secuaces de la especialidad pedida y después los que sobran, de menor a mayor comisión.</li>
+ * <li>Devuelve la {@link PropuestaAutomatica} con las misiones escogidas y las excluidas.</li>
+ * </ol>
+ * Los hiperparámetros salen del estudio experimental.
+ *
  * @author Pol
  */
-
-/*
- Genera una propuesta automática de asignación de secuaces a misiones
- mediante un algoritmo genético. El proceso sigue 5 pasos:
-
- 1. PREPARAR: Filtrar las misiones utilizables (no completadas, con
-    dependencias satisfechas) y los secuaces disponibles (libres, no
-    heridos). Ordenar las misiones por peso descendente. Contar los
-    secuaces libres por rol para la evaluación de encajes.
-
- 2. CREAR POBLACIÓN INICIAL: Generar N = 300 cromosomas aleatorios.
-    Cada cromosoma es un boolean[] de tamaño M (número de misiones
-    utilizables), donde true indica que la misión se incluye en la
-    propuesta.
-
- 3. REPETIR G = 100 GENERACIONES: En cada generación, evaluar la
-    población (fitness de cada cromosoma), guardar el mejor cromosoma
-    visto hasta el momento y construir la siguiente generación
-    aplicando selección por torneo (k = 3), cruce con pivote
-    (probabilidad = 60%) y mutación bit-flip (probabilidad = 1%).
-
- 4. ASIGNAR EQUIPOS: Con el mejor cromosoma encontrado, asignar el
-    equipo real de secuaces a cada misión seleccionada (las que
-    tienen true en el cromosoma), calculando su probabilidad de
-    éxito y beneficio esperado.
-
- 5. DEVOLVER PROPUESTA: Construir y devolver la PropuestaAutomatica
-    con las misiones elegidas (con equipo, probabilidad y beneficio),
-    y las misiones excluidas con el motivo de su exclusión. */
 
 public class SelectorAutomatico {
 
@@ -48,6 +35,18 @@ public class SelectorAutomatico {
     private static final int TAMANY_TORNEIG = 3;
 
 
+    /**
+     * Genera la propuesta de la ronda automática. Solo tiene en cuenta las
+     * misiones que se pueden iniciar y los secuaces libres, y busca con el
+     * algoritmo genético el conjunto de misiones que da más beneficio sin
+     * necesitar más secuaces de los que hay ni más dinero del que tiene el Don.
+     * A las escogidas les asigna el equipo y descarta las que no darían beneficio.
+     *
+     * @param misiones todas las misiones del sistema (se filtran dentro)
+     * @param secuaces todos los secuaces del sistema (se filtran dentro)
+     * @param caja     dinero del Don para comprar el material que falte
+     * @return la propuesta con las misiones escogidas y las excluidas con su motivo
+     */
     public static PropuestaAutomatica proponer(List<Mision> misiones, List<Secuaz> secuaces, long caja) {
 
         //Usamos la clase Azar para obtener el Random con semilla conocida (útil para la experimentación)

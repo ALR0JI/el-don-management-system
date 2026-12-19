@@ -15,6 +15,12 @@ import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 /**
+ * Pruebas unitarias de {@link main.model.Ejecucion} con JUnit 4 y Mockito.
+ * Cubren el cálculo de la probabilidad de éxito, el inicio de una ejecución
+ * (participaciones, secuaces ocupados, material descontado y todos los casos
+ * de error sin cambiar nada), y la finalización con éxito o fracaso: reparto
+ * del botín, comisión del Don, muertes, detenciones y pérdida de material.
+ *
  * @author Pol
  */
 

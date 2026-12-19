@@ -22,6 +22,9 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Diálogo de estadísticas de un secuaz: su estado de cuentas, su cómplice
+ * habitual y su hoja de servicios con todas las misiones en las que ha participado.
+ *
  * @author Pol
  */
 public class VistaEstadisticasSecuaz extends JDialog {
@@ -47,6 +50,13 @@ public class VistaEstadisticasSecuaz extends JDialog {
     private final JScrollPane scrollHoja = new JScrollPane(tablaHoja);
     private final JLabel labelSinServicios = new JLabel("Todavía no ha terminado ningún golpe.");
 
+    /**
+     * Crea el diálogo modal y carga las estadísticas del secuaz.
+     *
+     * @param owner             ventana principal sobre la que se abre
+     * @param pCtrlPresentacion controlador de presentación, al que la vista pide todos los datos
+     * @param pIdSecuaz         id del secuaz del que se muestran las estadísticas
+     */
     public VistaEstadisticasSecuaz(Frame owner, CtrlPresentacion pCtrlPresentacion, int pIdSecuaz) {
         super(owner, true);
         iCtrlPresentacion = pCtrlPresentacion;

@@ -9,6 +9,13 @@ import main.uc.SelectorAutomatico;
 import java.util.*;
 
 /**
+ * Pruebas de {@link main.uc.SelectorAutomatico}. Comprueban los casos límite
+ * (sin misiones o sin secuaces libres), el ejemplo del enunciado (misiones
+ * elegidas, probabilidades, beneficios y equipos), el reparto de secuaces
+ * escasos y de los que sobran, el coste del material, que el resultado sea
+ * reproducible con la misma semilla y, en instancias aleatorias pequeñas,
+ * que la propuesta es factible y nunca supera al óptimo por fuerza bruta.
+ *
  * @author Pol
  */
 public class SelectorAutomaticoTest {

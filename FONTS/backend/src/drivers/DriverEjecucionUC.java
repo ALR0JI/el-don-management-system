@@ -9,6 +9,12 @@ import main.model.Azar;
 import main.uc.EjecucionUC;
 
 /**
+ * Driver interactivo de {@link main.uc.EjecucionUC}. Ofrece un menú por
+ * consola para probar la previsualización de la probabilidad, la compra del
+ * material que falta, la ejecución manual, la propuesta y la confirmación de
+ * la ronda automática, y fijar la semilla del azar para que las pruebas sean
+ * reproducibles. Se lanza desde {@link DriverPrincipal}.
+ *
  * @author Pol
  */
 
@@ -18,6 +24,12 @@ public class DriverEjecucionUC {
     private static final inout io = DriverPrincipal.io;
     private static final EjecucionUC uc = new EjecucionUC();
 
+    /**
+     * Muestra el menú y ejecuta las opciones hasta que el usuario sale.
+     *
+     * @param args no se usan
+     * @throws Exception si falla la lectura de la entrada
+     */
     public static void main(String[] args) throws Exception {
         io.writeln("--- Driver de EjecucionUC ---");
         mostrarMenu();

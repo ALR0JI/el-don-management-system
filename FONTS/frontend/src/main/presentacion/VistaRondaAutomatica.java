@@ -22,6 +22,12 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla "Ronda automática". PROPONER RONDA pide al dominio la propuesta
+ * del algoritmo genético y la muestra en una tabla (misión, probabilidad de
+ * éxito, beneficio esperado y equipo), junto con las misiones excluidas y el
+ * beneficio total. CONFIRMAR RONDA la ejecuta y avisa de las misiones que se
+ * han tenido que saltar; DESCARTAR la borra sin ejecutar nada.
+ *
  * @author Pol
  */
 public class VistaRondaAutomatica extends JPanel {
@@ -51,6 +57,11 @@ public class VistaRondaAutomatica extends JPanel {
     private final JButton botonConfirmar = new JButton("CONFIRMAR RONDA");
     private final JButton botonDescartar = new JButton("DESCARTAR");
 
+    /**
+     * Crea la pantalla y coloca todos sus componentes.
+     *
+     * @param pCtrlPresentacion controlador de presentación, al que la vista pide todos los datos
+     */
     public VistaRondaAutomatica(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         inicializarComponentes();
@@ -198,6 +209,9 @@ public class VistaRondaAutomatica extends JPanel {
         });
     }
 
+    /**
+     * Deja la pantalla sin propuesta y refresca la caja del Don.
+     */
     public void actualizar() {
         actualizarCaja();
         vaciar();

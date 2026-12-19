@@ -30,6 +30,10 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla "Mercado negro": catálogo de artículos con su precio y stock.
+ * A la derecha, la ficha del artículo elegido con un selector de cantidad,
+ * el coste total previsto y el botón COMPRAR, que paga con la caja del Don.
+ *
  * @author Pol
  */
 public class VistaMercadoNegro extends JPanel {
@@ -71,6 +75,11 @@ public class VistaMercadoNegro extends JPanel {
     private final JLabel labelTotal = new JLabel("—");
     private final JButton botonComprar = new JButton("COMPRAR");
 
+    /**
+     * Crea la pantalla y coloca todos sus componentes.
+     *
+     * @param pCtrlPresentacion controlador de presentación, al que la vista pide todos los datos
+     */
     public VistaMercadoNegro(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         tarjetaPrecio = crearTarjeta("Precio / unidad", labelPrecio, Estilo.VERDE, 18);
@@ -232,6 +241,9 @@ public class VistaMercadoNegro extends JPanel {
         });
     }
 
+    /**
+     * Vuelve a pedir el catálogo y la caja del Don y refresca la tabla y la ficha.
+     */
     public void actualizar() {
         actualizarCaja();
         String seleccionPrevia = articuloSeleccionado;

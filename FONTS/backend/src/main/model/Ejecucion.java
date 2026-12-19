@@ -9,11 +9,23 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
+ * Un intento de realizar una misión (un golpe). Guarda quién participa, cuándo
+ * empieza y acaba, su probabilidad de éxito y, al terminar, el resultado, el
+ * material perdido y lo que cobra cada secuaz.
+ *
+ * Una ejecución se crea con {@link #iniciar} (ocupa a los secuaces y descuenta
+ * el material) y se cierra con {@link #finalizar} cuando el reloj llega a su
+ * hora de fin, que es cuando se tira el dado del éxito y de los incidentes.
+ *
  * @author Pol
  */
 
 public class Ejecucion {
 
+    /**
+     * Probabilidad base (en %) de que un participante sufra un incidente si la
+     * misión fracasa. Se divide por {@code 1 + 0.1 * numMisiones} del secuaz.
+     */
     public static final double PROB_INCIDENTE_BASE = 40;
 
 
@@ -54,6 +66,21 @@ public class Ejecucion {
         this.participaciones = new ArrayList<>();
     }
 
+    /**
+     * Inicia una ejecución nueva de la misión con el equipo indicado.
+     * Primero lo comprueba todo y solo si todo es correcto hace los cambios:
+     * crea las participaciones, pone a los secuaces en OCUPADO, descuenta el
+     * material del almacén y registra la ejecución en la misión.
+     *
+     * @param id         identificador de la nueva ejecución (mayor que 0)
+     * @param mision     misión que se ejecuta
+     * @param tipo       MANUAL o AUTOMATICA
+     * @param horaActual hora del reloj en la que empieza
+     * @param asignacion secuaces que ocupan cada rol de la plantilla
+     * @return la ejecución creada, en estado EN_CURSO
+     * @throws IllegalStateException    si la misión no se puede iniciar, algún secuaz no está libre o falta material
+     * @throws IllegalArgumentException si el equipo no cubre la plantilla exactamente o tiene secuaces repetidos
+     */
     public static Ejecucion iniciar(int id, Mision mision, TEjecucion tipo,
                                     int horaActual, Map<TRol, List<Secuaz>> asignacion) {
         // ---- Validaciones ----
@@ -94,6 +121,15 @@ public class Ejecucion {
         return e;
     }
 
+    /**
+     * Comprueba que el equipo cubre la plantilla de la misión: cada rol con el
+     * número exacto de secuaces, ningún rol que no esté en la plantilla y ningún
+     * secuaz nulo o repetido. Un secuaz puede ocupar un rol que no es el suyo.
+     *
+     * @param mision     misión cuya plantilla hay que cubrir
+     * @param asignacion secuaces asignados a cada rol
+     * @throws IllegalArgumentException si el equipo no es válido
+     */
     public static void validarEquipo(Mision mision, Map<TRol, List<Secuaz>> asignacion) {
         for (PlantillaRol pr : mision.getPlantillasRol()) {
             List<Secuaz> equipo = asignacion.get(pr.getRol());
@@ -117,6 +153,16 @@ public class Ejecucion {
         }
     }
 
+    /**
+     * Calcula la probabilidad de éxito con un equipo:
+     * {@code m / N * (100 - k)}, donde m es el número de secuaces que ocupan un
+     * rol de su propia especialidad, N el personal total de la misión y k su
+     * probabilidad de fracaso.
+     *
+     * @param mision     misión que se quiere ejecutar
+     * @param asignacion secuaces asignados a cada rol
+     * @return la probabilidad de éxito, entre 0 y 100
+     */
     public static double calcularProbabilidadExito(Mision mision,
                                                    Map<TRol, List<Secuaz>> asignacion) {
         int n = mision.getPersonalTotal();
@@ -130,14 +176,34 @@ public class Ejecucion {
         }
         return (double) m / n * (100 - mision.getProbFracaso());
     }
+    /**
+     * @return {@code true} si la ejecución todavía no ha terminado
+     */
     public boolean estaEnCurso() {
         return resultado == TResultado.EN_CURSO;
     }
 
+    /**
+     * Horas que faltan para que termine la ejecución.
+     *
+     * @param horaActual hora actual del reloj
+     * @return las horas que faltan, o 0 si ya ha llegado a su fin
+     */
     public int getTiempoRestante(int horaActual) {
         return Math.max(0, fin - horaActual);
     }
 
+    /**
+     * Termina la ejecución y aplica sus efectos. Tira el dado del éxito con
+     * la probabilidad calculada al iniciar y, según el resultado:
+     * devuelve al almacén el material que no se pierde; si hay éxito, reparte el
+     * botín (comisión de cada secuaz y el resto para el Don); si fracasa, cada
+     * participante puede morir o ser detenido. Al final actualiza el estado de la misión.
+     *
+     * @param horaActual hora actual del reloj (debe ser igual o posterior al fin)
+     * @param random     generador aleatorio para las tiradas
+     * @throws IllegalStateException si la ejecución ya había terminado o todavía no ha llegado a su fin
+     */
     public void finalizar(int horaActual, Random random) {
         if (resultado != TResultado.EN_CURSO) {
             throw new IllegalStateException("La ejecucion ya ha terminado");
@@ -199,6 +265,12 @@ public class Ejecucion {
         mision.actualizarEstado();
     }
 
+    /**
+     * Cuenta cuántos participantes han acabado con una consecuencia.
+     *
+     * @param c consecuencia que se quiere contar (por ejemplo MUERTO o DETENIDO)
+     * @return el número de participaciones con esa consecuencia
+     */
     public int contarConsecuencias(TConsecuencia c) {
         int cuenta = 0;
         for (Participacion p : participaciones) {
@@ -209,6 +281,9 @@ public class Ejecucion {
         return cuenta;
     }
 
+    /**
+     * @return la suma de lo que han cobrado todos los secuaces de esta ejecución
+     */
     public long getTotalCobrado() {
         long total = 0;
         for (Participacion p : participaciones) {
@@ -217,6 +292,9 @@ public class Ejecucion {
         return total;
     }
 
+    /**
+     * @return la parte del botín que se queda el Don si hubo éxito, o 0 si no
+     */
     public long getComisionDon() {
         if (resultado == TResultado.EXITO) {
             return mision.getBotin() - getTotalCobrado();
@@ -224,12 +302,32 @@ public class Ejecucion {
         return 0;
     }
 
+    /**
+     * Marca la ejecución como leída en los avisos. No hace nada si todavía está en curso.
+     */
     public void marcarComoLeida() {
         if (!estaEnCurso()) {
             leida = true;
         }
     }
 
+    /**
+     * Reconstruye una ejecución guardada al cargar la partida, sin volver a
+     * aplicar sus efectos (no ocupa secuaces ni descuenta material).
+     * Las participaciones se añaden después con {@link #restaurarParticipacion}.
+     *
+     * @param id              identificador de la ejecución
+     * @param mision          misión ejecutada
+     * @param tipo            MANUAL o AUTOMATICA
+     * @param inicio          hora de inicio
+     * @param fin             hora de fin
+     * @param probExito       probabilidad de éxito guardada (0-100)
+     * @param resultado       resultado guardado
+     * @param leida           si el aviso ya se había leído
+     * @param materialPerdido texto del material perdido (puede ser nulo)
+     * @return la ejecución restaurada
+     * @throws IllegalArgumentException si los datos guardados no son coherentes
+     */
     public static Ejecucion restaurar(int id, Mision mision, TEjecucion tipo, int inicio, int fin, double probExito,
                                       TResultado resultado, boolean leida, String materialPerdido) {
         if (fin < inicio) {
@@ -252,20 +350,58 @@ public class Ejecucion {
         return e;
     }
 
+    /**
+     * Añade una participación guardada al cargar la partida.
+     *
+     * @param secuaz       secuaz que participó
+     * @param rol          rol que ocupó
+     * @param cobrado      dinero que cobró
+     * @param consecuencia lo que le pasó al terminar
+     */
     public void restaurarParticipacion(Secuaz secuaz, TRol rol, long cobrado, TConsecuencia consecuencia) {
         participaciones.add(Participacion.restaurar(secuaz, this, rol, cobrado, consecuencia));
     }
 
 
+    /**
+     * @return el identificador de la ejecución
+     */
     public int getId() {return id; }
+    /**
+     * @return la misión ejecutada
+     */
     public Mision getMision() {return mision; }
+    /**
+     * @return si la ejecución fue MANUAL o AUTOMATICA
+     */
     public TEjecucion getTipo() {return tipo; }
+    /**
+     * @return la hora de inicio
+     */
     public int getInicio() {return inicio; }
+    /**
+     * @return la hora de fin (inicio más la duración de la misión)
+     */
     public int getFin() {return fin;}
+    /**
+     * @return la probabilidad de éxito fijada al iniciar (0-100)
+     */
     public double getProbExito() {return probExito; }
+    /**
+     * @return EN_CURSO, EXITO o FRACASO
+     */
     public TResultado getResultado() { return resultado; }
+    /**
+     * @return {@code true} si el aviso de esta ejecución ya se ha leído
+     */
     public boolean isLeida() { return leida; }
+    /**
+     * @return el material perdido, por ejemplo "Taladro x 1, Coche x 2", o vacío si no se perdió nada
+     */
     public String getMaterialPerdido() { return materialPerdido; }
+    /**
+     * @return las participaciones de la ejecución (lista no modificable)
+     */
     public List<Participacion> getParticipaciones() {
         return Collections.unmodifiableList(participaciones);
     }

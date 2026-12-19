@@ -25,6 +25,12 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla "La banda": lista de secuaces y ficha del seleccionado.
+ * A la izquierda, la tabla de secuaces con filtros por especialidad y estado
+ * (el estado va en color). A la derecha, la ficha del secuaz elegido con los
+ * botones para pagar su fianza, editarlo, ver sus estadísticas o expulsarlo.
+ * Desde la cabecera se abre el formulario para añadir un secuaz nuevo.
+ *
  * @author Pol
  */
 public class VistaSecuaces extends JPanel {
@@ -75,6 +81,11 @@ public class VistaSecuaces extends JPanel {
     private final JButton botonEstadisticas = new JButton("ESTADÍSTICAS");
     private final JButton botonExpulsar = new JButton("EXPULSAR");
 
+    /**
+     * Crea la pantalla y coloca todos sus componentes.
+     *
+     * @param pCtrlPresentacion controlador de presentación, al que la vista pide todos los datos
+     */
     public VistaSecuaces(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         tarjetaDinero = crearTarjeta("Ha ganado", labelDinero, Estilo.VERDE, 18);
@@ -233,6 +244,10 @@ public class VistaSecuaces extends JPanel {
         });
     }
 
+    /**
+     * Vuelve a pedir la lista de secuaces con los filtros actuales y refresca la
+     * tabla y la ficha. Se llama cada vez que se muestra la pantalla o cambia algún secuaz.
+     */
     public void actualizar() {
         Integer idPrevio = idSeleccionado;
 

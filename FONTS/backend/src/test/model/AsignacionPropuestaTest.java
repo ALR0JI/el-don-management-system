@@ -16,6 +16,10 @@ import java.util.Map;
 import static org.junit.Assert.*;
 
 /**
+ * Pruebas unitarias de {@link main.model.AsignacionPropuesta}: conserva los
+ * datos, rechaza nulos, hace copia defensiva del mapa y de sus listas y
+ * devuelve un reparto no modificable.
+ *
  * @author Pol
  */
 

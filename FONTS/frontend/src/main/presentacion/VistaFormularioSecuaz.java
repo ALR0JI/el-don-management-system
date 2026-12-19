@@ -15,6 +15,12 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
+ * Diálogo para crear o editar un secuaz. Si recibe un id nulo es
+ * "NUEVO SECUAZ"; si recibe un id, es "EDITAR SECUAZ" con los campos ya
+ * rellenos y la especialidad bloqueada, porque no se puede cambiar.
+ * Solo comprueba que los campos obligatorios no estén vacíos; el resto de
+ * validaciones las hace el dominio y sus errores se muestran en un aviso.
+ *
  * @author Pol
  */
 public class VistaFormularioSecuaz extends JDialog {
@@ -36,6 +42,13 @@ public class VistaFormularioSecuaz extends JDialog {
     private final JButton botonCancelar = new JButton("CANCELAR");
     private final JButton botonGuardar = new JButton("GUARDAR");
 
+    /**
+     * Crea el diálogo modal sobre la ventana principal.
+     *
+     * @param owner             ventana principal sobre la que se abre
+     * @param pCtrlPresentacion controlador de presentación, al que la vista pide todos los datos
+     * @param pIdSecuaz         id del secuaz a editar, o {@code null} para crear uno nuevo
+     */
     public VistaFormularioSecuaz(Frame owner, CtrlPresentacion pCtrlPresentacion, Integer pIdSecuaz) {
         super(owner, true);
         iCtrlPresentacion = pCtrlPresentacion;

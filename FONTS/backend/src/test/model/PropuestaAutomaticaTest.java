@@ -13,6 +13,10 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
+ * Pruebas unitarias de {@link main.model.PropuestaAutomatica}: conserva los
+ * datos y el orden, rechaza listas nulas, hace copia defensiva y devuelve
+ * listas no modificables.
+ *
  * @author Pol
  */
 

@@ -20,6 +20,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 /**
+ * Pantalla "WantedIn": los candidatos que se pueden fichar en este momento.
+ * Muestra una tarjeta por candidato con su especialidad y su precio, un filtro
+ * por especialidad y la caja del Don. El botón FICHAR lo contrata si hay dinero.
+ *
  * @author Pol
  */
 public class VistaWantedIn extends JPanel {
@@ -44,6 +48,11 @@ public class VistaWantedIn extends JPanel {
     private final JLabel labelNumCandidatos = new JLabel();
     private final JPanel panelTarjetas = new JPanel(null);
 
+    /**
+     * Crea la pantalla y coloca todos sus componentes.
+     *
+     * @param pCtrlPresentacion controlador de presentación, al que la vista pide todos los datos
+     */
     public VistaWantedIn(CtrlPresentacion pCtrlPresentacion) {
         iCtrlPresentacion = pCtrlPresentacion;
         inicializarComponentes();
@@ -108,6 +117,9 @@ public class VistaWantedIn extends JPanel {
         });
     }
 
+    /**
+     * Vuelve a pedir los candidatos en oferta y la caja del Don y redibuja las tarjetas.
+     */
     public void actualizar() {
         actualizarCaja();
 
