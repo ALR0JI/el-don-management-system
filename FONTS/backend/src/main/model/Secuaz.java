@@ -214,4 +214,21 @@ public class Secuaz {
         return resultado;
     }
 
+    public static Secuaz restaurar(int id, String nombre, String apodo, TRol especialidad, TEstadoSec estado,
+                                   long dineroAcumulado, long fianza, int liberacion) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado no puede ser nulo");
+        }
+        if (dineroAcumulado < 0 || fianza < 0 || liberacion < 0) {
+            throw new IllegalArgumentException("El dinero acumulado, la fianza y la liberacion no pueden ser negativos");
+        }
+
+        Secuaz s = new Secuaz(id, nombre, apodo, especialidad);
+        s.estado = estado;
+        s.dineroAcumulado = dineroAcumulado;
+        s.fianza = fianza;
+        s.liberacion = liberacion;
+        return s;
+    }
+
 }

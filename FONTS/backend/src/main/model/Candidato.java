@@ -72,4 +72,10 @@ public class Candidato {
         fichado = true;
     }
 
+    public void restaurar(boolean enOferta, boolean fichado) {
+        if (enOferta && fichado) throw new IllegalArgumentException("Un candidato fichado no puede estar en oferta");
+        this.enOferta = enOferta;
+        this.fichado = fichado;
+    }
+
 }

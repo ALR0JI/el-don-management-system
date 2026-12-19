@@ -26,4 +26,12 @@ public class Reloj {
     public static void reiniciar() {
         instance = null;
     }
+
+    public static void restaurar(int hora) {
+        if (hora < 0) {
+            throw new IllegalArgumentException("La hora no puede ser negativa");
+        }
+        instance = new Reloj();
+        instance.hora = hora;
+    }
 }

@@ -99,6 +99,21 @@ public class Don {
     public static void reiniciar() {
         instance = null;
     }
+
+    public static void restaurar(String nombre, long caja) {
+        Don don = new Don();
+        don.setNombre(nombre);
+        don.caja = caja;
+        instance = don;
+    }
+
+    // No modifica la caja porque ya se ha restaurado con su valor guardado
+    public void restaurarMovimiento(int id, int momento, TMovimiento tipo, long importe, String concepto) {
+        if (id != siguienteIdMovimiento()) {
+            throw new IllegalArgumentException("El movimiento " + id + " no es el siguiente. Se esperaba el " + siguienteIdMovimiento());
+        }
+        movimientos.add(new MovimientoCaja(id, momento, concepto, importe, tipo));
+    }
 }
 
 

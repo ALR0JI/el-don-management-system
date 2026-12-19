@@ -230,6 +230,32 @@ public class Ejecucion {
         }
     }
 
+    public static Ejecucion restaurar(int id, Mision mision, TEjecucion tipo, int inicio, int fin, double probExito,
+                                      TResultado resultado, boolean leida, String materialPerdido) {
+        if (fin < inicio) {
+            throw new IllegalArgumentException("La hora de fin no puede ser anterior a la de inicio");
+        }
+        if (probExito < 0 || probExito > 100) {
+            throw new IllegalArgumentException("La probabilidad de exito debe estar entre 0 y 100");
+        }
+        if (resultado == null) {
+            throw new IllegalArgumentException("El resultado no puede ser nulo");
+        }
+
+        Ejecucion e = new Ejecucion(id, mision, tipo, inicio);
+        e.fin = fin;
+        e.probExito = probExito;
+        e.resultado = resultado;
+        e.leida = leida;
+        e.materialPerdido = materialPerdido == null ? "" : materialPerdido;
+        mision.registrarEjecucion(e);
+        return e;
+    }
+
+    public void restaurarParticipacion(Secuaz secuaz, TRol rol, long cobrado, TConsecuencia consecuencia) {
+        participaciones.add(Participacion.restaurar(secuaz, this, rol, cobrado, consecuencia));
+    }
+
 
     public int getId() {return id; }
     public Mision getMision() {return mision; }

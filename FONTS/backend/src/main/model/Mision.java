@@ -615,4 +615,14 @@ public class Mision{
         }
         return coste;
     }
+
+    public static Mision restaurar(String nombreClave, String ubicacion, long botin, double probFracaso,
+                                   Integer duracion, Map<TRol, Integer> plantilla, TEstado estado) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado de la mision no puede ser nulo.");
+        }
+        Mision mision = new Mision(nombreClave, ubicacion, botin, probFracaso, duracion, plantilla);
+        mision.estado = estado;
+        return mision;
+    }
 }

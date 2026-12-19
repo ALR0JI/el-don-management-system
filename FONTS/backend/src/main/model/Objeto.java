@@ -176,4 +176,11 @@ public class Objeto {
         }
         return perdidas;
     }
+
+    public void restaurar(int stock) {
+        if (stock < 0) {
+            throw new IllegalArgumentException("El stock no puede ser negativo.");
+        }
+        this.stock = stock;
+    }
 }

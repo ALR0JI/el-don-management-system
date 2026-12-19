@@ -70,4 +70,15 @@ public class Participacion {
          secuaz.procesarConsecuencia(c, horaActual);
     }
 
+    public static Participacion restaurar(Secuaz secuaz, Ejecucion ejecucion, TRol rolDesempenado,
+                                          long cobrado, TConsecuencia consecuencia) {
+        if (cobrado < 0) throw new IllegalArgumentException("Lo cobrado no puede ser negativo");
+        if (consecuencia == null) throw new IllegalArgumentException("La consecuencia no puede ser nula");
+
+        Participacion p = new Participacion(secuaz, ejecucion, rolDesempenado);
+        p.cobrado = cobrado;
+        p.consecuencia = consecuencia;
+        return p;
+    }
+
 }
