@@ -212,10 +212,7 @@ public class VistaImportar extends PanelFondo {
     }
 
     private void empezarPartida() {
-        try {
-            iCtrlPresentacion.empezarPartida();
-        } catch (UnsupportedOperationException e) {
-        }
+        iCtrlPresentacion.empezarPartida();
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 

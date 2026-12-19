@@ -8,6 +8,7 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -43,6 +44,10 @@ public class VistaPrincipal {
 
     public void mostrarPantalla(String nombre) {
         layoutPantallas.show(panelContenidos, nombre);
+    }
+
+    public void mostrarError(String titulo, String mensaje) {
+        JOptionPane.showMessageDialog(frameVista, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }
 
     public void hacerVisible() {

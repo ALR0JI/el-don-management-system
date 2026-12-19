@@ -4,6 +4,7 @@ import main.uc.CtrlDominio;
 
 import java.util.List;
 import java.util.Map;
+import java.io.UncheckedIOException;
 
 /**
  * @author Noa
@@ -22,6 +23,9 @@ public class CtrlPresentacion {
     private final VistaWantedIn vistaWantedIn;
     private final VistaMercadoNegro vistaMercadoNegro;
     private final VistaRondaAutomatica vistaRondaAutomatica;
+    private static final String FICHERO_PARTIDA = "EXE/datos/partida.txt";
+
+    private boolean partidaCargada = false;
 
     public CtrlPresentacion() {
         ctrlDominio = CtrlDominio.getInstance();
@@ -49,8 +53,10 @@ public class CtrlPresentacion {
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_WANTEDIN, vistaWantedIn);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_MERCADO, vistaMercadoNegro);
         vistaPrincipal.anadirPantalla(VistaPrincipal.PANTALLA_RONDA, vistaRondaAutomatica);
-        //Poner la persistencia aqui
-        vistaTitulo.mostrarContinuar(false);
+        if (ctrlDominio.hayPartidaGuardada() && !cargarPartida()) {
+            return;
+        }
+        vistaTitulo.mostrarContinuar(partidaCargada);
         vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_TITULO);
         vistaPrincipal.hacerVisible();
     }
@@ -59,7 +65,11 @@ public class CtrlPresentacion {
     //Navegacion
 
     public void pulsarEmpezar() {
-        vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_IMPORTAR);
+        if (partidaCargada) {
+            mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
+        } else {
+            vistaPrincipal.mostrarPantalla(VistaPrincipal.PANTALLA_IMPORTAR);
+        }
     }
 
     public void mostrarPantalla(String nombre) {
@@ -114,11 +124,31 @@ public class CtrlPresentacion {
     }
 
     public void salir() {
-        //Poner la persistencia aqui
+        try {
+            ctrlDominio.guardarPartida();
+        } catch (UncheckedIOException | IllegalArgumentException e) {
+            vistaPrincipal.mostrarError("No se ha podido guardar la partida",
+                    e.getMessage() + ".\nLa aplicación no se cerrará para no perder la partida.");
+            return;
+        }
         vistaPrincipal.cerrar();
         System.exit(0);
     }
 
+    private boolean cargarPartida() {
+        try {
+            ctrlDominio.cargarPartida();
+            partidaCargada = true;
+            return true;
+        } catch (UncheckedIOException | IllegalArgumentException | IllegalStateException e) {
+            vistaPrincipal.mostrarError("No se puede leer la partida guardada",
+                    e.getMessage() + ".\n\nPara empezar una partida nueva, borra el fichero " + FICHERO_PARTIDA
+                            + " y vuelve a abrir el juego.");
+            vistaPrincipal.cerrar();
+            System.exit(0);
+            return false;
+        }
+    }
 
     //Datos
 
