@@ -12,27 +12,31 @@ import java.util.Collections;
 import java.util.Locale;
 
 /**
+ * Controlador de los casos de uso de Secuaces: alta, modificación, consulta y expulsión de secuaces,
+ * pago de fianzas y fichaje y renovación del mercado de secuaces.
+ *
  * @author Noa
  */
 public class SecuacesUC {
 
+    /** Número máximo de candidatos en oferta a la vez en el mercado de secuaces. */
     public static final int MAX_EN_OFERTA = 4;
 
-    //Devuelve el secuaz con el id indicado o lanza excepción si no existe.
+    /** Devuelve el secuaz con el id indicado o lanza una excepción si no existe. */
     private Secuaz obtenerSecuaz(int idSecuaz) {
         Secuaz s = FactoriaCtrl.getInstance().getCtrlSecuaz().get(idSecuaz);
         if (s == null) throw new IllegalArgumentException("No existe ningún secuaz con id " + idSecuaz);
         return s;
     }
 
-    //Devuelve el candidato con el nombre indicado o lanza excepción si no existe.
+    /** Devuelve el candidato con el nombre indicado o lanza una excepción si no existe. */
     private Candidato obtenerCandidato(String nombreCandidato) {
         Candidato c = FactoriaCtrl.getInstance().getCtrlCandidato().get(nombreCandidato);
         if (c == null) throw new IllegalArgumentException("No existe ningún candidato con nombre " + nombreCandidato);
         return c;
     }
 
-    //Devuelve los objetos Candidato en oferta, se usa internamente.
+    /** Devuelve los candidatos que están en la oferta actual del mercado. */
     private static List<Candidato> candidatosEnOferta(){
         CtrlCandidato ctrlCandidato = FactoriaCtrl.getInstance().getCtrlCandidato();
         List<Candidato> candidatos = ctrlCandidato.all();
@@ -43,8 +47,7 @@ public class SecuacesUC {
         return enOferta;
     }
 
-    //Convierte el texto de una especialidad en TRol, sin distinguir mayúsculas y minúsculas,
-    //o lanza excepción si no existe.
+    /** Convierte un texto en especialidad, sin distinguir mayúsculas, o lanza una excepción si no existe. */
     private TRol convertirRol(String especialidad) {
         if (especialidad == null) throw new IllegalArgumentException("La especialidad no puede ser nula");
         try {
@@ -54,7 +57,7 @@ public class SecuacesUC {
         }
     }
 
-    //Convierte el texto de un estado en TEstadoSec o lanza excepción si no existe.
+    /** Convierte un texto en estado de secuaz o lanza una excepción si no existe. */
     private TEstadoSec convertirEstado(String estado) {
         if (estado == null) throw new IllegalArgumentException("El estado no puede ser nulo");
         try {
@@ -64,7 +67,7 @@ public class SecuacesUC {
         }
     }
 
-    //Convierte un secuaz en una fila de datos: {id, nombre, apodo, especialidad, estado}
+    /** Convierte un secuaz en una fila de texto {id, nombre, apodo, especialidad, estado}. */
     private String[] filaSecuaz(Secuaz s) {
         return new String[] {
             String.valueOf(s.getId()),
@@ -75,7 +78,15 @@ public class SecuacesUC {
         };
     }
 
-    //Crea un secuaz con los parametros dados
+    /**
+     * Da de alta un secuaz con un identificador nuevo en estado LIBRE.
+     *
+     * @param nombre nombre del secuaz
+     * @param apodo apodo del secuaz (puede ser nulo)
+     * @param especialidad nombre del rol en el que es especialista
+     * @return identificador asignado al nuevo secuaz
+     * @throws IllegalArgumentException si el nombre es nulo o vacío, o la especialidad es nula o no existe
+     */
     public int añadirSecuaz(String nombre, String apodo, String especialidad) {
         CtrlSecuaz ctrlSecuaz = FactoriaCtrl.getInstance().getCtrlSecuaz();
         int nuevoId = ctrlSecuaz.siguienteId();
@@ -84,7 +95,14 @@ public class SecuacesUC {
         return nuevoId;
     }
 
-    //Modifica el secuaz con idSecuaz y le pone los atributos marcados
+    /**
+     * Modifica el nombre y el apodo de un secuaz.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @param nombre nuevo nombre del secuaz
+     * @param apodo nuevo apodo del secuaz (puede ser nulo)
+     * @throws IllegalArgumentException si el secuaz no existe o el nombre es nulo o vacío
+     */
     public void modificarSecuaz(int idSecuaz, String nombre, String apodo){
         Secuaz s = obtenerSecuaz(idSecuaz);
         s.setNombre(nombre);
@@ -92,8 +110,13 @@ public class SecuacesUC {
     }
 
 
-    //{id, nombre, apodo, especialidad, estado, dineroAcumulado, fianza, tiempoRestantePrision}
-    //Si no esta detenido, la fianza y el tiempo restante de prision valen 0
+    /**
+     * Devuelve la ficha de un secuaz. Si no está detenido, la fianza y el tiempo restante de prisión valen 0.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @return fila de texto {id, nombre, apodo, especialidad, estado, dineroAcumulado, fianza, tiempoRestantePrision}
+     * @throws IllegalArgumentException si el secuaz no existe
+     */
     public String[] consultarSecuaz(int idSecuaz){
         Secuaz s = obtenerSecuaz(idSecuaz);
         String apodo = s.getApodo();
@@ -111,13 +134,27 @@ public class SecuacesUC {
         };
     }
 
-    //Expulsa al secuaz con idSecuaz
+    /**
+     * Expulsa a un secuaz. Solo se puede expulsar si está LIBRE.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @return {@code true} si estaba libre y ha sido expulsado, {@code false} en caso contrario
+     * @throws IllegalArgumentException si el secuaz no existe
+     */
     public boolean expulsar(int idSecuaz){
         Secuaz s = obtenerSecuaz(idSecuaz);
         return  s.expulsar();
     }
 
-    //Libera al secuaz con idSecuaz y le cobra el dinero a Don
+    /**
+     * Paga la fianza de un secuaz detenido con la caja del Don, registrando el movimiento de tipo FIANZA,
+     * y lo libera. Devuelve false si no hay caja suficiente.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @return {@code true} si se paga la fianza y el secuaz queda libre, {@code false} si no hay saldo suficiente en caja
+     * @throws IllegalArgumentException si el secuaz no existe
+     * @throws IllegalStateException si el secuaz no está DETENIDO
+     */
     public boolean pagarFianza(int idSecuaz){
         Secuaz s = obtenerSecuaz(idSecuaz);
         if(s.getEstado() != TEstadoSec.DETENIDO) throw new IllegalStateException("El secuaz debe estar DETENIDO para pagarle la fianza");
@@ -129,11 +166,16 @@ public class SecuacesUC {
         else return false;
     }
 
-    //Devuelve la lista de secuaces filtrados por las condiciones de parametros
-    //Si una condicion es "null" se ignora
-    //Ej: especialidad = null y estados = "LIBRE", "OCUPADO", se cogen los libres y ocupados
-    //independientemente de su especialidad
-    //Cada fila: {id, nombre, apodo, especialidad, estado}
+    /**
+     * Lista los secuaces filtrados por especialidad y por estados. Los dos filtros se pueden combinar
+     * y el que no se indica se ignora. Por ejemplo, con especialidad nula y estados "LIBRE" y "OCUPADO"
+     * se devuelven los libres y ocupados de cualquier especialidad.
+     *
+     * @param especialidad especialidad por la que filtrar, o {@code null} para no filtrar
+     * @param estados estados por los que filtrar, o ninguno para no filtrar
+     * @return lista de filas {id, nombre, apodo, especialidad, estado}
+     * @throws IllegalArgumentException si la especialidad o alguno de los estados no existe
+     */
     public List<String[]> listarSecuaces(String especialidad, String... estados){
         TRol rol = null;
         if (especialidad != null) rol = convertirRol(especialidad);
@@ -153,8 +195,13 @@ public class SecuacesUC {
         return resultado;
     }
 
-    //Devuelve los candidatos en oferta de la especialidad indicada
-    //Cada fila: {nombre, apodo, especialidad, precioFichaje}
+    /**
+     * Lista los candidatos en oferta de una especialidad concreta.
+     *
+     * @param especialidad especialidad por la que filtrar
+     * @return lista de filas {nombre, apodo, especialidad, precioFichaje}
+     * @throws IllegalArgumentException si la especialidad es nula o no existe
+     */
     public List<String[]> listarEnOfertaEspecialidad(String especialidad){
         if(especialidad == null) throw new IllegalArgumentException("La especialidad no puede ser nula");
         TRol rol = convertirRol(especialidad);
@@ -174,8 +221,11 @@ public class SecuacesUC {
         return enOfertaRol;
     }
 
-    //Devuelve todos los candidatos en oferta.
-    //Cada fila: {nombre, apodo, especialidad, precioFichaje}
+    /**
+     * Lista todos los candidatos en oferta del mercado de secuaces.
+     *
+     * @return lista de filas {nombre, apodo, especialidad, precioFichaje}
+     */
     public List<String[]> listarEnOferta(){
         List<String[]> enOferta = new ArrayList<>();
         for(Candidato c: candidatosEnOferta()){
@@ -190,8 +240,15 @@ public class SecuacesUC {
         return enOferta;
     }
 
-    //Coge el candidato nombreCandidato, lo convierte en secuaz, le quita su precio a Don y lo
-    //inserta en la lista de secuaces de Don
+    /**
+     * Ficha a un candidato en oferta: paga su precio con la caja del Don, registrando el movimiento de tipo FICHAJE,
+     * lo marca como fichado y crea un secuaz con un identificador nuevo y sus datos. Devuelve false si no hay caja suficiente.
+     *
+     * @param nombreCandidato nombre del candidato que se ficha
+     * @return {@code true} si se ficha el candidato, {@code false} si no hay saldo suficiente en caja
+     * @throws IllegalArgumentException si el candidato no existe
+     * @throws IllegalStateException si el candidato no está en oferta
+     */
     public boolean fichar(String nombreCandidato){
         Candidato candidato = obtenerCandidato(nombreCandidato);
         if(!candidato.isEnOferta()) throw new IllegalStateException("El candidato no esta en oferta");
@@ -205,7 +262,10 @@ public class SecuacesUC {
         return true;
     }
 
-    //Cada vez que se llame a esta funcion se pone en oferta a nuevos candidatos
+    /**
+     * Renueva el mercado de secuaces: retira de la oferta a todos los candidatos que no se han fichado
+     * y pone en oferta hasta {@link #MAX_EN_OFERTA} candidatos elegidos al azar que todavía no se han fichado.
+     */
     public static void renovarOferta(){
         List<Candidato> candidatosOferta = candidatosEnOferta();
         for(Candidato c : candidatosOferta){
