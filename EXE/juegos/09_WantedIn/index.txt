@@ -1,0 +1,6 @@
+Juego J09 (WantedIn). Ver el bloque 09 del documento de pruebas.
+
+partida_wantedin.txt  Partida preparada. Copiar a EXE/datos/partida.txt y pulsar CONTINUAR.
+                      Hora 1, caja 20000, los 9 secuaces del enunciado y en oferta
+                      Tito Manolo (5000), Alicia Ageno (10000), Claudio Codina (15000)
+                      y Joaco Grados (8000). La oferta se renueva a la hora 24.

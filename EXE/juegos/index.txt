@@ -1,0 +1,18 @@
+Juegos de ensayo de la tercera entrega. Se ejecutan con el programa (interfaz grafica).
+Cada carpeta corresponde a un bloque del documento de pruebas (DOCS) y tiene su
+propio index.txt con los ficheros que usa.
+
+Partida guardada: el programa guarda y carga la partida en EXE/datos/partida.txt.
+  - Partida nueva: borrar EXE/datos/partida.txt antes de abrir el programa.
+  - Partida preparada: copiar el fichero partida_*.txt del juego encima de
+    EXE/datos/partida.txt y pulsar CONTINUAR en la pantalla de titulo.
+  Al salir el programa sobrescribe EXE/datos/partida.txt; los ficheros de esta
+  carpeta no se modifican, asi que el juego se puede repetir.
+
+Ficheros de importacion: se eligen en la pantalla de importacion con el boton
+IMPORTAR de "La banda" (secuaces) o de "Los golpes" (misiones).
+
+08_Secuaces/        J08 La banda: consultar, filtrar, alta, edicion, expulsion, fianza y estadisticas
+09_WantedIn/        J09 WantedIn: oferta de candidatos y fichajes
+10_MercadoNegro/    J10 Mercado negro: catalogo, coste y compras
+11_RondaAutomatica/ J11 Ronda automatica: propuesta, exclusiones, material y confirmacion

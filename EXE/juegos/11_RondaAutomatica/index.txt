@@ -1,0 +1,9 @@
+Juego J11 (Ronda automatica). Ver el bloque 11 del documento de pruebas.
+J11.1 usa los ficheros del enunciado de EXE/ejemplos (secuaces_enunciado.txt y misiones_enunciado.txt).
+
+misiones_personal.txt       Misiones para importar en J11.2 (con EXE/ejemplos/secuaces_enunciado.txt):
+                            una necesita 12 secuaces, dos compiten por la gente,
+                            una pequena cabe con la mejor y otra esta bloqueada.
+partida_ronda_material.txt  Partida preparada para J11.3. Copiar a EXE/datos/partida.txt
+                            y pulsar CONTINUAR. Caja 4000, 4 misiones disponibles con
+                            material (1 Pistola en stock, el resto hay que comprarlo).

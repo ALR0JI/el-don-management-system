@@ -1,0 +1,5 @@
+Gran_Golpe 900000 [Conductor 2 Asalto 4 Hacker 2 Negociador 2 Cerrajero 2] 20 [] 24 Banco de Espana
+Robo_Tren 60000 [Conductor 1 Asalto 3 Negociador 1] 10 [] 24 Estacion de Sants
+Atraco_Puerto 50000 [Conductor 2 Hacker 1 Negociador 1 Cerrajero 1] 10 [] 24 Puerto de Barcelona
+Recado_Rapido 3000 [Conductor 1 Hacker 1] 5 [] 24 Raval
+Segunda_Fase 80000 [Conductor 1 Asalto 1] 10 [Robo_Tren] 24 Montjuic

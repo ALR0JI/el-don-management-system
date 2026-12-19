@@ -1,0 +1,124 @@
+# Partida guardada de El Don (fichero generado automaticamente)
+# Juego J08: banda con secuaces en todos los estados (copiar a EXE/datos/partida.txt)
+[PARTIDA]
+# nombreDon|caja|horaActual
+Don|3000|36
+[MOVIMIENTOS]
+# id|momento|tipo|importe|concepto
+1|5|COMISION|13000|Comisión Robo_Licoreria
+2|10|COMISION|18000|Comisión Asalto_Furgon
+3|15|COMISION|65000|Comisión Golpe_Banco
+4|20|COMISION|19500|Comisión Robo_Joyeria
+[SECUACES]
+# id|nombre|apodo|especialidad|estado|dineroAcumulado|fianza|liberacion
+1|Franklin|El Rapido|CONDUCTOR|LIBRE|28500|0|0
+2|Trevor|El Loco|ASALTO|LIBRE|18000|0|0
+3|Lester|El Cerebro|HACKER|OCUPADO|0|0|0
+4|Michael|El Jefe|CERRAJERO|DETENIDO|0|600|102
+5|Packie McReary|El Irlandes|ASALTO|DETENIDO|20000|4200|107
+6|CJ|Carl|ASALTO|MUERTO|8000|0|0
+7|Tony Prince|El Elegante|NEGOCIADOR|EXPULSADO|0|0|0
+8|Roman||NEGOCIADOR|LIBRE|0|0|0
+9|Cesar Vialpando|El Lowrider|CONDUCTOR|OCUPADO|0|0|0
+[CANDIDATOS]
+# nombre|enOferta|fichado
+Tito Manolo|false|false
+Alex Herrero|false|false
+Alicia Ageno|true|false
+Louis Litt|true|false
+Sheila Sazs|false|false
+Jaume Tiz|false|false
+Raul Curisol|false|false
+Tahira Montanyes|true|false
+Claudio Codina|false|false
+J Gorra|false|false
+Andres Leal|false|false
+JuliaAan Alvarez|false|false
+Joaco Grados|false|false
+Hustle Hard|false|false
+Peter Sanchez|false|false
+Maxi Pa|false|false
+Nico Gonzalez|false|false
+Sarai Susurros|true|false
+[OBJETOS]
+# nombre|stock
+Furgoneta Blindada|0
+Moto de Carreras|0
+Lancha|0
+Caza|0
+Patín eléctrico|0
+Pistola SilencerCo Maxim 9|0
+Fusil M16|0
+Barrett M82|0
+Katana|0
+Scar dorada|0
+Taladro Térmico|0
+Carga Explosiva C4|0
+Ganzúas Profesionales|0
+Granada de humo|0
+Coctel molotov|0
+Uniforme de Guardia|0
+Uniforme de Colegiala|0
+DNI Falso|0
+Uniforme de Fontanero|0
+Disfraz de médico de la peste|0
+Inhibidor de Frecuencias|0
+Portátil|0
+Cámara espía|0
+Plug An$%|0
+Rayban meta|0
+[MISIONES]
+# nombreClave|ubicacion|botin|probFracaso|duracion|estado
+Robo_Licoreria|Grove Street|20000|0.0|5|COMPLETADA
+Asalto_Furgon|Autopista del Sur|40000|0.0|5|COMPLETADA
+Golpe_Banco|Vinewood|100000|0.0|5|COMPLETADA
+Robo_Joyeria|Rockford Hills|30000|0.0|5|COMPLETADA
+Encargo_Cerraduras|Paleto Bay|5000|90.0|5|FALLIDA
+Encargo_Almacen|La Mesa|5000|90.0|5|FALLIDA
+Encargo_Muelle|Terminal|5000|90.0|5|FALLIDA
+Vigilancia_Puerto|Puerto de Los Santos|30000|10.0|400|EN_CURSO
+[PLANTILLAS]
+# mision|rol|cantidad
+Robo_Licoreria|CONDUCTOR|1
+Robo_Licoreria|ASALTO|1
+Asalto_Furgon|CONDUCTOR|1
+Asalto_Furgon|ASALTO|2
+Golpe_Banco|CONDUCTOR|1
+Golpe_Banco|ASALTO|1
+Robo_Joyeria|CONDUCTOR|1
+Robo_Joyeria|ASALTO|1
+Encargo_Cerraduras|CONDUCTOR|1
+Encargo_Almacen|CONDUCTOR|1
+Encargo_Muelle|CONDUCTOR|1
+Vigilancia_Puerto|CONDUCTOR|1
+Vigilancia_Puerto|HACKER|1
+[PRERREQUISITOS]
+# mision|prerrequisito
+[MATERIAL]
+# mision|objeto|cantidad
+[EJECUCIONES]
+# id|mision|tipo|inicio|fin|probExito|resultado|leida|materialPerdido
+1|Robo_Licoreria|MANUAL|0|5|100.0|EXITO|false|
+2|Asalto_Furgon|MANUAL|5|10|100.0|EXITO|false|
+3|Golpe_Banco|MANUAL|10|15|100.0|EXITO|false|
+4|Robo_Joyeria|MANUAL|15|20|100.0|EXITO|false|
+5|Encargo_Muelle|MANUAL|20|25|0.0|FRACASO|false|
+6|Encargo_Cerraduras|MANUAL|25|30|0.0|FRACASO|false|
+7|Encargo_Almacen|MANUAL|30|35|0.0|FRACASO|false|
+8|Vigilancia_Puerto|MANUAL|35|435|90.0|EN_CURSO|false|
+[PARTICIPACIONES]
+# ejecucion|secuaz|rol|cobrado|consecuencia
+1|1|CONDUCTOR|3000|NINGUNA
+1|2|ASALTO|4000|NINGUNA
+2|1|CONDUCTOR|6000|NINGUNA
+2|2|ASALTO|8000|NINGUNA
+2|6|ASALTO|8000|NINGUNA
+3|1|CONDUCTOR|15000|NINGUNA
+3|5|ASALTO|20000|NINGUNA
+4|1|CONDUCTOR|4500|NINGUNA
+4|2|ASALTO|6000|NINGUNA
+5|6|CONDUCTOR|0|MUERTO
+6|4|CONDUCTOR|0|DETENIDO
+7|5|CONDUCTOR|0|DETENIDO
+8|9|CONDUCTOR|0|NINGUNA
+8|3|HACKER|0|NINGUNA

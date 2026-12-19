@@ -1,0 +1,5 @@
+Juego J10 (Mercado negro). Ver el bloque 10 del documento de pruebas.
+
+partida_mercado.txt  Partida preparada. Copiar a EXE/datos/partida.txt y pulsar CONTINUAR.
+                     Hora 1, caja 5000, los 9 secuaces del enunciado, stock 3 de
+                     Ganzuas Profesionales y 10 de Granada de humo; el resto a 0.
