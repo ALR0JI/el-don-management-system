@@ -2,9 +2,12 @@ package presentacion;
 
 import main.uc.CtrlDominio;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Map;
 import java.io.UncheckedIOException;
+import javax.swing.Timer;
 
 /**
  * @author Noa
@@ -24,10 +27,20 @@ public class CtrlPresentacion {
     private final VistaMercadoNegro vistaMercadoNegro;
     private final VistaRondaAutomatica vistaRondaAutomatica;
     private static final String FICHERO_PARTIDA = "EXE/datos/partida.txt";
+    //Cada hora de juego dura 10 segundos reales
+    private static final int MILISEGUNDOS_POR_HORA = 10000;
 
     private boolean partidaCargada = false;
+    private String pantallaActual = VistaPrincipal.PANTALLA_TITULO;
+    private final Timer temporizador;
 
     public CtrlPresentacion() {
+        temporizador = new Timer(MILISEGUNDOS_POR_HORA, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                avanzarHora();
+            }
+        });
         ctrlDominio = CtrlDominio.getInstance();
         vistaPrincipal = new VistaPrincipal(this);
         vistaTitulo = new VistaTitulo(this);
@@ -73,6 +86,17 @@ public class CtrlPresentacion {
     }
 
     public void mostrarPantalla(String nombre) {
+        //El reloj empieza a correr la primera vez que se entra al panel principal
+        if (VistaPrincipal.PANTALLA_INICIO.equals(nombre) && !temporizador.isRunning()) {
+            temporizador.start();
+        }
+        actualizarPantalla(nombre);
+        pantallaActual = nombre;
+        vistaPrincipal.mostrarPantalla(nombre);
+    }
+
+    //Vuelve a pedir los datos al dominio para la pantalla indicada
+    private void actualizarPantalla(String nombre) {
         if (VistaPrincipal.PANTALLA_INICIO.equals(nombre)) {
             vistaPanelInicio.actualizar();
         } else if (VistaPrincipal.PANTALLA_MISIONES.equals(nombre)) {
@@ -90,7 +114,6 @@ public class CtrlPresentacion {
         } else if (VistaPrincipal.PANTALLA_RONDA.equals(nombre)) {
             vistaRondaAutomatica.actualizar();
         }
-        vistaPrincipal.mostrarPantalla(nombre);
     }
 
     public void abrirFormularioMision(String nombreClave) {
@@ -124,11 +147,17 @@ public class CtrlPresentacion {
     }
 
     public void salir() {
+        //Paramos el reloj para que no avance mientras se guarda
+        boolean relojEnMarcha = temporizador.isRunning();
+        temporizador.stop();
         try {
             ctrlDominio.guardarPartida();
         } catch (UncheckedIOException | IllegalArgumentException e) {
             vistaPrincipal.mostrarError("No se ha podido guardar la partida",
                     e.getMessage() + ".\nLa aplicación no se cerrará para no perder la partida.");
+            if (relojEnMarcha) {
+                temporizador.start();
+            }
             return;
         }
         vistaPrincipal.cerrar();
@@ -179,8 +208,25 @@ public class CtrlPresentacion {
         return ctrlDominio.horaActual();
     }
 
-    public List<String[]> avanzarHora() {
-        return ctrlDominio.avanzarHora();
+    /**
+     * Avanza una hora de juego. La llama el temporizador cada 10 segundos y también el botón
+     * AVANZAR 1 HORA. Refresca la pantalla actual y avisa de los golpes que han terminado.
+     */
+    public void avanzarHora() {
+        List<String[]> terminadas = ctrlDominio.avanzarHora();
+        //La ronda automática no se refresca porque vaciaría la propuesta que se está revisando
+        if (!VistaPrincipal.PANTALLA_RONDA.equals(pantallaActual)) {
+            actualizarPantalla(pantallaActual);
+        }
+        if (!terminadas.isEmpty()) {
+            //Paramos el reloj mientras el aviso está abierto para que no se acumulen avisos
+            boolean relojEnMarcha = temporizador.isRunning();
+            temporizador.stop();
+            vistaPrincipal.mostrarGolpesTerminados(terminadas);
+            if (relojEnMarcha) {
+                temporizador.start();
+            }
+        }
     }
 
 

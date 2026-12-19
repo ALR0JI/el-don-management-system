@@ -4,6 +4,7 @@ import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -48,6 +49,29 @@ public class VistaPrincipal {
 
     public void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(frameVista, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
+    }
+
+    /**
+     * Avisa de los golpes que han terminado al avanzar la hora.
+     *
+     * @param terminadas filas {id, misión, resultado} de las ejecuciones terminadas
+     */
+    public void mostrarGolpesTerminados(List<String[]> terminadas) {
+        StringBuilder mensaje = new StringBuilder();
+        for (String[] ejecucion : terminadas) {
+            mensaje.append(ejecucion[1]).append(": ").append(textoResultado(ejecucion[2])).append("\n");
+        }
+        JOptionPane.showMessageDialog(frameVista, mensaje.toString(),
+                "Golpes terminados", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private static String textoResultado(String resultado) {
+        if ("EXITO".equals(resultado)) {
+            return "Éxito";
+        } else if ("FRACASO".equals(resultado)) {
+            return "Fracaso";
+        }
+        return "En curso";
     }
 
     public void hacerVisible() {

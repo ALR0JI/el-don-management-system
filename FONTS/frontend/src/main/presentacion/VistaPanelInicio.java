@@ -8,7 +8,6 @@ import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
@@ -332,17 +331,9 @@ public class VistaPanelInicio extends PanelFondo {
         return boton;
     }
 
+    //El reloj ya avanza solo, el botón sirve para saltar una hora sin esperar
     private void actionPerformed_botonAvanzar(ActionEvent event) {
-        List<String[]> terminadas = iCtrlPresentacion.avanzarHora();
-        if (!terminadas.isEmpty()) {
-            StringBuilder mensaje = new StringBuilder();
-            for (String[] ejecucion : terminadas) {
-                mensaje.append(ejecucion[1]).append(": ").append(textoResultado(ejecucion[2])).append("\n");
-            }
-            JOptionPane.showMessageDialog(this, mensaje.toString(),
-                    "Golpes terminados", JOptionPane.INFORMATION_MESSAGE);
-        }
-        actualizar();
+        iCtrlPresentacion.avanzarHora();
     }
 
     private void actionPerformed_botonAvisos(ActionEvent event) {
@@ -373,15 +364,6 @@ public class VistaPanelInicio extends PanelFondo {
         int dia = hora / 24 + 1;
         int horaDelDia = hora % 24;
         return "DÍA " + dia + " · " + String.format("%02d:00", horaDelDia);
-    }
-
-    private static String textoResultado(String resultado) {
-        if ("EXITO".equals(resultado)) {
-            return "Éxito";
-        } else if ("FRACASO".equals(resultado)) {
-            return "Fracaso";
-        }
-        return "En curso";
     }
 
     //html para que el texto salte de línea y quede centrado dentro del bocadillo
