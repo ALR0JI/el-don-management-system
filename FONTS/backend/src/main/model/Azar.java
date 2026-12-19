@@ -20,7 +20,9 @@ public class Azar {
         instance = new Random(semilla);
     }
 
-    // Esta funcion se usa unicamente para simplificar el codigo de los tests
+    /**
+     * Esta funcion se usa unicamente para simplificar el codigo de los tests
+     */
     public static void reiniciar() {
         instance = null;
     }
