@@ -1,0 +1,16 @@
+Capa de persistencia (paquete main.persistencia).
+Guarda y carga la partida en el fichero EXE/datos/partida.txt.
+
+CtrlPersistencia.java        Unico punto de entrada desde el dominio: lee y escribe el fichero de la partida
+GestorSeccion.java           Clase abstracta con el formato comun de todas las secciones del fichero
+GestorPartida.java           Seccion PARTIDA: datos del Don y hora del Reloj
+GestorMovimientos.java       Seccion MOVIMIENTOS: movimientos de la caja del Don
+GestorSecuaces.java          Seccion SECUACES
+GestorCandidatos.java        Seccion CANDIDATOS: estado de los candidatos del mercado de secuaces
+GestorObjetos.java           Seccion OBJETOS: stock de los objetos del mercado negro
+GestorMisiones.java          Seccion MISIONES
+GestorPlantillas.java        Seccion PLANTILLAS: plantilla de roles de cada mision
+GestorPrerrequisitos.java    Seccion PRERREQUISITOS: dependencias entre misiones
+GestorMaterial.java          Seccion MATERIAL: material que necesita cada mision
+GestorEjecuciones.java       Seccion EJECUCIONES
+GestorParticipaciones.java   Seccion PARTICIPACIONES: secuaces de cada ejecucion

@@ -1,4 +1,5 @@
 Tests JUnit. Se ejecutan con make test.
 
-model/   Tests de las clases del modelo
-uc/      Tests de los algoritmos
+model/          Tests de las clases del modelo
+uc/             Tests de los algoritmos
+persistencia/   Tests de la capa de persistencia

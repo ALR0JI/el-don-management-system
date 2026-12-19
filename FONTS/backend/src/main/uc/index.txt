@@ -1,7 +1,7 @@
 Controladores de caso de uso y algoritmos (paquete main.uc).
 
 CtrlDominio.java          Controlador de dominio: unica comunicacion con presentacion, llama a los UC
-DatosUC.java              Importacion de secuaces y misiones
+DatosUC.java              Importacion de secuaces y misiones, y empezar, guardar y cargar la partida
 EjecucionUC.java          Ejecucion manual y ronda automatica
 MercadoNegroUC.java       Consulta y compra de objetos del mercado negro
 MisionesUC.java           Gestion de misiones

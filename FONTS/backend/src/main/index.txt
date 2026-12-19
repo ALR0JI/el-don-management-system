@@ -1,5 +1,6 @@
 Clases del dominio.
 
-model/   Clases del modelo y enumerados
-uc/      Controladores de caso de uso y algoritmos
-ctrl/    Controladores de datos
+model/          Clases del modelo y enumerados
+uc/             Controladores de caso de uso y algoritmos
+ctrl/           Controladores de datos
+persistencia/   Capa de persistencia: guardar y cargar la partida
