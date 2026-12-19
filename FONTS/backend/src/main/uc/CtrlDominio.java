@@ -65,6 +65,18 @@ public class CtrlDominio {
         datosUC.empezarPartida();
     }
 
+    public boolean hayPartidaGuardada() {
+        return datosUC.hayPartidaGuardada();
+    }
+
+    public void cargarPartida() {
+        datosUC.cargarPartida();
+    }
+
+    public void guardarPartida() {
+        datosUC.guardarPartida();
+    }
+
 
     //TiempoUC
 
