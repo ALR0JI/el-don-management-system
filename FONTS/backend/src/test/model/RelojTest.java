@@ -67,4 +67,31 @@ public class RelojTest {
         Reloj.getInstance().avanzar();
         assertEquals(1, Reloj.getInstance().horaActual());
     }
+
+    // Comprueba que restaurar crea un reloj nuevo con la hora guardada y que sigue avanzando desde ella
+    @Test
+    public void testRestaurarHora() {
+        Reloj anterior = Reloj.getInstance();
+
+        Reloj.restaurar(36);
+
+        assertNotSame(anterior, Reloj.getInstance());
+        assertEquals(36, Reloj.getInstance().horaActual());
+        Reloj.getInstance().avanzar();
+        assertEquals(37, Reloj.getInstance().horaActual());
+    }
+
+    // Comprueba que se puede restaurar la hora 0
+    @Test
+    public void testRestaurarHoraCero() {
+        Reloj.restaurar(0);
+
+        assertEquals(0, Reloj.getInstance().horaActual());
+    }
+
+    // Comprueba que una hora negativa se rechaza
+    @Test(expected = IllegalArgumentException.class)
+    public void testRestaurarHoraNegativaLanzaExcepcion() {
+        Reloj.restaurar(-1);
+    }
 }

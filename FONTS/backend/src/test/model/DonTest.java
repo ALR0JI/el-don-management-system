@@ -378,4 +378,81 @@ public class DonTest {
     public void testMovimientosPorTipoNuloLanzaExcepcion() {
         don.movimientosPorTipo(null);
     }
+
+    // Comprueba que restaurar crea un Don nuevo con el nombre y la caja guardados y sin movimientos
+    @Test
+    public void testRestaurarDon() {
+        llenarCaja(CAJA_INICIAL);
+
+        Don.restaurar("Alex", 500);
+        Don restaurado = Don.getInstance();
+
+        assertNotSame(don, restaurado);
+        assertEquals("Alex", restaurado.getNombre());
+        assertEquals(500, restaurado.getCaja());
+        assertTrue(restaurado.getMovimientos().isEmpty());
+    }
+
+    // Comprueba que se puede restaurar una caja negativa (el Don puede acabar con deudas tras un reparto)
+    @Test
+    public void testRestaurarCajaNegativa() {
+        Don.restaurar("Don", -300);
+
+        assertEquals(-300, Don.getInstance().getCaja());
+    }
+
+    // Comprueba que con un nombre invalido no se restaura nada y se mantiene el Don anterior
+    @Test
+    public void testRestaurarNombreVacioLanzaExcepcion() {
+        llenarCaja(CAJA_INICIAL);
+
+        assertThrows(IllegalArgumentException.class, () -> Don.restaurar("  ", 500));
+        assertSame(don, Don.getInstance());
+        assertEstado(CAJA_INICIAL, 1);
+    }
+
+    // Comprueba que restaurar un movimiento lo guarda tal cual sin cambiar la caja
+    @Test
+    public void testRestaurarMovimientoNoCambiaLaCaja() {
+        Reloj.restaurar(30);
+        Don.restaurar("Don", 7000);
+        Don restaurado = Don.getInstance();
+
+        restaurado.restaurarMovimiento(1, 24, TMovimiento.COMISION, 8000, "Comision Golpe_Banco");
+        restaurado.restaurarMovimiento(2, 30, TMovimiento.COMPRA, -1000, "Compra de Katana");
+
+        assertEquals(7000, restaurado.getCaja());
+        assertEquals(2, restaurado.getMovimientos().size());
+        MovimientoCaja m = restaurado.getMovimientos().get(1);
+        assertEquals(2, m.getId());
+        assertEquals(30, m.getMomento());
+        assertEquals(TMovimiento.COMPRA, m.getTipo());
+        assertEquals(-1000, m.getImporte());
+        assertEquals("Compra de Katana", m.getConcepto());
+    }
+
+    // Comprueba que despues de restaurar los movimientos, los nuevos siguen la numeracion
+    @Test
+    public void testDespuesDeRestaurarSigueLaNumeracion() {
+        Don.restaurar("Don", 100);
+        Don restaurado = Don.getInstance();
+        restaurado.restaurarMovimiento(1, 0, TMovimiento.COMISION, 100, "Comision");
+
+        restaurado.pagar(TMovimiento.COMPRA, 10, "Compra");
+
+        assertEquals(2, restaurado.getMovimientos().get(1).getId());
+        assertEquals(90, restaurado.getCaja());
+    }
+
+    // Comprueba que no se puede restaurar un movimiento fuera de orden
+    @Test(expected = IllegalArgumentException.class)
+    public void testRestaurarMovimientoIdNoConsecutivoLanzaExcepcion() {
+        don.restaurarMovimiento(2, 0, TMovimiento.COMISION, 100, "Comision");
+    }
+
+    // Comprueba que un movimiento posterior a la hora del reloj se rechaza, por eso el Reloj se restaura antes
+    @Test(expected = IllegalArgumentException.class)
+    public void testRestaurarMovimientoPosteriorALaHoraLanzaExcepcion() {
+        don.restaurarMovimiento(1, 5, TMovimiento.COMISION, 100, "Comision");
+    }
 }
