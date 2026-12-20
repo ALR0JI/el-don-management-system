@@ -1,12 +1,22 @@
-Drivers y juegos de prueba. Se ejecutan desde FONTS con:
+Ejecutable del programa, drivers y juegos de prueba.
+
+Hay que usar el lanzador de tu sistema y no abrir el .jar directamente, porque la partida se
+guarda en datos/ con una ruta relativa a este directorio. El .jar se vuelve a
+generar desde FONTS con make jar.
+
+Los drivers se ejecutan desde FONTS con:
   make driver IN=<carpeta>/<entrada>
 Las rutas son relativas a este directorio.
 
-out/        Drivers compilados (se genera con make compile-drivers)
-ejemplos/   Ficheros de secuaces y misiones del enunciado
-datos/      Partida guardada. Para empezar una partida nueva, borrarla.
-01 a 08     Juegos de prueba de cada driver. entrada*.txt es lo que se escribe
-            por teclado y salida*.out la salida que se obtiene. Cada juego esta
-            explicado en el apartado 5 de la documentacion.
-juegos/     Juegos de ensayo de la tercera entrega (con la interfaz grafica).
-            Ver juegos/index.txt y el documento de pruebas en DOCS.
+GestionaTusAtracos.jar  Ejecutable de la aplicacion con la interfaz grafica
+ejecutar.command        Lanzador para macOS (se abre con doble clic)
+ejecutar.sh             Lanzador para Linux o desde terminal (./ejecutar.sh)
+ejecutar.bat            Lanzador para Windows (se abre con doble clic)
+out/                    Drivers compilados (se genera con make compile-drivers)
+ejemplos/               Ficheros de secuaces y misiones del enunciado
+datos/                  Partida guardada. Para empezar una partida nueva, borrarla.
+01 a 08                 Juegos de prueba de cada driver. entrada*.txt es lo que se escribe
+                        por teclado y salida*.out la salida que se obtiene. Cada juego esta
+                        explicado en el apartado 5 de la documentacion.
+juegos/                 Juegos de ensayo de la tercera entrega (con la interfaz grafica).
+                        Ver juegos/index.txt y el documento de pruebas en DOCS.
