@@ -1,0 +1,2 @@
+Robo_Previo 20000 [Conductor 1] 10 []
+Golpe_Final 90000 [Conductor 1 Asalto 2] 40 [Robo_Previo Robo_Fantasma]

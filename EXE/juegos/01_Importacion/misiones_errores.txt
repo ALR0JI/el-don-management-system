@@ -1,0 +1,15 @@
+Robo_Bueno 20000 [Conductor 1 Asalto 1] 10 []
+Robo_Sin_Corchetes 20000 Conductor 1 10
+Robo_Texto mucho [Conductor 1] 10 []
+Robo_Cero 0 [Conductor 1] 10 []
+Robo_Arriesgado 20000 [Conductor 1] 150 []
+Robo_Coma 20000 [Conductor 1] 12,5 []
+Robo_SinConductor 20000 [Asalto 2] 10 []
+Robo_Piloto 20000 [Conductor 1 Piloto 1] 10 []
+Robo_Impar 20000 [Conductor] 10 []
+Robo_Vacio 20000 [] 10 []
+Robo_Nadie 20000 [Conductor 0] 10 []
+Robo_Doble_Rol 20000 [Conductor 1 Conductor 2] 10 []
+
+Robo_Instantaneo 20000 [Conductor 1] 10 [] 0
+Robo_Doble_Dep 20000 [Conductor 1] 10 [Robo_Bueno Robo_Bueno]

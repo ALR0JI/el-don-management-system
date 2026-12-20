@@ -1,0 +1,161 @@
+# Partida guardada de El Don (fichero generado automaticamente)
+# Bloque 02 Consultas de inteligencia y estadisticas (copiar a EXE/datos/partida.txt)
+[PARTIDA]
+# nombreDon|caja|horaActual
+Don|20000|100
+[MOVIMIENTOS]
+# id|momento|tipo|importe|concepto
+1|15|COMISION|9000|Comisión Robo_Licoreria
+2|30|COMISION|30000|Comisión Golpe_Joyeria
+3|32|COMPRA|-2500|Compra de 1x Ganzúas Profesionales
+4|50|FICHAJE|-15000|Fichaje de Claudio Codina
+5|75|FIANZA|-1500|Fianza de Michael
+[SECUACES]
+# id|nombre|apodo|especialidad|estado|dineroAcumulado|fianza|liberacion
+1|Franklin|El Rapido|CONDUCTOR|LIBRE|13000|0|0
+2|Trevor|El Loco|ASALTO|MUERTO|16000|0|0
+3|Lester|El Cerebro|HACKER|EXPULSADO|0|0|0
+4|Michael|El Jefe|CERRAJERO|LIBRE|8000|0|0
+5|Lamar||CONDUCTOR|OCUPADO|0|0|0
+6|Packie McReary|El Irlandes|ASALTO|LIBRE|4000|0|0
+7|Claudio Codina|El Becario|HACKER|OCUPADO|0|0|0
+8|Roman||NEGOCIADOR|LIBRE|0|0|0
+[CANDIDATOS]
+# nombre|enOferta|fichado
+Tito Manolo|false|false
+Alex Herrero|false|false
+Alicia Ageno|true|false
+Louis Litt|true|false
+Sheila Sazs|false|false
+Jaume Tiz|false|false
+Raul Curisol|false|false
+Tahira Montanyes|true|false
+Claudio Codina|false|true
+J Gorra|false|false
+Andres Leal|false|false
+JuliaAan Alvarez|false|false
+Joaco Grados|false|false
+Hustle Hard|false|false
+Peter Sanchez|false|false
+Maxi Pa|false|false
+Nico Gonzalez|false|false
+Sarai Susurros|true|false
+[OBJETOS]
+# nombre|stock
+Furgoneta Blindada|0
+Moto de Carreras|0
+Lancha|0
+Caza|0
+Patín eléctrico|0
+Pistola SilencerCo Maxim 9|0
+Fusil M16|0
+Barrett M82|0
+Katana|0
+Scar dorada|0
+Taladro Térmico|0
+Carga Explosiva C4|0
+Ganzúas Profesionales|1
+Granada de humo|0
+Coctel molotov|0
+Uniforme de Guardia|0
+Uniforme de Colegiala|0
+DNI Falso|0
+Uniforme de Fontanero|0
+Disfraz de médico de la peste|0
+Inhibidor de Frecuencias|0
+Portátil|0
+Cámara espía|0
+Plug An$%|0
+Rayban meta|0
+[MISIONES]
+# nombreClave|ubicacion|botin|probFracaso|duracion|estado
+Gran_Final||900000|40.0|48|BLOQUEADA
+Golpe_Banco|Vinewood|250000|30.0|24|BLOQUEADA
+Atraco_Casino|Casino Diamond|120000|50.0|10|FALLIDA
+Golpe_Joyeria|Rockford Hills|60000|20.0|10|COMPLETADA
+Asalto_Furgon|Autopista del Sur|40000|30.0|5|FALLIDA
+Vigilancia_Puerto|Puerto de Los Santos|30000|40.0|200|EN_CURSO
+Robo_Licoreria|Grove Street|20000|10.0|5|COMPLETADA
+Infiltracion||15000|25.0|12|BLOQUEADA
+Golpe_Mercado|Mercado Central|8000|15.0|6|BLOQUEADA
+Robo_Kiosco|Raval|5000|5.0|4|DISPONIBLE
+[PLANTILLAS]
+# mision|rol|cantidad
+Gran_Final|CONDUCTOR|2
+Gran_Final|ASALTO|3
+Gran_Final|HACKER|1
+Gran_Final|CERRAJERO|1
+Golpe_Banco|CONDUCTOR|2
+Golpe_Banco|ASALTO|2
+Golpe_Banco|HACKER|1
+Atraco_Casino|CONDUCTOR|1
+Atraco_Casino|ASALTO|1
+Atraco_Casino|CERRAJERO|1
+Golpe_Joyeria|CONDUCTOR|1
+Golpe_Joyeria|ASALTO|1
+Golpe_Joyeria|CERRAJERO|1
+Asalto_Furgon|CONDUCTOR|1
+Asalto_Furgon|ASALTO|1
+Asalto_Furgon|HACKER|1
+Vigilancia_Puerto|CONDUCTOR|1
+Vigilancia_Puerto|HACKER|1
+Robo_Licoreria|CONDUCTOR|1
+Robo_Licoreria|ASALTO|2
+Infiltracion|CONDUCTOR|1
+Infiltracion|HACKER|1
+Golpe_Mercado|CONDUCTOR|1
+Golpe_Mercado|ASALTO|1
+Robo_Kiosco|CONDUCTOR|1
+[PRERREQUISITOS]
+# mision|prerrequisito
+Gran_Final|Golpe_Banco
+Gran_Final|Robo_Licoreria
+Golpe_Banco|Golpe_Joyeria
+Golpe_Banco|Infiltracion
+Golpe_Joyeria|Robo_Licoreria
+Infiltracion|Asalto_Furgon
+Golpe_Mercado|Robo_Kiosco
+Golpe_Mercado|Asalto_Furgon
+[MATERIAL]
+# mision|objeto|cantidad
+[EJECUCIONES]
+# id|mision|tipo|inicio|fin|probExito|resultado|leida|materialPerdido
+1|Robo_Licoreria|MANUAL|0|5|90.0|FRACASO|true|
+2|Asalto_Furgon|MANUAL|5|10|70.0|FRACASO|true|
+3|Robo_Licoreria|MANUAL|10|15|90.0|EXITO|true|
+4|Asalto_Furgon|MANUAL|15|20|70.0|FRACASO|true|
+5|Golpe_Joyeria|MANUAL|20|30|80.0|EXITO|true|
+6|Vigilancia_Puerto|MANUAL|30|40|60.0|FRACASO|true|
+7|Asalto_Furgon|MANUAL|40|45|70.0|FRACASO|true|
+8|Vigilancia_Puerto|MANUAL|50|60|60.0|FRACASO|true|
+9|Atraco_Casino|MANUAL|60|70|50.0|FRACASO|true|
+10|Vigilancia_Puerto|MANUAL|90|290|60.0|EN_CURSO|false|
+[PARTICIPACIONES]
+# ejecucion|secuaz|rol|cobrado|consecuencia
+1|1|CONDUCTOR|0|NINGUNA
+1|2|ASALTO|0|NINGUNA
+1|6|ASALTO|0|NINGUNA
+2|1|CONDUCTOR|0|NINGUNA
+2|2|ASALTO|0|NINGUNA
+2|3|HACKER|0|NINGUNA
+3|1|CONDUCTOR|3000|NINGUNA
+3|2|ASALTO|4000|NINGUNA
+3|6|ASALTO|4000|NINGUNA
+4|5|CONDUCTOR|0|NINGUNA
+4|6|ASALTO|0|NINGUNA
+4|3|HACKER|0|NINGUNA
+5|1|CONDUCTOR|10000|NINGUNA
+5|2|ASALTO|12000|NINGUNA
+5|4|CERRAJERO|8000|NINGUNA
+6|1|CONDUCTOR|0|NINGUNA
+6|3|HACKER|0|NINGUNA
+7|1|CONDUCTOR|0|NINGUNA
+7|2|ASALTO|0|MUERTO
+7|3|HACKER|0|NINGUNA
+8|5|CONDUCTOR|0|NINGUNA
+8|3|HACKER|0|NINGUNA
+9|5|CONDUCTOR|0|NINGUNA
+9|6|ASALTO|0|NINGUNA
+9|4|CERRAJERO|0|DETENIDO
+10|5|CONDUCTOR|0|NINGUNA
+10|7|HACKER|0|NINGUNA

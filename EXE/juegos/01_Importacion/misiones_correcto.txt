@@ -1,0 +1,5 @@
+Infiltracion_Lifeinvader 15000 [Conductor 1 Hacker 1] 25 [Golpe_Puerto]
+Robo_Licoreria 20000 [Conductor 1 Asalto 2] 10 []
+Asalto_Furgon 10000 [CONDUCTOR 1 hacker 1] 5 [] 8
+Golpe_Puerto 50000 [Conductor 1 Negociador 1] 12.5 [Robo_Licoreria] Puerto de Barcelona
+   Golpe_Banco   150000 [Conductor 2 Asalto 2 Cerrajero 1] 30 [Robo_Licoreria Asalto_Furgon] 24 Banco Central

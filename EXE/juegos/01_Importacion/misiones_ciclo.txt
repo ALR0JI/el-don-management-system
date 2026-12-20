@@ -1,0 +1,3 @@
+Golpe_A 10000 [Conductor 1] 10 [Golpe_C]
+Golpe_B 20000 [Conductor 1] 10 [Golpe_A]
+Golpe_C 30000 [Conductor 1] 10 [Golpe_B]

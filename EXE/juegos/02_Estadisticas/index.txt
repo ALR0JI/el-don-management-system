@@ -1,0 +1,7 @@
+Juego J02 Consultas de inteligencia y estadisticas. Ver el bloque 02 del documento de pruebas.
+
+partida_estadisticas.txt  Partida preparada para J02.1, J02.2 y J02.3. Copiar a EXE/datos/partida.txt
+                          y pulsar CONTINUAR. Hora 100, caja 20000, 8 secuaces en todos los estados,
+                          10 misiones con dependencias y 10 golpes (9 terminados y 1 en curso).
+partida_pocos.txt         Partida preparada para el paso 5 de J02.1. Copiar a EXE/datos/partida.txt
+                          y pulsar CONTINUAR. Caja 0, 2 secuaces sin golpes y 2 misiones disponibles.

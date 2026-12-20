@@ -1,0 +1,16 @@
+Juego J01 Importacion de ficheros. Ver el bloque 01 del documento de pruebas.
+Todos los ficheros se eligen en la pantalla PREPARA EL GOLPE con los botones IMPORTAR
+de "La banda" (secuaces) o de "Los golpes" (misiones), con una partida nueva.
+
+secuaces_correcto.txt                 J01.1. 7 secuaces con y sin apodo, rol en mayusculas y minusculas,
+                                      nombres de varias palabras y un nombre que contiene un rol.
+misiones_correcto.txt                 J01.1. 5 misiones con y sin duracion y ubicacion, probabilidad decimal,
+                                      roles en mayusculas y minusculas, espacios de mas y una
+                                      dependencia que aparece mas abajo en el fichero.
+secuaces_errores.txt                  J01.2. 2 lineas buenas y 4 con errores (sin rol, vacia, rol que no existe
+                                      y rol delante del nombre).
+misiones_errores.txt                  J01.2. 1 linea buena y 14 con errores de formato o de datos.
+fichero_vacio.txt                     J01.3. Fichero sin ninguna linea.
+misiones_repetidas.txt                J01.3. Dos misiones con el mismo nombre en clave.
+misiones_dependencia_inexistente.txt  J01.3. Una mision depende de otra que no esta en el fichero.
+misiones_ciclo.txt                    J01.3. Tres misiones que dependen unas de otras en ciclo.
