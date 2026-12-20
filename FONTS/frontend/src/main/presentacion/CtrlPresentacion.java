@@ -39,13 +39,19 @@ public class CtrlPresentacion {
     private boolean partidaCargada = false;
     private String pantallaActual = VistaPrincipal.PANTALLA_TITULO;
     private final Timer temporizador;
+    //Momento real en que empezó a contar la hora de juego actual, para no perder lo ya contado al pausar
+    private long inicioHoraActual;
 
     /** Crea el controlador, el temporizador del reloj del juego y todas las pantallas. */
     public CtrlPresentacion() {
         temporizador = new Timer(MILISEGUNDOS_POR_HORA, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent event) {
-                avanzarHora();
+                //La siguiente hora vuelve a durar entera, también si pasarHora para y arranca el reloj
+                ((Timer) event.getSource()).setInitialDelay(MILISEGUNDOS_POR_HORA);
+                pasarHora();
+                //La siguiente hora empieza a contar cuando se cierra el posible aviso de golpes terminados
+                inicioHoraActual = System.currentTimeMillis();
             }
         });
         ctrlDominio = CtrlDominio.getInstance();
@@ -109,6 +115,7 @@ public class CtrlPresentacion {
     public void mostrarPantalla(String nombre) {
         //El reloj empieza a correr la primera vez que se entra al panel principal
         if (VistaPrincipal.PANTALLA_INICIO.equals(nombre) && !temporizador.isRunning()) {
+            inicioHoraActual = System.currentTimeMillis();
             temporizador.start();
         }
         actualizarPantalla(nombre);
@@ -183,10 +190,25 @@ public class CtrlPresentacion {
         dialogo.setVisible(true);
     }
 
-    /** Abre el menú de pausa. */
+    /**
+     * Abre el menú de pausa. Para el reloj mientras el menú está abierto y, al cerrarlo, lo vuelve a poner
+     * en marcha si iba, con el tiempo que le faltaba a la hora de juego cuando se abrió.
+     */
     public void abrirMenu() {
+        //Paramos el reloj para que la partida no avance con el menú abierto
+        boolean relojEnMarcha = temporizador.isRunning();
+        temporizador.stop();
+        long contado = System.currentTimeMillis() - inicioHoraActual;
         VistaMenu dialogo = new VistaMenu(vistaPrincipal.getFrame(), this);
+        //El menú es modal, así que setVisible no vuelve hasta que se cierra
         dialogo.setVisible(true);
+        if (relojEnMarcha) {
+            //Solo falta lo que no se había contado antes de abrir el menú
+            long restante = Math.max(0, MILISEGUNDOS_POR_HORA - contado);
+            temporizador.setInitialDelay((int) restante);
+            inicioHoraActual = System.currentTimeMillis() - contado;
+            temporizador.start();
+        }
     }
 
     /**
@@ -296,10 +318,24 @@ public class CtrlPresentacion {
     }
 
     /**
-     * Avanza una hora de juego. La llama el temporizador cada 10 segundos y también el botón
-     * AVANZAR 1 HORA. Refresca la pantalla actual y avisa de los golpes que han terminado.
+     * Avanza una hora de juego a mano, con el botón AVANZAR 1 HORA. La cuenta del reloj vuelve a empezar,
+     * así la hora siguiente dura otros 10 segundos enteros.
      */
     public void avanzarHora() {
+        temporizador.setInitialDelay(MILISEGUNDOS_POR_HORA);
+        if (temporizador.isRunning()) {
+            temporizador.restart();
+        }
+        pasarHora();
+        //La hora siguiente empieza a contar cuando se cierra el posible aviso de golpes terminados
+        inicioHoraActual = System.currentTimeMillis();
+    }
+
+    /**
+     * Pasa una hora de juego. La llaman el temporizador cada 10 segundos y el botón AVANZAR 1 HORA.
+     * Refresca la pantalla actual y avisa de los golpes que han terminado.
+     */
+    private void pasarHora() {
         List<String[]> terminadas = ctrlDominio.avanzarHora();
         //La ronda automática no se refresca porque vaciaría la propuesta que se está revisando
         if (!VistaPrincipal.PANTALLA_RONDA.equals(pantallaActual)) {
