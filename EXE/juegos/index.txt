@@ -12,6 +12,8 @@ Partida guardada: el programa guarda y carga la partida en EXE/datos/partida.txt
 Ficheros de importacion: se eligen en la pantalla de importacion con el boton
 IMPORTAR de "La banda" (secuaces) o de "Los golpes" (misiones).
 
+06_Inicio/          J06 Inicio de partida y menu: titulo, partida nueva o guardada, panel principal y salida
+07_Tiempo/          J07 Paso del tiempo y avisos: reloj, avanzar hora, golpes terminados, salida de detenidos y avisos
 08_Secuaces/        J08 La banda: consultar, filtrar, alta, edicion, expulsion, fianza y estadisticas
 09_WantedIn/        J09 WantedIn: oferta de candidatos y fichajes
 10_MercadoNegro/    J10 Mercado negro: catalogo, coste y compras

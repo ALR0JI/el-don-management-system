@@ -1,0 +1,78 @@
+# Partida guardada de El Don (fichero generado automaticamente)
+# Juego J06.5: igual que partida_inicio.txt pero la caja no es un numero (copiar a EXE/datos/partida.txt)
+[PARTIDA]
+# nombreDon|caja|horaActual
+Don|doce mil|30
+[MOVIMIENTOS]
+# id|momento|tipo|importe|concepto
+[SECUACES]
+# id|nombre|apodo|especialidad|estado|dineroAcumulado|fianza|liberacion
+1|Franklin|El Rapido|CONDUCTOR|LIBRE|0|0|0
+2|Trevor|El Loco|ASALTO|LIBRE|0|0|0
+3|Lester|El Cerebro|HACKER|LIBRE|0|0|0
+4|Michael|El Jefe|CERRAJERO|LIBRE|0|0|0
+[CANDIDATOS]
+# nombre|enOferta|fichado
+Tito Manolo|true|false
+Alex Herrero|false|false
+Alicia Ageno|true|false
+Louis Litt|false|false
+Sheila Sazs|false|false
+Jaume Tiz|false|false
+Raul Curisol|false|false
+Tahira Montanyes|false|false
+Claudio Codina|true|false
+J Gorra|false|false
+Andres Leal|false|false
+JuliaAan Alvarez|false|false
+Joaco Grados|false|false
+Hustle Hard|false|false
+Peter Sanchez|false|false
+Maxi Pa|false|false
+Nico Gonzalez|false|false
+Sarai Susurros|false|false
+[OBJETOS]
+# nombre|stock
+Furgoneta Blindada|0
+Moto de Carreras|0
+Lancha|0
+Caza|0
+Patín eléctrico|0
+Pistola SilencerCo Maxim 9|0
+Fusil M16|0
+Barrett M82|0
+Katana|0
+Scar dorada|0
+Taladro Térmico|0
+Carga Explosiva C4|0
+Ganzúas Profesionales|0
+Granada de humo|0
+Coctel molotov|0
+Uniforme de Guardia|0
+Uniforme de Colegiala|0
+DNI Falso|0
+Uniforme de Fontanero|0
+Disfraz de médico de la peste|0
+Inhibidor de Frecuencias|0
+Portátil|0
+Cámara espía|0
+Plug An$%|0
+Rayban meta|0
+[MISIONES]
+# nombreClave|ubicacion|botin|probFracaso|duracion|estado
+Robo_Licoreria|Grove Street|20000|0.1|5|DISPONIBLE
+Asalto_Furgon|Autopista del Sur|40000|0.2|8|DISPONIBLE
+[PLANTILLAS]
+# mision|rol|cantidad
+Robo_Licoreria|CONDUCTOR|1
+Robo_Licoreria|ASALTO|1
+Asalto_Furgon|CONDUCTOR|1
+Asalto_Furgon|HACKER|1
+[PRERREQUISITOS]
+# mision|prerrequisito
+[MATERIAL]
+# mision|objeto|cantidad
+[EJECUCIONES]
+# id|mision|tipo|inicio|fin|probExito|resultado|leida|materialPerdido
+[PARTICIPACIONES]
+# ejecucion|secuaz|rol|cobrado|consecuencia

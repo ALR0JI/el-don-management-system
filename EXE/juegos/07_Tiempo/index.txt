@@ -1,0 +1,6 @@
+Juego J07 Tiempo. Ver el bloque 07 del documento de pruebas.
+
+partida_reloj.txt  Partida preparada para el bloque 07: Tiempo.
+partida_golpes.txt  Partida preparada para el bloque 07: Tiempo.
+partida_carcel.txt  Partida preparada para el bloque 07: Tiempo.
+partida_avisos.txt  Partida preparada para el bloque 07: Tiempo.
