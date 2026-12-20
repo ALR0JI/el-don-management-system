@@ -15,6 +15,8 @@ import java.io.UncheckedIOException;
 import java.util.*;
 
 /**
+ * Controlador de los casos de uso de gestion de datos, que se encarga de importar secuaces y misiones desde ficheros de texto (con su revision previa) y de empezar, cargar y guardar la partida. Es la unica clase del dominio que usa CtrlFichero y CtrlPersistencia, por lo que tambien convierte la partida entre las clases del modelo y las filas de texto que guarda la capa de persistencia.
+ *
  * @author Alejandro
  */
 public class DatosUC {
@@ -26,10 +28,16 @@ public class DatosUC {
     // Solo se guarda al cerrar si la partida se ha empezado o se ha cargado sin errores
     private boolean partidaEmpezada = false;
 
+    /** Crea el controlador con la persistencia en la ruta por defecto. */
     public DatosUC() {
         this(new CtrlPersistencia());
     }
 
+    /**
+     * Crea el controlador con la persistencia indicada, lo que se usa en los tests para trabajar con otra ruta.
+     *
+     * @param ctrlPersistencia controlador de persistencia con el que se carga y se guarda la partida
+     */
     public DatosUC(CtrlPersistencia ctrlPersistencia) {
         FactoriaCtrl factoria = FactoriaCtrl.getInstance();
         this.ctrlFichero = factoria.getCtrlFichero();
@@ -38,6 +46,15 @@ public class DatosUC {
         this.ctrlPersistencia = ctrlPersistencia;
     }
 
+    /**
+     * Lee un fichero de secuaces y devuelve los datos validos para que el Don los revise, teniendo en cuenta que cada linea contiene el nombre, el rol y, opcionalmente, el apodo. Las lineas vacias, las que no tienen nombre o rol y las que tienen un rol que no existe se descartan y generan un aviso con su numero de linea y el motivo.
+     *
+     * @param ruta ruta del fichero de texto
+     * @param avisos lista que se vacia y se rellena con los avisos de las lineas descartadas
+     * @return una fila por secuaz valido con su nombre, rol y apodo (vacio si no tiene)
+     * @throws IllegalArgumentException si la ruta es nula o vacia, o si la lista de avisos es nula
+     * @throws java.io.UncheckedIOException si el fichero no existe o no se puede leer
+     */
     public List<String[]> leerSecuaces(String ruta, List<String> avisos) {
         comprobarLectura(ruta, avisos);
         avisos.clear(); // Garantizamos que no se guarden avisos indeseados
@@ -79,6 +96,12 @@ public class DatosUC {
         return filas;
     }
 
+    /**
+     * Da de alta los secuaces revisados con un identificador nuevo y en estado LIBRE, aunque si algun dato no es valido no se importa ninguno.
+     *
+     * @param filas filas devueltas por {@link #leerSecuaces(String, List)} con el nombre, el rol y el apodo
+     * @throws IllegalArgumentException si la lista es nula o si alguna fila no es valida, indicando su posicion
+     */
     public void confirmarSecuaces(List<String[]> filas) {
         if (filas == null) {
             throw new IllegalArgumentException("La lista de secuaces no puede ser null");
@@ -109,6 +132,15 @@ public class DatosUC {
         }
     }
 
+    /**
+     * Lee un fichero de misiones y devuelve los datos validos para que el Don los revise, teniendo en cuenta que cada linea sigue el formato {@code Nombre Botin [ROL n ...] k [Dependencias]} seguido, opcionalmente, de la duracion y la ubicacion. Las lineas vacias o con un formato o unos datos incorrectos se descartan y generan un aviso con su numero de linea y el motivo.
+     *
+     * @param ruta ruta del fichero de texto
+     * @param avisos lista que se vacia y se rellena con los avisos de las lineas descartadas
+     * @return una fila por mision valida con el nombre, el botin, la plantilla, la probabilidad de fracaso, las dependencias, la duracion y la ubicacion
+     * @throws IllegalArgumentException si la ruta es nula o vacia, o si la lista de avisos es nula
+     * @throws java.io.UncheckedIOException si el fichero no existe o no se puede leer
+     */
     public List<String[]> leerMisiones(String ruta, List<String> avisos) {
         comprobarLectura(ruta, avisos);
         avisos.clear(); // Garantizamos que no se guarden avisos indeseados
@@ -144,9 +176,15 @@ public class DatosUC {
         return filas;
     }
 
+    /**
+     * Guarda las misiones revisadas y enlaza sus dependencias, comprobando antes que no haya nombres en clave duplicados, dependencias inexistentes ni ciclos, de modo que si algo falla no se importa ninguna mision.
+     *
+     * @param filas filas devueltas por {@link #leerMisiones(String, List)}
+     * @throws IllegalArgumentException si la lista es nula, alguna fila no es valida, un nombre en clave esta repetido o ya existe, una dependencia no existe ni en el fichero ni en el sistema o las dependencias forman un ciclo
+     */
     public void confirmarMisiones(List<String[]> filas) {
         if (filas == null) {
-            throw new IllegalArgumentException("La lista de secuaces no puede ser null");
+            throw new IllegalArgumentException("La lista de misiones no puede ser null");
         }
 
         List<Mision> misiones = new ArrayList<>();
@@ -201,6 +239,11 @@ public class DatosUC {
         }
     }
 
+    /**
+     * Empieza una partida nueva con los datos importados y pone en oferta los primeros candidatos del mercado de secuaces.
+     *
+     * @throws IllegalStateException si la partida ya ha empezado
+     */
     public void empezarPartida() {
         if (partidaEmpezada) {
             throw new IllegalStateException("La partida ya ha empezado");
@@ -209,10 +252,22 @@ public class DatosUC {
         partidaEmpezada = true;
     }
 
+    /**
+     * Indica si existe el fichero de la partida guardada.
+     *
+     * @return {@code true} si hay una partida guardada, {@code false} en caso contrario
+     */
     public boolean hayPartidaGuardada() {
         return ctrlPersistencia.existePartida();
     }
 
+    /**
+     * Carga la partida guardada y restaura todo su estado, es decir, los objetos, los candidatos, los secuaces, las misiones con su plantilla, su material y sus prerrequisitos, las ejecuciones con sus participaciones, el reloj y la caja y los movimientos del Don.
+     *
+     * @throws IllegalStateException si la partida ya ha empezado
+     * @throws java.io.UncheckedIOException si no se puede leer el fichero
+     * @throws IllegalArgumentException si el fichero tiene un formato o unos datos incorrectos
+     */
     public void cargarPartida() {
         if (partidaEmpezada) {
             throw new IllegalStateException("La partida ya ha empezado");
@@ -225,6 +280,11 @@ public class DatosUC {
         partidaEmpezada = true;
     }
 
+    /**
+     * Guarda la partida completa en su fichero, que se crea si aun no existia, aunque solo lo hace si la partida se ha empezado o se ha cargado sin errores.
+     *
+     * @throws java.io.UncheckedIOException si no se puede escribir el fichero
+     */
     // Si no hay ninguna partida empezada o cargada sin errores no se guarda nada
     public void guardarPartida() {
         if (!partidaEmpezada) return;
@@ -235,6 +295,7 @@ public class DatosUC {
         }
     }
 
+    /** Comprueba que la ruta y la lista de avisos sean validas. */
     private void comprobarLectura(String ruta, List<String> avisos) {
         if (ruta == null || ruta.isBlank()) {
             throw new IllegalArgumentException("La ruta del fichero no puede ser null ni vacia");
@@ -244,6 +305,7 @@ public class DatosUC {
         }
     }
 
+    /** Comprueba que una fila tenga el numero de columnas indicado y que ninguna de ellas sea nula. */
     private void comprobarFila(String[] fila, int columnas) {
         if (fila == null || fila.length != columnas) {
             throw new IllegalArgumentException("la fila debe tener " + columnas + " columnas");
@@ -255,12 +317,13 @@ public class DatosUC {
         }
     }
 
-    /**
+    /*
      * Alejandro:
      * Todas las funciones para cambiar entre tipos son privadas para evitar que la
      * capa de presentacion se acople con la de dominio
      */
 
+    /** Convierte un texto en rol sin distinguir mayusculas y minusculas. */
     private TRol StringToTRol(String texto) {
         try {
             // trim quita los espacios de los extremos y toUpperCase lo pasa a mayus
@@ -270,6 +333,7 @@ public class DatosUC {
         }
     }
 
+    /** Indica si un texto es el nombre de algun rol. */
     private boolean esRol(String texto) {
         try {
             StringToTRol(texto);
@@ -279,6 +343,7 @@ public class DatosUC {
         }
     }
 
+    /** Busca la posicion del rol en las palabras de una linea de secuaces sin contar la primera, que siempre forma parte del nombre, y devuelve -1 si no encuentra ninguno. */
     // Se prioriza un rol escrito en mayusculas por si el nombre contiene una palabra que tambien es un rol
     private int buscarRol(String[] palabras) {
         for (int i = 1; i < palabras.length; i++) {
@@ -290,10 +355,12 @@ public class DatosUC {
         return -1;
     }
 
+    /** Convierte un texto vacio en {@code null} y, si no lo esta, le quita los espacios de los extremos. */
     private String textoOpcional(String texto) {
         return texto.isBlank() ? null : texto.trim();
     }
 
+    /** Convierte un texto en duracion, o en {@code null} si esta vacio. */
     private Integer StringToDuracion(String texto) {
         if (texto.isBlank()) return null;
         try {
@@ -303,6 +370,7 @@ public class DatosUC {
         }
     }
 
+    /** Convierte un texto en botin. */
     private long StringToBotin(String texto){
         try {
             return Long.parseLong(texto.trim());
@@ -311,6 +379,7 @@ public class DatosUC {
         }
     }
 
+    /** Convierte un texto en probabilidad de fracaso. */
     private double StringToProbabilidad(String texto) {
         try {
             return Double.parseDouble(texto.trim());
@@ -319,6 +388,7 @@ public class DatosUC {
         }
     }
 
+    /** Convierte un texto con pares {@code ROL cantidad} en la plantilla de una mision. */
     private Map<TRol, Integer> StringToPlantilla(String texto) {
         // Limpieza del string
         String textoLimpio = texto.trim();
@@ -355,6 +425,7 @@ public class DatosUC {
         return plantilla;
     }
 
+    /** Convierte un texto con nombres en clave separados por espacios en la lista de dependencias, comprobando que no haya ninguno repetido. */
     private List<String> convertirDependencias(String texto) {
         List<String> dependencias = new ArrayList<>();
         String textoLimpio = texto.trim();
@@ -371,6 +442,7 @@ public class DatosUC {
         return dependencias;
     }
 
+    /** Indica si las dependencias entre las misiones del fichero forman un ciclo, calculando un orden topologico con un recorrido en anchura. */
     private boolean hayCiclo(Map<String, List<String>> dependencias) {
         Map<String, Integer> pendientes = new HashMap<>();
         Map<String, List<String>> dependientes = new HashMap<>();
@@ -413,6 +485,7 @@ public class DatosUC {
         return procesadas < dependencias.size();
     }
 
+    /** Separa una linea del fichero de misiones en sus siete campos, que son el nombre, el botin, la plantilla, la probabilidad de fracaso, las dependencias, la duracion y la ubicacion. */
     private String[] separarMision(String linea) {
         // Se identifican los cuatro corchetes
         int abre1 = linea.indexOf('[');
@@ -456,6 +529,7 @@ public class DatosUC {
         };
     }
 
+    /** Convierte toda la partida en filas de texto agrupadas por seccion para poder guardarla. */
     private Map<String, List<String[]>> exportarPartida() {
         FactoriaCtrl factoria = FactoriaCtrl.getInstance();
         Don don = Don.getInstance();
@@ -533,6 +607,7 @@ public class DatosUC {
         return datos;
     }
 
+    /** Restaura la partida a partir de las filas de texto de cada seccion, siguiendo un orden que respeta las relaciones entre las clases. */
     private void importarPartida(Map<String, List<String[]>> datos) {
         FactoriaCtrl factoria = FactoriaCtrl.getInstance();
         CtrlObjeto ctrlObjeto = factoria.getCtrlObjeto();
@@ -649,6 +724,7 @@ public class DatosUC {
         }
     }
 
+    /** Devuelve las filas de una seccion y lanza una excepcion si esa seccion no existe. */
     private List<String[]> filas(Map<String, List<String[]>> datos, String seccion) {
         List<String[]> filas = datos.get(seccion);
         if (filas == null) {
@@ -657,22 +733,26 @@ public class DatosUC {
         return filas;
     }
 
+    /** Crea una excepcion que indica la seccion y la fila en las que se ha producido el error. */
     private IllegalArgumentException errorFila(String seccion, String[] fila, IllegalArgumentException causa) {
         return new IllegalArgumentException("Seccion " + seccion + ", fila " + String.join("|", fila) + ": " + causa.getMessage(), causa);
     }
 
+    /** Busca la mision con el nombre en clave indicado y lanza una excepcion si no existe. */
     private Mision buscarMision(String nombre) {
         Mision mision = ctrlMision.get(nombre);
         if (mision == null) throw new IllegalArgumentException("no existe la mision " + nombre);
         return mision;
     }
 
+    /** Busca el objeto con el nombre indicado y lanza una excepcion si no existe. */
     private Objeto buscarObjeto(CtrlObjeto ctrlObjeto, String nombre) {
         Objeto objeto = ctrlObjeto.get(nombre);
         if (objeto == null) throw new IllegalArgumentException("no existe el objeto " + nombre);
         return objeto;
     }
 
+    /** Convierte un texto en entero. */
     private int StringToInt(String texto) {
         try {
             return Integer.parseInt(texto);
@@ -681,6 +761,7 @@ public class DatosUC {
         }
     }
 
+    /** Convierte un texto en long. */
     private long StringToLong(String texto) {
         try {
             return Long.parseLong(texto);
@@ -689,6 +770,7 @@ public class DatosUC {
         }
     }
 
+    /** Convierte un texto en double. */
     private double StringToDouble(String texto) {
         try {
             return Double.parseDouble(texto);
@@ -697,6 +779,7 @@ public class DatosUC {
         }
     }
 
+    /** Convierte un texto en booleano aceptando unicamente "true" o "false". */
     // Boolean.parseBoolean devuelve false con cualquier texto, asi que se comprueba a mano
     private boolean StringToBoolean(String texto) {
         if (texto.equals("true")) return true;

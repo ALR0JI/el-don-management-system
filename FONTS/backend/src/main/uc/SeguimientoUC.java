@@ -11,15 +11,19 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
+ * Controlador de los casos de uso de seguimiento y estadisticas (panel de inicio, historial, notificaciones, balance de la cuenta, estadisticas de secuaz, estadisticas globales y analisis de impacto de mision), que devuelve los datos como filas de texto para que la capa de presentacion no conozca las clases del modelo.
+ *
  * @author Alejandro
  */
 public class SeguimientoUC {
+    /** Numero de elementos que se muestran en cada ranking. */
     private static final int TAM_TOP = 3;
 
     private final CtrlMision ctrlMision;
     private final CtrlSecuaz ctrlSecuaz;
     private final CtrlEjecucion ctrlEjecucion;
 
+    /** Crea el controlador obteniendo los almacenes de misiones, secuaces y ejecuciones de FactoriaCtrl. */
     public SeguimientoUC() {
         FactoriaCtrl factoriaCtrl = FactoriaCtrl.getInstance();
         ctrlMision = factoriaCtrl.getCtrlMision();
@@ -27,10 +31,20 @@ public class SeguimientoUC {
         ctrlEjecucion = factoriaCtrl.getCtrlEjecucion();
     }
 
+    /**
+     * Devuelve el dinero que hay actualmente en la caja del Don.
+     *
+     * @return dinero de la caja
+     */
     public long consultarCaja() {
         return Don.getInstance().getCaja();
     }
 
+    /**
+     * Devuelve todos los movimientos de la caja del Don.
+     *
+     * @return una fila por movimiento con su id, momento, tipo, concepto e importe
+     */
     public List<String[]> consultarMovimientos() {
         List<String[]> filas = new ArrayList<>();
         for (MovimientoCaja m : Don.getInstance().getMovimientos()) {
@@ -44,6 +58,11 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Devuelve las ejecuciones que siguen en curso junto con el tiempo que les queda para terminar.
+     *
+     * @return una fila por ejecucion en curso con el formato de {@link #consultarHistorial()}
+     */
     public List<String[]> listarEjecucionesEnCurso() {
         int hora = Reloj.getInstance().horaActual();
         List<String[]> filas = new ArrayList<>();
@@ -56,6 +75,11 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Devuelve todas las ejecuciones, tanto las que estan en curso como las resueltas, ordenadas de la mas reciente a la mas antigua.
+     *
+     * @return una fila por ejecucion con su id, mision, tipo, inicio, fin, tiempo restante, resultado, si esta leida, botin, total cobrado por los participantes, comision del Don, muertos, detenidos, material perdido y probabilidad de exito
+     */
     public List<String[]> consultarHistorial() {
         int hora = Reloj.getInstance().horaActual();
         List<Ejecucion> ordenadas = new ArrayList<>(ctrlEjecucion.all());
@@ -70,6 +94,11 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Cuenta las ejecuciones terminadas que el Don todavia no ha leido.
+     *
+     * @return numero de notificaciones sin leer
+     */
     public int numeroNoLeidas() {
         int count = 0;
         for (Ejecucion e : ctrlEjecucion.all()) {
@@ -79,6 +108,11 @@ public class SeguimientoUC {
         return  count;
     }
 
+    /**
+     * Devuelve el historial tal como estaba antes de abrirlo, para poder indicar cuales no se habian leido, y despues marca como leidas todas las ejecuciones terminadas, mientras que las que siguen en curso no se marcan hasta que terminen.
+     *
+     * @return historial de ejecuciones con el formato de {@link #consultarHistorial()}
+     */
     public List<String[]> abrirNotificaciones() {
         // se le da valor antes de actualizar el estado para evitar que esten todas leidas siempre
         List<String[]> filas = consultarHistorial();
@@ -90,6 +124,13 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Devuelve el dinero total que ha acumulado un secuaz en los repartos.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @return dinero acumulado del secuaz
+     * @throws IllegalArgumentException si no existe ningun secuaz con ese id
+     */
     public long estadoDeCuentas(int idSecuaz) {
         Secuaz s;
         if ((s = ctrlSecuaz.get(idSecuaz)) == null) {
@@ -98,6 +139,13 @@ public class SeguimientoUC {
         return s.getDineroAcumulado();
     }
 
+    /**
+     * Devuelve el complice habitual de un secuaz, es decir, el secuaz con quien mas misiones terminadas ha compartido.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @return fila del complice con su id, nombre, apodo, especialidad, estado y numero de misiones, o {@code null} si no tiene
+     * @throws IllegalArgumentException si no existe ningun secuaz con ese id
+     */
     public String[] obtenerCompliceHabitual(int idSecuaz) {
         Secuaz s, complice;
         if ((s = ctrlSecuaz.get(idSecuaz)) == null) {
@@ -110,6 +158,13 @@ public class SeguimientoUC {
         return secuazToStringVec(complice);
     }
 
+    /**
+     * Devuelve la hoja de servicios de un secuaz, que esta formada por sus participaciones en ejecuciones terminadas.
+     *
+     * @param idSecuaz identificador del secuaz
+     * @return una fila por participacion con el id de la ejecucion, la mision, el resultado, el rol desempeñado, lo cobrado y la consecuencia
+     * @throws IllegalArgumentException si no existe ningun secuaz con ese id
+     */
     public List<String[]> hojaDeServicios(int idSecuaz) {
         List<String[]> filas = new ArrayList<>();
         Secuaz s;
@@ -131,6 +186,11 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Ranking de los 3 secuaces que han participado en mas misiones, en el que tambien se incluyen los muertos y los expulsados.
+     *
+     * @return hasta 3 filas de secuaz con el formato de {@link #obtenerCompliceHabitual(int)}
+     */
     public List<String[]> top3Operativos() {
         List<Secuaz> ordenados = new ArrayList<>(ctrlSecuaz.all());
         ordenados.sort(Comparator.comparingInt(Secuaz::numMisiones).reversed());
@@ -144,6 +204,11 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Ranking de las 3 misiones con mayor botin.
+     *
+     * @return hasta 3 filas de mision con su nombre en clave, ubicacion, botin, estado, numero de intentos y numero de fracasos
+     */
     public List<String[]> top3GolpesHistoricos() {
         List<Mision> ordenadas = new ArrayList<>(ctrlMision.all());
         ordenadas.sort(Comparator.comparingLong(Mision::getBotin).reversed());
@@ -156,6 +221,11 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Ranking de las 3 misiones con mas fracasos, en el que solo se incluyen las que han fracasado al menos una vez.
+     *
+     * @return hasta 3 filas de mision con el formato de {@link #top3GolpesHistoricos()}
+     */
     public List<String[]> top3PuntosCalientes() {
         List<Mision> conFracasos = new ArrayList<>();
         for (Mision m : ctrlMision.all()) {
@@ -173,6 +243,13 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Devuelve la cadena completa de prerrequisitos, tanto directos como indirectos, que deben completarse antes de poder iniciar una mision.
+     *
+     * @param nombreClave nombre en clave de la mision
+     * @return una fila por prerrequisito con el formato de {@link #top3GolpesHistoricos()}
+     * @throws IllegalArgumentException si no existe ninguna mision con ese nombre en clave
+     */
     public List<String[]> cadenaPrerrequisitos(String nombreClave) {
         List<String[]> filas = new ArrayList<>();
         for (Mision m : obtenerMision(nombreClave).obtenerCadenaPrerrequisitos()) {
@@ -181,6 +258,13 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /**
+     * Devuelve las misiones que pasarian a estar DISPONIBLE si la mision indicada se completase con exito.
+     *
+     * @param nombreClave nombre en clave de la mision
+     * @return una fila por mision desbloqueada con el formato de {@link #top3GolpesHistoricos()}
+     * @throws IllegalArgumentException si no existe ninguna mision con ese nombre en clave
+     */
     public List<String[]> desbloqueosPotenciales(String nombreClave) {
         List<String[]> filas = new ArrayList<>();
         for (Mision m : obtenerMision(nombreClave).obtenerDesbloqueosPotenciales()) {
@@ -189,6 +273,7 @@ public class SeguimientoUC {
         return filas;
     }
 
+    /** Busca la mision con el nombre en clave indicado y lanza una excepcion si no existe. */
     private Mision obtenerMision(String nombreClave) {
         Mision m = ctrlMision.get(nombreClave);
         if (m == null) {
@@ -197,6 +282,7 @@ public class SeguimientoUC {
         return m;
     }
 
+    /** Convierte una ejecucion en una fila de texto, calculando su tiempo restante a partir de la hora indicada. */
     private String[] ejecucionToStringVec(Ejecucion e, int hora) {
         return new String[] {
                 String.valueOf(e.getId()),
@@ -217,6 +303,7 @@ public class SeguimientoUC {
         };
     }
 
+    /** Convierte un secuaz en una fila de texto. */
     private String[] secuazToStringVec(Secuaz s) {
         return new String[] {
                 String.valueOf(s.getId()),
@@ -228,6 +315,7 @@ public class SeguimientoUC {
         };
     }
 
+    /** Convierte una mision en una fila de texto. */
     private String[] misionToStringVec(Mision m) {
         return new String[] {
                 m.getNombreClave(),
