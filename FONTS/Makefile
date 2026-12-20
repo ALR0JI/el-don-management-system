@@ -8,8 +8,9 @@ TEST_CLASSES := $(shell for f in $$(grep -rl "@Test" backend/src/test --include=
 TEST_CP      := out/backend:out/test:backend/lib/*
 DRIVER_SRC   := $(shell find backend/src/drivers -name "*.java")
 DRIVER_CP    := ../EXE/out
+JAR          := ../EXE/GestionaTusAtracos.jar
 
-.PHONY: compile run clean compile-test test compile-drivers driver test-juegos
+.PHONY: compile run jar clean compile-test test compile-drivers driver test-juegos
 
 compile:
 	mkdir -p out/backend out/frontend
@@ -19,6 +20,10 @@ compile:
 
 run: compile
 	java -cp out/backend:out/frontend presentacion.Main
+
+# genera el ejecutable de la aplicacion en EXE (se lanza con los scripts ejecutar.* de EXE)
+jar: compile
+	jar --create --file $(JAR) --main-class presentacion.Main -C out/backend . -C out/frontend .
 
 compile-test: compile
 	mkdir -p out/test
