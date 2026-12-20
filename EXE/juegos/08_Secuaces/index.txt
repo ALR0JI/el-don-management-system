@@ -1,7 +1,3 @@
-Juego J08 (La banda). Ver el bloque 08 del documento de pruebas.
+Juego J08 Secuaces. Ver el bloque 08 del documento de pruebas.
 
-partida_banda.txt  Partida preparada. Copiar a EXE/datos/partida.txt y pulsar CONTINUAR.
-                   Hora 36, caja 3000. Nueve secuaces: tres libres (Franklin, Trevor,
-                   Roman), dos ocupados en un golpe largo (Lester, Cesar Vialpando),
-                   dos detenidos (Michael, fianza 600; Packie McReary, fianza 4200),
-                   uno muerto (CJ) y uno expulsado (Tony Prince), con historial de golpes.
+partida_banda.txt  Partida preparada para el bloque 08: Secuaces.
