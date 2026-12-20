@@ -1,0 +1,102 @@
+# Partida guardada de El Don (fichero generado automaticamente)
+# Bloque 04 Planificacion de golpes: J04.1 y J04.3 (copiar a EXE/datos/partida.txt)
+[PARTIDA]
+# nombreDon|caja|horaActual
+Don|5000|10
+[MOVIMIENTOS]
+# id|momento|tipo|importe|concepto
+1|4|COMISION|5000|Comision Golpe_Previo
+[SECUACES]
+# id|nombre|apodo|especialidad|estado|dineroAcumulado|fianza|liberacion
+1|Franklin|El Rapido|CONDUCTOR|OCUPADO|0|0|0
+2|Trevor|El Loco|ASALTO|OCUPADO|0|0|0
+[CANDIDATOS]
+# nombre|enOferta|fichado
+Tito Manolo|false|false
+Alex Herrero|false|false
+Alicia Ageno|true|false
+Louis Litt|true|false
+Sheila Sazs|false|false
+Jaume Tiz|false|false
+Raul Curisol|false|false
+Tahira Montanyes|true|false
+Claudio Codina|false|false
+J Gorra|false|false
+Andres Leal|false|false
+JuliaAan Alvarez|false|false
+Joaco Grados|false|false
+Hustle Hard|false|false
+Peter Sanchez|false|false
+Maxi Pa|false|false
+Nico Gonzalez|false|false
+Sarai Susurros|true|false
+[OBJETOS]
+# nombre|stock
+Furgoneta Blindada|0
+Moto de Carreras|0
+Lancha|0
+Caza|0
+Patín eléctrico|0
+Pistola SilencerCo Maxim 9|0
+Fusil M16|0
+Barrett M82|0
+Katana|0
+Scar dorada|0
+Taladro Térmico|0
+Carga Explosiva C4|0
+Ganzúas Profesionales|0
+Granada de humo|0
+Coctel molotov|0
+Uniforme de Guardia|0
+Uniforme de Colegiala|0
+DNI Falso|0
+Uniforme de Fontanero|0
+Disfraz de médico de la peste|0
+Inhibidor de Frecuencias|0
+Portátil|0
+Cámara espía|0
+Plug An$%|0
+Rayban meta|0
+[MISIONES]
+# nombreClave|ubicacion|botin|probFracaso|duracion|estado
+Gran_Final|Reserva|100000|35.0|24|BLOQUEADA
+Golpe_Inicio|Centro|50000|10.0|6|DISPONIBLE
+Golpe_Extra|Casino|40000|30.0|14|BLOQUEADA
+Golpe_Cadena|Puerto|30000|20.0|10|BLOQUEADA
+Robo_Beta|Avenida|20000|15.0|8|FALLIDA
+Robo_Alpha|Distrito|20000|25.0|12|DISPONIBLE
+Atraco_EnCurso|Autopista|18000|20.0|12|EN_CURSO
+Robo_Menor||15000|15.0|6|DISPONIBLE
+Golpe_Previo|Muelle|10000|10.0|4|COMPLETADA
+[PLANTILLAS]
+# mision|rol|cantidad
+Gran_Final|CONDUCTOR|1
+Golpe_Inicio|CONDUCTOR|1
+Golpe_Extra|CONDUCTOR|1
+Golpe_Cadena|CONDUCTOR|1
+Robo_Beta|CONDUCTOR|1
+Robo_Alpha|CONDUCTOR|1
+Atraco_EnCurso|CONDUCTOR|1
+Atraco_EnCurso|ASALTO|1
+Robo_Menor|CONDUCTOR|1
+Golpe_Previo|CONDUCTOR|1
+[PRERREQUISITOS]
+# mision|prerrequisito
+Gran_Final|Golpe_Cadena
+Gran_Final|Robo_Alpha
+Golpe_Extra|Atraco_EnCurso
+Golpe_Cadena|Golpe_Inicio
+Robo_Alpha|Golpe_Previo
+[MATERIAL]
+# mision|objeto|cantidad
+[EJECUCIONES]
+# id|mision|tipo|inicio|fin|probExito|resultado|leida|materialPerdido
+1|Golpe_Previo|MANUAL|0|4|90.0|EXITO|true|
+2|Robo_Beta|MANUAL|4|8|85.0|FRACASO|true|
+3|Atraco_EnCurso|MANUAL|10|200|80.0|EN_CURSO|false|
+[PARTICIPACIONES]
+# ejecucion|secuaz|rol|cobrado|consecuencia
+1|1|CONDUCTOR|3000|NINGUNA
+2|2|ASALTO|0|NINGUNA
+3|1|CONDUCTOR|0|NINGUNA
+3|2|ASALTO|0|NINGUNA

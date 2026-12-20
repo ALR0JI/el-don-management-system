@@ -1,0 +1,8 @@
+Bloque 04 Planificacion de golpes. Ver el bloque 04 del documento de pruebas.
+
+partida_planificacion.txt  Partida preparada para las pruebas J04.1 y J04.3.
+
+partida_orden.txt  Partida preparada para J04.2.
+
+partida_todas_completadas.txt Partida preparada para J04.4.
+
