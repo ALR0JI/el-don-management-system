@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Map;
 import java.io.UncheckedIOException;
+import javax.swing.JDialog;
 import javax.swing.Timer;
 
 /**
@@ -184,10 +185,12 @@ public class CtrlPresentacion {
         dialogo.setVisible(true);
     }
 
-    /** Abre el diálogo de avisos con el historial de golpes. */
+    /**
+     * Abre el diálogo de avisos con el historial de golpes. Para el reloj mientras está abierto, igual que
+     * el menú de pausa.
+     */
     public void abrirAvisos() {
-        VistaAvisos dialogo = new VistaAvisos(vistaPrincipal.getFrame(), this);
-        dialogo.setVisible(true);
+        mostrarConRelojParado(new VistaAvisos(vistaPrincipal.getFrame(), this));
     }
 
     /**
@@ -195,15 +198,24 @@ public class CtrlPresentacion {
      * en marcha si iba, con el tiempo que le faltaba a la hora de juego cuando se abrió.
      */
     public void abrirMenu() {
-        //Paramos el reloj para que la partida no avance con el menú abierto
+        mostrarConRelojParado(new VistaMenu(vistaPrincipal.getFrame(), this));
+    }
+
+    /**
+     * Muestra un diálogo modal con el reloj parado. Al cerrarlo, vuelve a poner el reloj en marcha si iba,
+     * con el tiempo que le faltaba a la hora de juego cuando se abrió.
+     *
+     * @param dialogo diálogo modal que se muestra
+     */
+    private void mostrarConRelojParado(JDialog dialogo) {
+        //Paramos el reloj para que la partida no avance con el diálogo abierto
         boolean relojEnMarcha = temporizador.isRunning();
         temporizador.stop();
         long contado = System.currentTimeMillis() - inicioHoraActual;
-        VistaMenu dialogo = new VistaMenu(vistaPrincipal.getFrame(), this);
-        //El menú es modal, así que setVisible no vuelve hasta que se cierra
+        //El diálogo es modal, así que setVisible no vuelve hasta que se cierra
         dialogo.setVisible(true);
         if (relojEnMarcha) {
-            //Solo falta lo que no se había contado antes de abrir el menú
+            //Solo falta lo que no se había contado antes de abrir el diálogo
             long restante = Math.max(0, MILISEGUNDOS_POR_HORA - contado);
             temporizador.setInitialDelay((int) restante);
             inicioHoraActual = System.currentTimeMillis() - contado;
