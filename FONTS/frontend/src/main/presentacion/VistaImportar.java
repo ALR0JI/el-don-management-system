@@ -25,6 +25,9 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pantalla de preparación de la partida. Permite elegir el fichero de texto de secuaces y el de misiones,
+ * muestra en dos tablas una vista previa de lo leído y lista los avisos de las líneas que no se han podido cargar.
+ * Desde aquí el usuario confirma los datos y empieza la partida, o la empieza sin importar nada.
  *
  * @author Noa
  */
@@ -62,12 +65,18 @@ public class VistaImportar extends PanelFondo {
 
     private final JFileChooser selectorFichero = new JFileChooser(new File("."));
 
+    /**
+     * Crea la pantalla de importación con su imagen de fondo e inicializa sus componentes visuales.
+     *
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaImportar(CtrlPresentacion pCtrlPresentacion) {
         super("/imagenes/importar.jpg");
         iCtrlPresentacion = pCtrlPresentacion;
         inicializarComponentes();
     }
 
+    /** Configura el título, los paneles de secuaces y misiones, los botones inferiores, el selector de ficheros y los eventos. */
     private void inicializarComponentes() {
         //Titulo y texto de Don
         labelTitulo.setFont(Estilo.fuenteTitulos(38f));
@@ -142,6 +151,7 @@ public class VistaImportar extends PanelFondo {
 
     //Acciones
 
+    /** Lee el fichero de secuaces elegido y muestra en la tabla los datos válidos y los avisos de las líneas descartadas. */
     private void actionPerformed_botonImportarBanda(ActionEvent event) {
         File fichero = elegirFichero();
         if (fichero == null) {
@@ -163,6 +173,7 @@ public class VistaImportar extends PanelFondo {
         mostrarAvisos(textoAvisosBanda, avisos, filasSecuaces.size() + " secuaces leídos sin errores");
     }
 
+    /** Lee el fichero de misiones elegido y muestra en la tabla los datos válidos y los avisos de las líneas descartadas. */
     private void actionPerformed_botonImportarGolpes(ActionEvent event) {
         File fichero = elegirFichero();
         if (fichero == null) {
@@ -190,10 +201,15 @@ public class VistaImportar extends PanelFondo {
         mostrarAvisos(textoAvisosGolpes, avisos, filasMisiones.size() + " misiones leídas sin errores");
     }
 
+    /** Empieza la partida sin importar ningún dato. */
     private void actionPerformed_botonSinDatos(ActionEvent event) {
         empezarPartida();
     }
 
+    /**
+     * Guarda las misiones y los secuaces leídos y empieza la partida. Avisa si no se ha importado ningún fichero
+     * y, si algún dato no es válido, informa del error y no empieza la partida.
+     */
     private void actionPerformed_botonConfirmar(ActionEvent event) {
         if (filasSecuaces.isEmpty() && filasMisiones.isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -211,6 +227,7 @@ public class VistaImportar extends PanelFondo {
         empezarPartida();
     }
 
+    /** Inicializa la partida en el dominio y cambia al panel principal. */
     private void empezarPartida() {
         iCtrlPresentacion.empezarPartida();
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
@@ -218,6 +235,7 @@ public class VistaImportar extends PanelFondo {
 
     //Construir la interfaz
 
+    /** Crea un panel de importación con su cabecera (título, nombre del fichero y botón de importar), su contenido y su zona de avisos. */
     private JPanel crearPanel(String titulo, JLabel labelFichero, JButton botonImportar,
                               Component contenido, JTextArea textoAvisos) {
         JPanel panel = new JPanel(new BorderLayout(0, 8));
@@ -266,6 +284,7 @@ public class VistaImportar extends PanelFondo {
         return panel;
     }
 
+    /** Envuelve una tabla en un panel con desplazamiento y una nota explicativa debajo. */
     private JPanel tablaConNota(JTable tabla, String nota) {
         JLabel labelNota = new JLabel("<html>" + nota + "</html>");
         labelNota.setFont(Estilo.fuenteTexto(java.awt.Font.PLAIN, 11));
@@ -280,6 +299,7 @@ public class VistaImportar extends PanelFondo {
     }
 
 
+    /** Abre el selector de ficheros .txt y devuelve el fichero elegido, o null si el usuario cancela. */
     private File elegirFichero() {
         int resultado = selectorFichero.showOpenDialog(this);
         if (resultado == JFileChooser.APPROVE_OPTION) {
@@ -288,6 +308,7 @@ public class VistaImportar extends PanelFondo {
         return null;
     }
 
+    /** Muestra los avisos de la lectura en naranja o, si no hay ninguno, el texto indicado en verde. */
     private void mostrarAvisos(JTextArea textoAvisos, List<String> avisos, String textoSinAvisos) {
         if (avisos.isEmpty()) {
             textoAvisos.setText(textoSinAvisos);
@@ -301,10 +322,12 @@ public class VistaImportar extends PanelFondo {
         textoAvisos.setCaretPosition(0);
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto.isEmpty()) {
             return texto;
@@ -312,6 +335,7 @@ public class VistaImportar extends PanelFondo {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Formatea una cantidad monetaria con el símbolo de dólar y separadores de miles. */
     private static String formatearBotin(String botin) {
         try {
             return String.format(Locale.forLanguageTag("es-ES"), "$%,d", Long.parseLong(botin.trim()));
@@ -320,6 +344,7 @@ public class VistaImportar extends PanelFondo {
         }
     }
 
+    /** Abrevia una plantilla "ROL cantidad ROL cantidad..." a "cantidad+inicial", por ejemplo "1C 2A 1Ce". */
     private static String abreviarPlantilla(String plantilla) {
         String[] palabras = plantilla.trim().split("\\s+");
         StringBuilder resultado = new StringBuilder();
@@ -337,6 +362,7 @@ public class VistaImportar extends PanelFondo {
         return resultado.toString();
     }
     
+    /** Separa las dependencias con comas, o devuelve un guion si no hay ninguna. */
     private static String formatearDependencias(String dependencias) {
         String limpio = dependencias.trim();
         if (limpio.isEmpty()) {

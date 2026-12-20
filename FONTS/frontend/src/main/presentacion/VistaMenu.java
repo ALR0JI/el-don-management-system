@@ -13,7 +13,9 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 /**
- * Menú de pausa que se abre desde el panel principal.
+ * Diálogo de pausa que se abre desde el botón de menú de VistaPanelInicio. Permite continuar la partida
+ * o salir del juego. Al salir, CtrlPresentacion guarda la partida antes de cerrar.
+ *
  * @author Noa
  */
 public class VistaMenu extends JDialog {
@@ -29,6 +31,12 @@ public class VistaMenu extends JDialog {
     private final JButton botonSalir = new JButton("SALIR");
     private final JLabel labelGuardado = new JLabel("Los datos se guardan solos al cerrar la aplicación.");
 
+    /**
+     * Crea el diálogo modal del menú centrado sobre la ventana principal.
+     *
+     * @param owner ventana sobre la que se abre el diálogo
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaMenu(Frame owner, CtrlPresentacion pCtrlPresentacion) {
         super(owner, true);
         iCtrlPresentacion = pCtrlPresentacion;
@@ -36,6 +44,7 @@ public class VistaMenu extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+    /** Configura el diseño visual del diálogo, sus botones y los eventos. */
     private void inicializarComponentes() {
         setUndecorated(true);
         setSize(ANCHO, ALTO);
@@ -87,10 +96,12 @@ public class VistaMenu extends JDialog {
         });
     }
 
+    /** Cierra el menú y vuelve a la partida. */
     private void actionPerformed_botonContinuar(ActionEvent event) {
         dispose();
     }
 
+    /** Pide confirmación y, si el usuario acepta, pide al controlador que guarde y salga. */
     private void actionPerformed_botonSalir(ActionEvent event) {
         int respuesta = JOptionPane.showConfirmDialog(this,
                 "¿Seguro que quieres salir?", "Salir",

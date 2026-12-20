@@ -12,7 +12,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 /**
- * Panel principal: la pantalla a la que vuelven todos los VOLVER.
+ * Pantalla principal de la partida, a la que se vuelve desde todas las demás. Hereda de PanelFondo y cambia la
+ * imagen de fondo según la hora del juego. Muestra la caja del Don, la hora actual y la tabla de golpes en marcha
+ * con el tiempo que les queda. Desde ella se avanza una hora, se abren los avisos, el menú, y se accede a cada sección.
+ *
  * @author Noa
  */
 public class VistaPanelInicio extends PanelFondo {
@@ -55,6 +58,11 @@ public class VistaPanelInicio extends PanelFondo {
     private final JLabel labelWantedTotal = new JLabel();
     private final JLabel labelWantedDetalle = new JLabel();
 
+    /**
+     * Crea el panel principal con el fondo de día e inicializa sus componentes visuales.
+     *
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaPanelInicio(CtrlPresentacion pCtrlPresentacion) {
         super(RUTA_DIA);
         iCtrlPresentacion = pCtrlPresentacion;
@@ -62,7 +70,8 @@ public class VistaPanelInicio extends PanelFondo {
     }
 
     /**
-     * Vuelve a pedir los datos al dominio y rellena la pantalla.
+     * Vuelve a pedir los datos al dominio y rellena la pantalla: caja, hora, fondo, número de avisos,
+     * golpes en marcha y tarjetas de resumen.
      */
     public void actualizar() {
         int hora = iCtrlPresentacion.horaActual();
@@ -82,7 +91,7 @@ public class VistaPanelInicio extends PanelFondo {
         actualizarResumen(hora);
     }
 
-    //Elige imagen y frase de Don según el tramo del día
+    /** Elige la imagen de fondo y la frase del Don según el tramo del día: amanecer, día, atardecer o noche. */
     private void actualizarFondo(int hora) {
         int horaDelDia = hora % 24;
         if (horaDelDia >= 6 && horaDelDia <= 8) {
@@ -100,7 +109,7 @@ public class VistaPanelInicio extends PanelFondo {
         }
     }
 
-    //Una fila por golpe.
+    /** Rellena la lista de golpes en marcha con una fila por ejecución en curso, o un texto si no hay ninguna. */
     private void actualizarGolpesEnMarcha(int hora) {
         List<String[]> enCurso = iCtrlPresentacion.listarEjecucionesEnCurso();
         labelEnCurso.setText(enCurso.size() + " en curso");
@@ -119,6 +128,7 @@ public class VistaPanelInicio extends PanelFondo {
         listaGolpes.repaint();
     }
 
+    /** Actualiza las tarjetas de resumen de la banda, las misiones y los candidatos de WantedIn. */
     private void actualizarResumen(int hora) {
         List<String[]> banda = iCtrlPresentacion.listarSecuaces(null, "LIBRE", "OCUPADO", "DETENIDO");
         int libres = contar(banda, 4, "LIBRE");
@@ -141,6 +151,8 @@ public class VistaPanelInicio extends PanelFondo {
         labelWantedDetalle.setText(textoTarjeta("nuevos en " + (24 - hora % 24) + " h"));
     }
 
+    /** Configura la caja, la hora, los botones superiores, el bocadillo del Don, los botones de sección,
+     * el panel de golpes y los eventos. */
     private void inicializarComponentes() {
         //Caja, día y hora de juego
         labelCaja.setFont(Estilo.fuenteTitulos(44f));
@@ -216,6 +228,7 @@ public class VistaPanelInicio extends PanelFondo {
         });
     }
 
+    /** Crea el panel de golpes en marcha con su lista y las tres tarjetas de resumen. */
     private JPanel crearPanelGolpes() {
         panelGolpes.setBackground(Estilo.PANEL);
         panelGolpes.setBorder(BorderFactory.createLineBorder(Estilo.BORDE_PANEL, 1));
@@ -248,6 +261,7 @@ public class VistaPanelInicio extends PanelFondo {
         return panelGolpes;
     }
 
+    /** Crea la fila de un golpe en marcha con su misión, la hora de fin, una barra de progreso y las horas que quedan. */
     private JPanel crearFilaGolpe(String[] ejecucion) {
         int inicio = Integer.parseInt(ejecucion[3]);
         int fin = Integer.parseInt(ejecucion[4]);
@@ -295,6 +309,7 @@ public class VistaPanelInicio extends PanelFondo {
         return fila;
     }
 
+    /** Crea una tarjeta de resumen con su título, su total y su detalle en la posición horizontal indicada. */
     private JPanel crearTarjeta(String titulo, JLabel labelTotal, JLabel labelDetalle, int x) {
         JPanel tarjeta = new JPanel(null);
         tarjeta.setBackground(Estilo.AVISO_NEUTRO_FONDO);
@@ -319,6 +334,7 @@ public class VistaPanelInicio extends PanelFondo {
         return tarjeta;
     }
 
+    /** Crea un botón de la columna izquierda que lleva a la pantalla indicada. */
     private JButton crearBotonSeccion(String texto, String pantalla) {
         JButton boton = new JButton(texto);
         Estilo.aplicarEstiloBoton(boton, Estilo.MORADO_OSCURO, Estilo.ROSA, 17f);
@@ -331,25 +347,28 @@ public class VistaPanelInicio extends PanelFondo {
         return boton;
     }
 
-    //El reloj ya avanza solo, el botón sirve para saltar una hora sin esperar
+    /** Avanza una hora de juego. El reloj ya avanza solo, el botón sirve para saltar una hora sin esperar. */
     private void actionPerformed_botonAvanzar(ActionEvent event) {
         iCtrlPresentacion.avanzarHora();
     }
 
+    /** Abre los avisos y, al cerrarlos, actualiza la pantalla para quitar el número de avisos sin leer. */
     private void actionPerformed_botonAvisos(ActionEvent event) {
         iCtrlPresentacion.abrirAvisos();
         actualizar();
     }
 
+    /** Abre el menú de pausa. */
     private void actionPerformed_botonMenu(ActionEvent event) {
         iCtrlPresentacion.abrirMenu();
     }
 
+    /** Cambia a la pantalla de la sección pulsada. */
     private void actionPerformed_botonSeccion(String pantalla) {
         iCtrlPresentacion.mostrarPantalla(pantalla);
     }
 
-    //Cuántas filas tienen el valor indicado en la columna indicada
+    /** Cuenta cuántas filas tienen el valor indicado en la columna indicada. */
     private static int contar(List<String[]> filas, int columna, String valor) {
         int total = 0;
         for (String[] fila : filas) {
@@ -360,18 +379,19 @@ public class VistaPanelInicio extends PanelFondo {
         return total;
     }
 
+    /** Convierte una hora de juego en el texto "DÍA n · hh:00". */
     private static String formatearHora(int hora) {
         int dia = hora / 24 + 1;
         int horaDelDia = hora % 24;
         return "DÍA " + dia + " · " + String.format("%02d:00", horaDelDia);
     }
 
-    //html para que el texto salte de línea y quede centrado dentro del bocadillo
+    /** Envuelve la frase en html para que salte de línea y quede centrada dentro del bocadillo. */
     private static String textoBocadillo(String frase) {
         return "<html><div style='text-align:center'>" + frase + "</div></html>";
     }
 
-    //html para que el detalle de las tarjetas salte de línea
+    /** Envuelve el texto en html para que el detalle de las tarjetas salte de línea. */
     private static String textoTarjeta(String texto) {
         return "<html>" + texto + "</html>";
     }

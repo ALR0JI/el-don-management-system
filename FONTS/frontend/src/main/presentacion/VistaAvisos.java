@@ -21,7 +21,11 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * Historial de golpes y notificaciones, se abre desde AVISOS del panel principal.
+ * Diálogo que se abre desde el botón de avisos de VistaPanelInicio, el cual indica cuántos avisos hay pendientes.
+ * Muestra todos los golpes ejecutados, del más reciente al más antiguo, con su resultado, botín, parte del Don,
+ * muertos, detenidos y material perdido, y marca como nuevos los que han terminado desde la última vez que se abrió.
+ * Al abrirlo, todos quedan marcados como leídos.
+ *
  * @author Noa
  */
 public class VistaAvisos extends JDialog {
@@ -51,6 +55,12 @@ public class VistaAvisos extends JDialog {
     private final JScrollPane scrollHistorial = new JScrollPane(tablaHistorial);
     private final JLabel labelVacio = new JLabel("Todavía no has dado ningún golpe");
 
+    /**
+     * Crea el diálogo modal de avisos, carga el historial de golpes y lo centra sobre la ventana principal.
+     *
+     * @param owner ventana sobre la que se abre el diálogo
+     * @param pCtrlPresentacion controlador de la capa de presentación
+     */
     public VistaAvisos(Frame owner, CtrlPresentacion pCtrlPresentacion) {
         super(owner, true);
         iCtrlPresentacion = pCtrlPresentacion;
@@ -60,6 +70,7 @@ public class VistaAvisos extends JDialog {
     }
 
 
+    /** Pide el historial al controlador, que lo marca como leído, rellena la tabla y cuenta los golpes nuevos. */
     private void cargarHistorial() {
         List<String[]> historial = iCtrlPresentacion.abrirNotificaciones();
 
@@ -87,6 +98,8 @@ public class VistaAvisos extends JDialog {
         }
     }
 
+    /** Convierte una ejecución en una fila de la tabla. Si está en curso, muestra las horas que quedan y guiones
+     * en los datos del reparto. */
     private Object[] crearFila(String[] ejecucion, boolean enCurso, boolean nuevo) {
         String textoNuevo = "";
         if (nuevo) {
@@ -124,6 +137,7 @@ public class VistaAvisos extends JDialog {
                 botin, tuParte, muertos, detenidos, material, exito + "%"};
     }
 
+    /** Configura el diseño visual del diálogo, la cabecera, la tabla del historial y los eventos. */
     private void inicializarComponentes() {
         setUndecorated(true);
         setSize(ANCHO, ALTO);
@@ -182,6 +196,7 @@ public class VistaAvisos extends JDialog {
         });
     }
 
+    /** Configura el renderizador de la tabla para resaltar las filas nuevas y colorear el resultado y la parte del Don. */
     private void configurarRenderers() {
         DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
             @Override
@@ -219,7 +234,7 @@ public class VistaAvisos extends JDialog {
         }
     }
 
-    //La etiqueta rosa "nuevo" de la primera columna
+    /** Crea la etiqueta rosa "NUEVO" de la primera columna sobre el fondo indicado. */
     private static JPanel crearEtiquetaNuevo(Color fondo) {
         JLabel etiqueta = new JLabel("NUEVO");
         etiqueta.setFont(Estilo.fuenteTexto(Font.BOLD, 11));
@@ -234,10 +249,12 @@ public class VistaAvisos extends JDialog {
         return celda;
     }
 
+    /** Cierra el diálogo de avisos. */
     private void actionPerformed_botonCerrar(ActionEvent event) {
         dispose();
     }
-    
+
+    /** Devuelve el botín de la ejecución si tuvo éxito y 0 si fracasó. */
     private static long botinConseguido(String[] ejecucion) {
         if ("EXITO".equals(ejecucion[6])) {
             return Long.parseLong(ejecucion[8]);
@@ -245,6 +262,7 @@ public class VistaAvisos extends JDialog {
         return 0;
     }
 
+    /** Convierte el resultado de una ejecución terminada en el texto que se muestra en la tabla. */
     private static String textoResultado(String resultado) {
         if ("EXITO".equals(resultado)) {
             return "ÉXITO";
@@ -252,6 +270,7 @@ public class VistaAvisos extends JDialog {
         return "FRACASO";
     }
 
+    /** Devuelve el color del resultado: verde si es éxito, naranja si es fracaso y lavanda si está en curso. */
     private static Color colorResultado(String resultado) {
         if ("ÉXITO".equals(resultado)) {
             return Estilo.VERDE;
@@ -261,6 +280,7 @@ public class VistaAvisos extends JDialog {
         return Estilo.LAVANDA;
     }
 
+    /** Convierte el tipo de ejecución en el texto corto que se muestra en la tabla. */
     private static String textoTipo(String tipo) {
         if ("AUTOMATICA".equals(tipo)) {
             return "Auto";

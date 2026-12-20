@@ -18,12 +18,16 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * Datos que se comparten en todos los ficheros de presentacion
+ * Información visual que comparten los elementos de toda la interfaz, como el tamaño de la ventana, las fuentes,
+ * la paleta de colores o el estilo de los botones y las tablas. Sirve principalmente para no repetir código.
+ *
  * @author Noa
  */
 public final class Estilo {
 
+    /** Ancho del contenido de la ventana en píxeles. */
     public static final int ANCHO = 1120;
+    /** Alto del contenido de la ventana en píxeles. */
     public static final int ALTO = 630;
 
     //Paleta
@@ -54,11 +58,15 @@ public final class Estilo {
 
     private static Font fuenteTitulos;
 
+    /** Constructora privada. */
     private Estilo() {
     }
 
     /**
-     * Fuente de títulos y botones al tamaño indicado.
+     * Fuente de títulos y botones al tamaño indicado. La fuente se carga la primera vez que se pide.
+     *
+     * @param tamano tamaño de la fuente en puntos
+     * @return fuente de títulos con ese tamaño
      */
     public static Font fuenteTitulos(float tamano) {
         if (fuenteTitulos == null) {
@@ -67,12 +75,25 @@ public final class Estilo {
         return fuenteTitulos.deriveFont(tamano);
     }
 
+    /**
+     * Fuente del texto normal de la interfaz.
+     *
+     * @param estilo estilo de la fuente ({@link Font#PLAIN}, {@link Font#BOLD}...)
+     * @param tamano tamaño de la fuente en puntos
+     * @return fuente sans serif con ese estilo y tamaño
+     */
     public static Font fuenteTexto(int estilo, int tamano) {
         return new Font(Font.SANS_SERIF, estilo, tamano);
     }
 
     /**
-     *Para que todos los botones tengan el mismo estilo
+     * Aplica a un botón el estilo común de la interfaz, para que todos los botones se vean igual.
+     * El botón cambia de color al pasar el ratón por encima.
+     *
+     * @param boton botón al que se aplica el estilo
+     * @param colorNormal color de fondo normal
+     * @param colorEncima color de fondo con el ratón encima
+     * @param tamanoLetra tamaño de la letra del botón
      */
     public static void aplicarEstiloBoton(JButton boton, Color colorNormal, Color colorEncima, float tamanoLetra) {
         boton.setFont(fuenteTitulos(tamanoLetra));
@@ -98,7 +119,10 @@ public final class Estilo {
     }
 
     /**
-     * Modelo de tabla de solo lectura con las columnas indicadas.
+     * Crea un modelo de tabla de solo lectura con las columnas indicadas.
+     *
+     * @param columnas nombres de las columnas
+     * @return modelo de tabla vacío cuyas celdas no se pueden editar
      */
     public static DefaultTableModel crearModelo(String... columnas) {
         return new DefaultTableModel(columnas, 0) {
@@ -110,8 +134,10 @@ public final class Estilo {
     }
 
     /**
-     * Para que todas las tablas tengan el mismo estilo.
-     * Los anchos se aplican a las columnas en orden.
+     * Aplica a una tabla el estilo común de la interfaz, para que todas las tablas se vean igual.
+     *
+     * @param tabla tabla a la que se aplica el estilo
+     * @param anchos anchos preferidos de las columnas, en orden
      */
     public static void configurarTabla(JTable tabla, int... anchos) {
         tabla.setFont(fuenteTexto(Font.PLAIN, 13));
@@ -132,7 +158,10 @@ public final class Estilo {
     }
 
     /**
-     * Dinero con puntos de miles: 1250000 -> "$1.250.000".
+     * Formatea una cantidad de dinero con el símbolo de dólar y puntos de miles.
+     *
+     * @param cantidad cantidad de dinero
+     * @return texto con la cantidad formateada
      */
     public static String formatearDinero(long cantidad) {
         return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
@@ -140,7 +169,9 @@ public final class Estilo {
 
     /**
      * Carga una imagen de la carpeta de recursos.
-     * Devuelve null si no existe o no se puede leer.
+     *
+     * @param ruta ruta del recurso de la imagen
+     * @return imagen cargada, o {@code null} si no existe o no se puede leer
      */
     public static BufferedImage imagen(String ruta) {
         URL url = Estilo.class.getResource(ruta);
@@ -156,6 +187,7 @@ public final class Estilo {
         }
     }
 
+    /** Carga una fuente TrueType de la carpeta de recursos o devuelve una sans serif en negrita si no se puede cargar. */
     private static Font cargarFuente(String ruta) {
         try (InputStream entrada = Estilo.class.getResourceAsStream(ruta)) {
             if (entrada != null) {
