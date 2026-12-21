@@ -67,6 +67,7 @@ public class VistaRondaAutomatica extends JPanel {
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, la tabla de la propuesta, los resúmenes, los botones y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -218,10 +219,12 @@ public class VistaRondaAutomatica extends JPanel {
     }
 
 
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
+    /** Pide al sistema una propuesta de ronda automática y muestra las misiones elegidas, su beneficio total y las que se quedan fuera. */
     private void actionPerformed_botonProponer(ActionEvent event) {
         List<String[]> propuesta;
         List<String> excluidas;
@@ -257,6 +260,7 @@ public class VistaRondaAutomatica extends JPanel {
         activarBoton(botonDescartar, true, Estilo.MORADO_OSCURO);
     }
 
+    /** Pide confirmación, lanza la ronda propuesta y avisa de los golpes que no se han podido lanzar. */
     private void actionPerformed_botonConfirmar(ActionEvent event) {
         int numGolpes = modeloPropuesta.getRowCount();
         int opcion = JOptionPane.showConfirmDialog(this,
@@ -292,11 +296,13 @@ public class VistaRondaAutomatica extends JPanel {
         actualizar();
     }
 
+    /** Descarta la propuesta actual y vacía la pantalla. */
     private void actionPerformed_botonDescartar(ActionEvent event) {
         vaciar();
     }
 
 
+    /** Vacía la tabla y los resúmenes de la propuesta y desactiva los botones de confirmar y descartar. */
     private void vaciar() {
         modeloPropuesta.setRowCount(0);
         scrollPropuesta.setVisible(false);
@@ -308,6 +314,7 @@ public class VistaRondaAutomatica extends JPanel {
         activarBoton(botonDescartar, false, Estilo.MORADO_OSCURO);
     }
 
+    /** Muestra el dinero actual de la caja del Don en la cabecera. */
     private void actualizarCaja() {
         try {
             labelCaja.setText(formatearDinero(iCtrlPresentacion.consultarCaja()));
@@ -316,12 +323,14 @@ public class VistaRondaAutomatica extends JPanel {
         }
     }
 
+    /** Habilita o deshabilita un botón y ajusta sus colores según si está activo. */
     private static void activarBoton(JButton boton, boolean activo, Color colorNormal) {
         boton.setEnabled(activo);
         boton.setBackground(activo ? colorNormal : Estilo.AVISO_NEUTRO_FONDO);
         boton.setForeground(activo ? Estilo.BLANCO : Estilo.BORDE_PANEL);
     }
 
+    /** Renderer de la tabla de la propuesta que añade márgenes, alinea los números a la derecha y pinta el beneficio en verde. */
     private class RendererPropuesta extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable tabla, Object valor, boolean seleccionada,
@@ -336,6 +345,7 @@ public class VistaRondaAutomatica extends JPanel {
     }
 
 
+    /** Convierte el equipo de una misión recibido del dominio en un texto legible con cada rol y sus secuaces. */
     private static String formatearEquipo(String equipo) {
         StringBuilder resultado = new StringBuilder();
         Matcher matcher = PATRON_EQUIPO.matcher(equipo);
@@ -358,6 +368,7 @@ public class VistaRondaAutomatica extends JPanel {
         return resultado.length() > 0 ? resultado.toString() : equipo;
     }
 
+    /** Construye el texto HTML con las misiones que se quedan fuera de la ronda y el motivo de cada una. */
     private static String formatearExcluidas(List<String> excluidas) {
         if (excluidas.isEmpty()) {
             return "<html><font color='" + aHex(Estilo.LAVANDA) + "'>No se queda fuera ninguna misión.</font></html>";
@@ -376,6 +387,7 @@ public class VistaRondaAutomatica extends JPanel {
         return html.append("</html>").toString();
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -383,18 +395,22 @@ public class VistaRondaAutomatica extends JPanel {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Da formato de dinero a una cantidad. */
     private static String formatearDinero(long cantidad) {
         return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
     }
 
+    /** Convierte un color a su código hexadecimal para usarlo en textos HTML. */
     private static String aHex(Color color) {
         return String.format("#%06X", color.getRGB() & 0xFFFFFF);
     }
 
+    /** Escapa los caracteres especiales de HTML de un texto. */
     private static String escaparHtml(String texto) {
         return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

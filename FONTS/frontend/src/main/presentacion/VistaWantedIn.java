@@ -58,6 +58,7 @@ public class VistaWantedIn extends JPanel {
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, el filtro de especialidad, el panel de tarjetas de candidatos, los botones y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -159,14 +160,17 @@ public class VistaWantedIn extends JPanel {
     }
 
 
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
+    /** Recarga los candidatos al cambiar el filtro de especialidad. */
     private void actionPerformed_comboEspecialidad(ActionEvent event) {
         actualizar();
     }
 
+    /** Pide confirmación y ficha al candidato indicado con la caja del Don; avisa si no hay dinero suficiente. */
     private void actionPerformed_botonFichar(ActionEvent event, String nombreCandidato, String precio) {
         int opcion = JOptionPane.showConfirmDialog(this,
                 "¿Fichar a " + nombreCandidato + " por " + precio + "?",
@@ -190,6 +194,7 @@ public class VistaWantedIn extends JPanel {
     }
 
 
+    /** Crea la tarjeta de un candidato con su avatar, sus datos, su precio y el botón para ficharlo. */
     private JPanel crearTarjeta(String[] candidato, Color colorCabecera) {
         final String nombre = candidato[0];
         String apodo = candidato[1];
@@ -264,9 +269,11 @@ public class VistaWantedIn extends JPanel {
         return tarjeta;
     }
 
+    /** Panel circular que dibuja las iniciales de un candidato como avatar de su tarjeta. */
     private static class PanelAvatar extends JPanel {
         private final String iniciales;
 
+        /** Crea el avatar con las iniciales indicadas. */
         PanelAvatar(String pIniciales) {
             iniciales = pIniciales;
             setOpaque(false);
@@ -296,6 +303,7 @@ public class VistaWantedIn extends JPanel {
     }
 
 
+    /** Muestra el dinero actual de la caja del Don en la cabecera. */
     private void actualizarCaja() {
         try {
             labelCaja.setText(formatearDinero(iCtrlPresentacion.consultarCaja()));
@@ -304,6 +312,7 @@ public class VistaWantedIn extends JPanel {
         }
     }
 
+    /** Devuelve las iniciales (como máximo dos) de un nombre. */
     private static String iniciales(String nombre) {
         String[] palabras = nombre.trim().split("\\s+");
         StringBuilder resultado = new StringBuilder();
@@ -315,6 +324,7 @@ public class VistaWantedIn extends JPanel {
         return resultado.toString();
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -322,10 +332,12 @@ public class VistaWantedIn extends JPanel {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Da formato de dinero a una cantidad. */
     private static String formatearDinero(long cantidad) {
         return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

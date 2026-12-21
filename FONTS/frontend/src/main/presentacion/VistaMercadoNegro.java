@@ -87,6 +87,7 @@ public class VistaMercadoNegro extends JPanel {
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, el filtro de categoría, la tabla de artículos, la ficha de compra, los botones y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -285,14 +286,17 @@ public class VistaMercadoNegro extends JPanel {
     }
 
 
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
+    /** Recarga la tabla al cambiar el filtro de categoría. */
     private void actionPerformed_comboCategoria(ActionEvent event) {
         actualizar();
     }
 
+    /** Muestra la ficha del artículo de la fila seleccionada o la vacía si no hay ninguna fila seleccionada. */
     private void valueChanged_tablaArticulos(ListSelectionEvent event) {
         if (event.getValueIsAdjusting()) {
             return;
@@ -305,10 +309,12 @@ public class VistaMercadoNegro extends JPanel {
         }
     }
 
+    /** Recalcula el total de la compra al cambiar la cantidad. */
     private void stateChanged_spinnerCantidad(ChangeEvent event) {
         actualizarTotal();
     }
 
+    /** Pide confirmación y compra la cantidad elegida del artículo seleccionado con la caja del Don; avisa si no se puede. */
     private void actionPerformed_botonComprar(ActionEvent event) {
         if (articuloSeleccionado == null) {
             return;
@@ -333,6 +339,7 @@ public class VistaMercadoNegro extends JPanel {
     }
 
 
+    /** Consulta los datos del artículo indicado, rellena su ficha y activa el botón de comprar. */
     private void mostrarArticulo(String nombreObjeto) {
         String[] a;
         try {
@@ -361,6 +368,7 @@ public class VistaMercadoNegro extends JPanel {
         activarBoton(botonComprar, true);
     }
 
+    /** Restablece la ficha a su estado vacío y desactiva el botón de comprar. */
     private void limpiarFicha() {
         articuloSeleccionado = null;
         labelNombre.setText("Elige un artículo");
@@ -374,6 +382,7 @@ public class VistaMercadoNegro extends JPanel {
         activarBoton(botonComprar, false);
     }
 
+    /** Calcula y muestra el coste total de la cantidad elegida del artículo seleccionado. */
     private void actualizarTotal() {
         if (articuloSeleccionado == null) {
             labelTotal.setText("—");
@@ -387,6 +396,7 @@ public class VistaMercadoNegro extends JPanel {
         }
     }
 
+    /** Muestra el dinero actual de la caja del Don en la cabecera. */
     private void actualizarCaja() {
         try {
             labelCaja.setText(formatearDinero(iCtrlPresentacion.consultarCaja()));
@@ -395,6 +405,7 @@ public class VistaMercadoNegro extends JPanel {
         }
     }
 
+    /** Habilita o deshabilita un botón y ajusta sus colores según si está activo. */
     private static void activarBoton(JButton boton, boolean activo) {
         boton.setEnabled(activo);
         boton.setBackground(activo ? Estilo.ROSA : Estilo.AVISO_NEUTRO_FONDO);
@@ -402,6 +413,7 @@ public class VistaMercadoNegro extends JPanel {
     }
 
 
+    /** Crea una tarjeta de la ficha con un título y una etiqueta de valor en la posición indicada. */
     private JPanel crearTarjeta(String titulo, JLabel labelValor, Color colorValor, int x) {
         JPanel tarjeta = new JPanel(null);
         tarjeta.setBackground(Estilo.PANEL);
@@ -421,6 +433,7 @@ public class VistaMercadoNegro extends JPanel {
         return tarjeta;
     }
 
+    /** Renderer de la tabla de artículos que añade márgenes y alinea a la derecha las columnas de precio y stock. */
     private class RendererArticulos extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable tabla, Object valor, boolean seleccionada,
@@ -440,6 +453,7 @@ public class VistaMercadoNegro extends JPanel {
     }
 
 
+    /** Devuelve el texto que se muestra para una categoría de objeto del dominio. */
     private static String textoCategoria(String categoria) {
         for (int i = 1; i < CATEGORIAS_DOMINIO.length; i++) {
             if (CATEGORIAS_DOMINIO[i].equals(categoria)) {
@@ -449,6 +463,7 @@ public class VistaMercadoNegro extends JPanel {
         return categoria;
     }
 
+    /** Devuelve el texto que se muestra para un tipo de uso de objeto del dominio. */
     private static String textoUso(String uso) {
         if ("SE_GASTA".equals(uso)) {
             return "Se gasta";
@@ -459,14 +474,17 @@ public class VistaMercadoNegro extends JPanel {
         return uso;
     }
 
+    /** Da formato de dinero a una cantidad. */
     private static String formatearDinero(long cantidad) {
         return String.format(Locale.forLanguageTag("es-ES"), "$%,d", cantidad);
     }
 
+    /** Escapa los caracteres especiales de HTML de un texto. */
     private static String escaparHtml(String texto) {
         return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

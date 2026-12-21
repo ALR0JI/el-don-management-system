@@ -94,6 +94,7 @@ public class VistaSecuaces extends JPanel {
         inicializarComponentes();
     }
 
+    /** Configura el diseño visual, los filtros, la tabla de secuaces, la ficha, los botones y los eventos de la pantalla. */
     private void inicializarComponentes() {
         setLayout(null);
         setBackground(Estilo.MORADO_OSCURO);
@@ -287,6 +288,7 @@ public class VistaSecuaces extends JPanel {
         }
     }
 
+    /** Pide al controlador la lista de secuaces que cumplen los filtros de especialidad y estado seleccionados. */
     private List<String[]> pedirSecuaces() {
         String especialidad = aDominio((String) comboEspecialidad.getSelectedItem());
         String estado = aDominio((String) comboEstado.getSelectedItem());
@@ -297,19 +299,23 @@ public class VistaSecuaces extends JPanel {
     }
 
 
+    /** Vuelve a la pantalla principal al pulsar el botón de volver. */
     private void actionPerformed_botonVolver(ActionEvent event) {
         iCtrlPresentacion.mostrarPantalla(VistaPrincipal.PANTALLA_INICIO);
     }
 
+    /** Abre el formulario de alta de un secuaz nuevo y recarga la lista al cerrarlo. */
     private void actionPerformed_botonAnadir(ActionEvent event) {
         iCtrlPresentacion.abrirFormularioSecuaz(null);
         actualizar();
     }
 
+    /** Recarga la tabla al cambiar el filtro de especialidad o de estado. */
     private void actionPerformed_filtro(ActionEvent event) {
         actualizar();
     }
 
+    /** Muestra la ficha del secuaz de la fila seleccionada o la vacía si no hay ninguna fila seleccionada. */
     private void valueChanged_tablaSecuaces(ListSelectionEvent event) {
         if (event.getValueIsAdjusting()) {
             return;
@@ -322,6 +328,7 @@ public class VistaSecuaces extends JPanel {
         }
     }
 
+    /** Pide confirmación, paga la fianza del secuaz seleccionado con la caja del Don y avisa si no hay dinero suficiente. */
     private void actionPerformed_botonPagarFianza(ActionEvent event) {
         if (idSeleccionado == null) {
             return;
@@ -345,6 +352,7 @@ public class VistaSecuaces extends JPanel {
         }
     }
 
+    /** Abre el formulario de edición del secuaz seleccionado y recarga la lista al cerrarlo. */
     private void actionPerformed_botonEditar(ActionEvent event) {
         if (idSeleccionado == null) {
             return;
@@ -353,6 +361,7 @@ public class VistaSecuaces extends JPanel {
         actualizar();
     }
 
+    /** Abre la ventana de estadísticas del secuaz seleccionado. */
     private void actionPerformed_botonEstadisticas(ActionEvent event) {
         if (idSeleccionado == null) {
             return;
@@ -360,6 +369,7 @@ public class VistaSecuaces extends JPanel {
         iCtrlPresentacion.abrirEstadisticasSecuaz(idSeleccionado);
     }
 
+    /** Pide confirmación y expulsa al secuaz seleccionado; avisa si no se puede porque no está libre. */
     private void actionPerformed_botonExpulsar(ActionEvent event) {
         if (idSeleccionado == null) {
             return;
@@ -384,6 +394,7 @@ public class VistaSecuaces extends JPanel {
     }
 
 
+    /** Consulta los datos del secuaz indicado, rellena su ficha y activa los botones que se pueden usar según su estado. */
     private void mostrarFicha(int idSecuaz) {
         String[] s;
         try {
@@ -418,6 +429,7 @@ public class VistaSecuaces extends JPanel {
         activarBoton(botonExpulsar, true, Estilo.MORADO_OSCURO);
     }
 
+    /** Restablece la ficha a su estado vacío y desactiva sus botones de acción. */
     private void limpiarFicha() {
         idSeleccionado = null;
         labelNombre.setText("Elige a alguien de la banda");
@@ -434,6 +446,7 @@ public class VistaSecuaces extends JPanel {
         activarBoton(botonExpulsar, false, Estilo.MORADO_OSCURO);
     }
 
+    /** Habilita o deshabilita un botón y ajusta sus colores según si está activo. */
     private static void activarBoton(JButton boton, boolean activo, Color colorNormal) {
         boton.setEnabled(activo);
         boton.setBackground(activo ? colorNormal : Estilo.AVISO_NEUTRO_FONDO);
@@ -441,6 +454,7 @@ public class VistaSecuaces extends JPanel {
     }
 
 
+    /** Crea una tarjeta de la ficha con un título y una etiqueta de valor en la posición indicada. */
     private JPanel crearTarjeta(String titulo, JLabel labelValor, Color colorValor, int x) {
         JPanel tarjeta = new JPanel(null);
         tarjeta.setBackground(Estilo.PANEL);
@@ -460,6 +474,7 @@ public class VistaSecuaces extends JPanel {
         return tarjeta;
     }
 
+    /** Aplica el estilo común a una etiqueta de los filtros y la añade al panel de contenido. */
     private void configurarLabelFiltro(JLabel label, int x, int ancho) {
         label.setFont(Estilo.fuenteTexto(Font.PLAIN, 14));
         label.setForeground(Estilo.LAVANDA);
@@ -467,6 +482,7 @@ public class VistaSecuaces extends JPanel {
         panelContenido.add(label);
     }
 
+    /** Aplica el estilo común a un selector de los filtros y lo añade al panel de contenido. */
     private void configurarCombo(JComboBox<String> combo, int x) {
         combo.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
         Estilo.aplicarColoresSelector(combo, Estilo.PANEL);
@@ -474,6 +490,7 @@ public class VistaSecuaces extends JPanel {
         panelContenido.add(combo);
     }
 
+    /** Renderer de la tabla de secuaces que añade márgenes y pinta la columna de estado con el color de cada estado. */
     private class RendererSecuaces extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable tabla, Object valor, boolean seleccionada,
@@ -492,6 +509,7 @@ public class VistaSecuaces extends JPanel {
     }
 
 
+    /** Devuelve el color con el que se muestra cada estado de secuaz. */
     private static Color colorEstado(String estado) {
         if (estado == null) {
             return Estilo.TEXTO;
@@ -511,6 +529,7 @@ public class VistaSecuaces extends JPanel {
         }
     }
 
+    /** Devuelve el texto explicativo que se muestra en la ficha según el estado del secuaz. */
     private static String notaEstado(String estado) {
         switch (estado) {
             case "LIBRE":
@@ -528,6 +547,7 @@ public class VistaSecuaces extends JPanel {
         }
     }
 
+    /** Convierte el texto de un selector al valor del dominio, o null si es la opción de mostrar todos. */
     private static String aDominio(String textoCombo) {
         if (textoCombo == null || "Todas".equals(textoCombo) || "Todos".equals(textoCombo)) {
             return null;
@@ -535,6 +555,7 @@ public class VistaSecuaces extends JPanel {
         return textoCombo.toUpperCase(Locale.ROOT);
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -542,6 +563,7 @@ public class VistaSecuaces extends JPanel {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Da formato de dinero a una cantidad recibida como texto; si no es un número la devuelve tal cual. */
     private static String formatearDinero(String cantidad) {
         try {
             return String.format(Locale.forLanguageTag("es-ES"), "$%,d", Long.parseLong(cantidad.trim()));
@@ -550,6 +572,7 @@ public class VistaSecuaces extends JPanel {
         }
     }
 
+    /** Da formato a las horas que faltan para salir de prisión, o devuelve "Ya" si ya puede salir. */
     private static String formatearHoras(String horas) {
         if ("-1".equals(horas)) {
             return "Ya";
@@ -557,14 +580,17 @@ public class VistaSecuaces extends JPanel {
         return horas + " h";
     }
 
+    /** Convierte un color a su código hexadecimal para usarlo en textos HTML. */
     private static String aHex(Color color) {
         return String.format("#%06X", color.getRGB() & 0xFFFFFF);
     }
 
+    /** Escapa los caracteres especiales de HTML de un texto. */
     private static String escaparHtml(String texto) {
         return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

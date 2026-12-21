@@ -40,6 +40,10 @@ public class Ejecucion {
     private String materialPerdido;
     private List<Participacion> participaciones;
 
+    /**
+     * Crea una ejecución en curso de la misión indicada, comprobando que los datos sean válidos. Solo se usa
+     * desde los métodos de creación de la clase.
+     */
     private Ejecucion (int id, Mision mision, TEjecucion tipo, int inicio) {
 
         if (id <= 0) {
@@ -177,6 +181,8 @@ public class Ejecucion {
         return (double) m / n * (100 - mision.getProbFracaso());
     }
     /**
+     * Indica si la ejecución todavía está en curso.
+     *
      * @return {@code true} si la ejecución todavía no ha terminado
      */
     public boolean estaEnCurso() {
@@ -282,6 +288,8 @@ public class Ejecucion {
     }
 
     /**
+     * Devuelve el total cobrado por los secuaces de esta ejecución.
+     *
      * @return la suma de lo que han cobrado todos los secuaces de esta ejecución
      */
     public long getTotalCobrado() {
@@ -293,6 +301,8 @@ public class Ejecucion {
     }
 
     /**
+     * Devuelve la comisión del Don en esta ejecución.
+     *
      * @return la parte del botín que se queda el Don si hubo éxito, o 0 si no
      */
     public long getComisionDon() {
@@ -364,42 +374,62 @@ public class Ejecucion {
 
 
     /**
+     * Devuelve el identificador de la ejecución.
+     *
      * @return el identificador de la ejecución
      */
     public int getId() {return id; }
     /**
+     * Devuelve la misión ejecutada.
+     *
      * @return la misión ejecutada
      */
     public Mision getMision() {return mision; }
     /**
+     * Devuelve el tipo de la ejecución.
+     *
      * @return si la ejecución fue MANUAL o AUTOMATICA
      */
     public TEjecucion getTipo() {return tipo; }
     /**
+     * Devuelve la hora de inicio de la ejecución.
+     *
      * @return la hora de inicio
      */
     public int getInicio() {return inicio; }
     /**
+     * Devuelve la hora de fin de la ejecución.
+     *
      * @return la hora de fin (inicio más la duración de la misión)
      */
     public int getFin() {return fin;}
     /**
+     * Devuelve la probabilidad de éxito de la ejecución.
+     *
      * @return la probabilidad de éxito fijada al iniciar (0-100)
      */
     public double getProbExito() {return probExito; }
     /**
+     * Devuelve el resultado de la ejecución.
+     *
      * @return EN_CURSO, EXITO o FRACASO
      */
     public TResultado getResultado() { return resultado; }
     /**
+     * Indica si el aviso de esta ejecución ya se ha leído.
+     *
      * @return {@code true} si el aviso de esta ejecución ya se ha leído
      */
     public boolean isLeida() { return leida; }
     /**
+     * Devuelve el material perdido en la ejecución.
+     *
      * @return el material perdido, por ejemplo "Taladro x 1, Coche x 2", o vacío si no se perdió nada
      */
     public String getMaterialPerdido() { return materialPerdido; }
     /**
+     * Devuelve las participaciones de la ejecución.
+     *
      * @return las participaciones de la ejecución (lista no modificable)
      */
     public List<Participacion> getParticipaciones() {

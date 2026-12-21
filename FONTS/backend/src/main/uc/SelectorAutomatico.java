@@ -146,6 +146,7 @@ public class SelectorAutomatico {
     }
 
 
+    /** Crea un cromosoma aleatorio de {@code m} bits, donde cada bit indica si la misión de esa posición se escoge. */
     private static boolean[] crearCromosoma(int m, Random random) {
         boolean[] cromo = new boolean[m];
         for (int i = 0; i < m; ++i) {
@@ -154,6 +155,7 @@ public class SelectorAutomatico {
         return cromo;
     }
 
+    /** Crea la población inicial del algoritmo genético con cromosomas aleatorios. */
     private static List<boolean[]> crearPoblacio(int tamanyPoblacio, int m, Random random) {
         List<boolean[]> poblacio = new ArrayList<>();
         for (int i = 0; i < tamanyPoblacio; ++i) {
@@ -163,6 +165,10 @@ public class SelectorAutomatico {
         return poblacio;
     }
 
+    /**
+     * Calcula el fitness de un cromosoma: 0 si las misiones escogidas necesitan más secuaces de los
+     * disponibles y, si no, la suma del peso de cada misión por sus encajes de especialidad.
+     */
     private static double fitness(boolean[] cromosoma, List<Mision> misiones,
                                   int numSecuacesDisponibles, Map<TRol, Integer> basePorRol) {
         int numSecuacesNecesarios = 0;
@@ -197,12 +203,19 @@ public class SelectorAutomatico {
         return fitnessTotal;
     }
 
-    //El 100 del numerador es porque probabilidad de fracaso está en % y no entre 0 y 1
+    /**
+     * Calcula el peso de una misión: su botín esperado por secuaz (el 100 del denominador es porque la
+     * probabilidad de fracaso está en % y no entre 0 y 1).
+     */
     private static double pes(Mision m) {
         return m.getBotin() * (100 - m.getProbFracaso()) / (100.0 * m.getPersonalTotal());
     }
 
 
+    /**
+     * Calcula cuántos puestos de la plantilla de cada misión escogida se pueden cubrir con un secuaz de su
+     * misma especialidad, descontándolos del contador de disponibles por rol.
+     */
     private static Map<Mision, Integer> calcularEncajes(List<Mision> escollides, Map<TRol, Integer> secuacesPorRol) {
         Map<Mision, Integer> resultado = new HashMap<>();
 
@@ -222,7 +235,7 @@ public class SelectorAutomatico {
         return resultado;
     }
 
-    //Para llenar el mapa contador de secuaces separados por rol
+    /** Cuenta los secuaces libres de cada especialidad para llenar el contador de secuaces por rol. */
     private static Map<TRol, Integer> contarDisponibles(List<Secuaz> libres) {
         Map<TRol, Integer> secuacesPorRol = new HashMap<>();
         for (Secuaz s : libres) {
@@ -233,6 +246,10 @@ public class SelectorAutomatico {
     }
 
 
+    /**
+     * Selección por torneo: escoge al azar {@code TAMANY_TORNEIG} cromosomas de la población y devuelve el de
+     * mayor fitness.
+     */
     private static boolean[] torneig(List<boolean[]> poblacio, double[] valors, Random random) {
         int k = TAMANY_TORNEIG; //Parámetro que cambiaremos tras realizar el estudio experimental
 
@@ -246,7 +263,7 @@ public class SelectorAutomatico {
         return poblacio.get(millor);
     }
 
-    //Para el genético: llena el array "valors" con el fitness de cada cromosoma, teniendo en cuenta el material
+    /** Calcula el fitness de cada cromosoma de la población, teniendo en cuenta el coste del material. */
     private static double[] avaluar(List<boolean[]> poblacio, List<Mision> misiones,
                                     int numSecuaces, Map<TRol, Integer> basePorRol, long caja) {
         double[] valors = new double[poblacio.size()];
@@ -256,6 +273,7 @@ public class SelectorAutomatico {
         return valors;
     }
 
+    /** Cruza dos cromosomas con un punto de corte aleatorio y devuelve los dos hijos. */
     private static List<boolean[]> crossover(boolean[] pare1, boolean[] pare2, Random random) {
         int m = pare1.length;
         //Creo un punto de corte aleatorio para separar pare1 y pare2:
@@ -273,6 +291,7 @@ public class SelectorAutomatico {
         return fills;
     }
 
+    /** Invierte cada bit del cromosoma con probabilidad {@code PROB_MUTACIO}. */
     private static void mutar(boolean[] cromosoma, Random random) {
         for (int i = 0; i < cromosoma.length; i++) {
             if (random.nextDouble() * 100 < PROB_MUTACIO) {
@@ -281,6 +300,10 @@ public class SelectorAutomatico {
         }
     }
 
+    /**
+     * Genera la siguiente población: selecciona padres por torneo, los cruza con probabilidad {@code
+     * PROB_CROSS} y muta los hijos.
+     */
     private static List<boolean[]> novaGeneracio(List<boolean[]> poblacio, double[] valors, Random random) {
         List<boolean[]> nova = new ArrayList<>();
         while (nova.size() < poblacio.size()) {
@@ -305,9 +328,10 @@ public class SelectorAutomatico {
         return nova;
     }
 
-    //Llama a la función de fitness y resta el coste del material.
-    //Si el Don no puede pagar el material que falta, la combinación es imposible (fitness 0),
-    //igual que cuando no hay secuaces suficientes.
+    /**
+     * Calcula el fitness de un cromosoma restándole el coste del material que falta; si el Don no puede
+     * pagarlo, la combinación es imposible (fitness 0), igual que cuando no hay secuaces suficientes.
+     */
     private static double fitnessAmbMaterial(boolean[] cromosoma, List<Mision> misiones,
                                              int numSecuaces, Map<TRol, Integer> basePorRol, long caja) {
         double f = fitness(cromosoma, misiones, numSecuaces, basePorRol);
@@ -327,7 +351,10 @@ public class SelectorAutomatico {
         return Math.max(0.0, f - costeTotal);
     }
 
-    //Coste del material que falta de cada misión, repartiendo el stock en el orden de las escogidas
+    /**
+     * Calcula el coste del material que falta en cada misión escogida, repartiendo el stock en el orden de
+     * las misiones.
+     */
     private static Map<Mision, Long> costesMaterial(List<Mision> escollides) {
         Map<Objeto, Integer> stockRestant = new HashMap<>();
         Map<Mision, Long> costes = new HashMap<>();
@@ -347,7 +374,11 @@ public class SelectorAutomatico {
         return costes;
     }
 
-    //Parte de asignación (solo se hace con el mejor cromosoma)
+    /**
+     * Reparte los secuaces libres entre las misiones escogidas (solo se hace con el mejor cromosoma): primero
+     * cubre cada puesto con un secuaz de su especialidad y después llena los huecos con los que sobran,
+     * empezando por los de menor comisión.
+     */
     private static Map<Mision, Map<TRol, List<Secuaz>>> assignarEquips(List<Mision> escollides, List<Secuaz> lliures) {
         //Agrupamos los libres por rol UNA sola vez, en una cola por rol (manteniendo el orden original dentro de cada rol)
         //Así coger el siguiente secuaz de un rol es poll(), O(1), en lugar de recorrer y borrar de una lista (O(s))

@@ -66,6 +66,7 @@ public class VistaEstadisticasSecuaz extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+    /** Configura el diseño visual del diálogo, las tarjetas de resumen, la tabla de servicios y el botón de cerrar. */
     private void inicializarComponentes() {
         setUndecorated(true);
         setSize(820, 488);
@@ -126,6 +127,7 @@ public class VistaEstadisticasSecuaz extends JDialog {
         });
     }
 
+    /** Consulta los datos y el historial del secuaz y rellena las tarjetas de resumen y la tabla de servicios. */
     private void cargarDatos() {
         try {
             String[] s = iCtrlPresentacion.consultarSecuaz(idSecuaz);
@@ -166,11 +168,13 @@ public class VistaEstadisticasSecuaz extends JDialog {
     }
 
 
+    /** Cierra la ventana de estadísticas. */
     private void actionPerformed_botonCerrar(ActionEvent event) {
         dispose();
     }
 
 
+    /** Crea una tarjeta de resumen con un título y una etiqueta de valor en la posición indicada. */
     private JPanel crearTarjeta(String titulo, JLabel labelValor, Color colorValor, int x) {
         JPanel tarjeta = new JPanel(null);
         tarjeta.setBackground(Estilo.AVISO_NEUTRO_FONDO);
@@ -190,6 +194,7 @@ public class VistaEstadisticasSecuaz extends JDialog {
         return tarjeta;
     }
 
+    /** Renderer de la tabla de servicios que añade márgenes, alinea lo cobrado a la derecha y colorea el resultado. */
     private class RendererHoja extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable tabla, Object valor, boolean seleccionada,
@@ -215,6 +220,7 @@ public class VistaEstadisticasSecuaz extends JDialog {
     }
 
 
+    /** Devuelve el texto que se muestra para un resultado de ejecución del dominio. */
     private static String textoResultado(String resultado) {
         switch (resultado) {
             case "EXITO":
@@ -228,6 +234,7 @@ public class VistaEstadisticasSecuaz extends JDialog {
         }
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -235,6 +242,7 @@ public class VistaEstadisticasSecuaz extends JDialog {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Da formato de dinero a una cantidad recibida como texto; si no es un número la devuelve tal cual. */
     private static String formatearDinero(String cantidad) {
         try {
             return String.format(Locale.forLanguageTag("es-ES"), "$%,d", Long.parseLong(cantidad.trim()));

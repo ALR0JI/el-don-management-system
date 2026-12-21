@@ -60,6 +60,7 @@ public class VistaFormularioSecuaz extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+    /** Configura el diseño visual del diálogo, los campos del formulario, los botones y sus eventos. */
     private void inicializarComponentes() {
         setUndecorated(true);
         setSize(440, 412);
@@ -127,6 +128,7 @@ public class VistaFormularioSecuaz extends JDialog {
         });
     }
 
+    /** Rellena el formulario con los datos actuales del secuaz que se está editando. */
     private void cargarSecuaz() {
         try {
             String[] s = iCtrlPresentacion.consultarSecuaz(idSecuaz);
@@ -139,10 +141,12 @@ public class VistaFormularioSecuaz extends JDialog {
     }
 
 
+    /** Cierra el formulario sin guardar cambios. */
     private void actionPerformed_botonCancelar(ActionEvent event) {
         dispose();
     }
 
+    /** Valida los campos y da de alta el secuaz nuevo o guarda los cambios del secuaz editado; si todo va bien, cierra el formulario. */
     private void actionPerformed_botonGuardar(ActionEvent event) {
         String nombre = campoNombre.getText().trim();
         String apodo = campoApodo.getText().trim();
@@ -170,6 +174,7 @@ public class VistaFormularioSecuaz extends JDialog {
     }
 
 
+    /** Añade al panel una etiqueta de campo con el estilo común en la altura indicada. */
     private void anadirEtiqueta(JPanel panel, String texto, int y) {
         JLabel label = new JLabel(texto);
         label.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
@@ -178,6 +183,7 @@ public class VistaFormularioSecuaz extends JDialog {
         panel.add(label);
     }
 
+    /** Aplica el estilo común a un campo de texto y lo coloca en la altura indicada. */
     private void configurarCampo(JTextField campo, int y) {
         campo.setFont(Estilo.fuenteTexto(Font.PLAIN, 14));
         campo.setBackground(Estilo.AVISO_NEUTRO_FONDO);
@@ -189,6 +195,7 @@ public class VistaFormularioSecuaz extends JDialog {
         campo.setBounds(24, y, 392, 36);
     }
 
+    /** Devuelve el texto con la primera letra en mayúscula y el resto en minúscula. */
     private static String capitalizar(String texto) {
         if (texto == null || texto.isEmpty()) {
             return "";
@@ -196,6 +203,7 @@ public class VistaFormularioSecuaz extends JDialog {
         return texto.substring(0, 1).toUpperCase(Locale.ROOT) + texto.substring(1).toLowerCase(Locale.ROOT);
     }
 
+    /** Muestra un cuadro de diálogo de error con el título y el mensaje indicados. */
     private void mostrarError(String titulo, String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.ERROR_MESSAGE);
     }

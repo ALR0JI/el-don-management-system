@@ -10,7 +10,7 @@ DRIVER_SRC   := $(shell find backend/src/drivers -name "*.java")
 DRIVER_CP    := ../EXE/out
 JAR          := ../EXE/GestionaTusAtracos.jar
 
-.PHONY: compile run jar clean compile-test test compile-drivers driver test-juegos
+.PHONY: compile run jar clean compile-test test compile-drivers driver test-juegos javadoc
 
 compile:
 	mkdir -p out/backend out/frontend
@@ -49,6 +49,14 @@ test-juegos: compile-drivers
 		s=$$(echo $$e | sed 's/entrada/salida/; s/\.txt$$/.out/'); \
 		java -Dstdout.encoding=UTF-8 -cp out drivers.DriverPrincipal < $$e | diff -q - $$s > /dev/null && echo "OK $$e" || echo "DIFERENTE $$e"; \
 	done
+
+# genera la documentacion Javadoc (incluidos los miembros privados) en DOCS/javadoc
+javadoc:
+	rm -rf ../DOCS/javadoc
+	javadoc -encoding UTF-8 -charset UTF-8 -docencoding UTF-8 -private -author -quiet \
+		-doctitle "Sistema de Gesti&oacute; Criminal - PROP Subgrupo 12.2 (versi&oacute;n 3.0)" \
+		-windowtitle "PROP 12.2 - Javadoc" \
+		-d ../DOCS/javadoc -sourcepath backend/src:frontend/src/main -subpackages main:presentacion
 
 clean:
 	rm -rf out $(DRIVER_CP)

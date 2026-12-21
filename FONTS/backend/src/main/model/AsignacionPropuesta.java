@@ -42,19 +42,27 @@ public class AsignacionPropuesta {
     }
 
     /**
+     * Devuelve la misión propuesta.
+     *
      * @return la misión propuesta
      */
     public Mision getMision() { return mision; }
     /**
+     * Devuelve la probabilidad de éxito con el equipo asignado.
+     *
      * @return la probabilidad de éxito con el equipo asignado (0-100)
      */
     public double getProbExito() { return probExito; }
     /**
+     * Devuelve el beneficio esperado de la misión.
+     *
      * @return el beneficio esperado de la misión
      */
     public double getBeneficioEsperado() { return beneficioEsperado; }
 
     /**
+     * Devuelve el reparto de secuaces por rol.
+     *
      * @return el reparto de secuaces por rol (mapa no modificable)
      */
     public Map<TRol, List<Secuaz>> getAsignacion() {

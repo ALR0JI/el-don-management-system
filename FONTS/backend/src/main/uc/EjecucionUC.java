@@ -193,7 +193,10 @@ public class EjecucionUC {
 
 
 
-    // Devuelve por que una mision de la propuesta ya no se puede ejecutar, o null si everything sigue igual
+    /**
+     * Devuelve por qué una misión de la propuesta ya no se puede ejecutar con su equipo, o null si todo sigue
+     * igual.
+     */
     private String motivoNoEjecutable(Mision mision, Map<TRol, List<Secuaz>> equipo) {
         if (!mision.puedeIniciarse()) {
             return "la mision ya no se puede iniciar";
@@ -208,6 +211,7 @@ public class EjecucionUC {
         return null;
     }
 
+    /** Devuelve la misión con el nombre clave indicado o lanza una excepción si no existe. */
     private Mision obtenerMision(String nombreClave) {
         Mision mision = ctrlMision.get(nombreClave);
         if (mision == null) {
@@ -216,6 +220,7 @@ public class EjecucionUC {
         return mision;
     }
 
+    /** Convierte el nombre de un rol a su valor de {@code TRol} o lanza una excepción si no existe. */
     private TRol convertirRol(String rol) {
         if (rol == null) {
             throw new IllegalArgumentException("El rol no puede ser nulo");
@@ -227,7 +232,10 @@ public class EjecucionUC {
         }
     }
 
-    // Sustituye cada id por su Secuaz y cada nombre de rol por su TRol
+    /**
+     * Sustituye cada id por su secuaz y cada nombre de rol por su {@code TRol}, comprobando que la asignación
+     * sea válida.
+     */
     private Map<TRol, List<Secuaz>> convertirAsignacion(Map<String, List<Integer>> asignacion) {
         if (asignacion == null) {
             throw new IllegalArgumentException("La asignacion no puede ser nula");
@@ -251,7 +259,10 @@ public class EjecucionUC {
         return resultado;
     }
 
-    // Formato: CONDUCTOR[1 Franklin] ASALTO[3 Trevor, 4 Packie McReary]  (siempre en el orden del enumerado)
+    /**
+     * Convierte un equipo a texto con el formato CONDUCTOR[1 Franklin] ASALTO[3 Trevor, 4 Packie McReary],
+     * siempre en el orden del enumerado.
+     */
     private String equipoToString(Map<TRol, List<Secuaz>> equipo) {
         StringBuilder sb = new StringBuilder();
         for (TRol rol : TRol.values()) {
@@ -268,7 +279,10 @@ public class EjecucionUC {
         return sb.toString();
     }
 
-    // Siempre con punto decimal y dos decimales, para que la salida sea igual en cualquier ordenador
+    /**
+     * Da formato a un número con punto decimal y dos decimales, para que la salida sea igual en cualquier
+     * ordenador.
+     */
     private String formatear(double valor) {
         return String.format(Locale.ROOT, "%.2f", valor);
     }
