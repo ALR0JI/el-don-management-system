@@ -1,5 +1,8 @@
-Documentacion de la primera entrega.
+Documentacion de la tercera entrega.
 
-EsquemaUML.pdf              Diagrama estatico (modelo y controladores)
-CasosdeUso.pdf              Diagrama de casos de uso
-DOCUMENTACION_PROP.pdf      Documento con toda la informacion del proyecto para la primera entrega
+Manual de usuario.pdf    Manual de usuario del programa
+Juegos de prueba.pdf     Descripcion de los juegos de prueba, que usan los ficheros de EXE/juegos
+                         y EXE/ejemplos
+Relacion de clases.pdf   Clases implementadas por cada miembro del equipo
+javadoc/                 Documentacion Javadoc del codigo (se abre con javadoc/index.html).
+                         Se genera desde FONTS con make javadoc

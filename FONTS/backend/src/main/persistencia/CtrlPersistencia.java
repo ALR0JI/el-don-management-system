@@ -17,7 +17,7 @@ import java.util.Map;
  */
 public class CtrlPersistencia {
     /** Ruta relativa del fichero de partida. */
-    public static final String RUTA_POR_DEFECTO = "../EXE/datos/partida.txt"; // ruta provisional
+    public static final String RUTA_POR_DEFECTO = "../EXE/datos/partida.txt";
 
     /** Nombre de la seccion que guarda los datos del Don y del Reloj. */
     public static final String PARTIDA = "PARTIDA";

@@ -1,5 +1,5 @@
 Juegos de ensayo de la tercera entrega. Se ejecutan con el programa (interfaz grafica).
-Cada carpeta corresponde a un bloque del documento de pruebas (DOCS) y tiene su
+Cada carpeta corresponde a un bloque de DOCS/Juegos de prueba.pdf y tiene su
 propio index.txt con los ficheros que usa.
 
 Partida guardada: el programa guarda y carga la partida en EXE/datos/partida.txt.
@@ -12,6 +12,11 @@ Partida guardada: el programa guarda y carga la partida en EXE/datos/partida.txt
 Ficheros de importacion: se eligen en la pantalla de importacion con el boton
 IMPORTAR de "La banda" (secuaces) o de "Los golpes" (misiones).
 
+01_Importacion/     J01 Importacion de ficheros: formato correcto, lineas con errores y errores al confirmar
+02_Estadisticas/    J02 Consultas de inteligencia y estadisticas: globales, de secuaces y analisis de impacto
+03_Misiones/        J03 Misiones: consultar, filtrar, alta, edicion, prerrequisitos y eliminacion
+04_Planificacion/   J04 Planificacion de golpes: orden recomendado, desempates y recalculo del plan
+05_Ejecucion/       J05 Ejecucion manual: equipo, material, compra y resolucion del golpe
 06_Inicio/          J06 Inicio de partida y menu: titulo, partida nueva o guardada, panel principal y salida
 07_Tiempo/          J07 Paso del tiempo y avisos: reloj, avanzar hora, golpes terminados, salida de detenidos y avisos
 08_Secuaces/        J08 La banda: consultar, filtrar, alta, edicion, expulsion, fianza y estadisticas

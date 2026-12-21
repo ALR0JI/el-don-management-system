@@ -1,4 +1,5 @@
-Ficheros de ejemplo del enunciado. DriverDatosUC los usa si se deja la ruta vacia.
+Ficheros de ejemplo del enunciado. Se cargan con los botones IMPORTAR de la pantalla
+PREPARA EL GOLPE al empezar una partida nueva, y los usa el bloque 11 de los juegos de prueba.
 
 secuaces_enunciado.txt   Los 9 secuaces del enunciado
 misiones_enunciado.txt   Las 7 misiones del enunciado

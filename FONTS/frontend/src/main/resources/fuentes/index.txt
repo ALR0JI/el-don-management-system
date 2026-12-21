@@ -1,0 +1,4 @@
+Fuentes tipograficas de la interfaz grafica.
+
+LilitaOne-Regular.ttf   Fuente Lilita One, que se usa en los titulos y los botones
+OFL.txt                 Licencia de la fuente (SIL Open Font License)

@@ -1,3 +1,4 @@
-Clases de presentacion.
+Clases de presentacion y recursos de la interfaz.
 
 presentacion/   Vistas y controlador de presentacion
+resources/      Imagenes y fuentes de la interfaz grafica

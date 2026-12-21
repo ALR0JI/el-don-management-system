@@ -1,0 +1,8 @@
+Imagenes de fondo de las pantallas.
+
+portada.jpg                Pantalla de titulo
+importar.jpg               Pantalla de preparar la partida
+principal_amanecer.jpg     Panel principal al amanecer
+principal_dia.jpg          Panel principal de dia
+principal_atardecer.jpg    Panel principal al atardecer
+principal_noche.jpg        Panel principal de noche

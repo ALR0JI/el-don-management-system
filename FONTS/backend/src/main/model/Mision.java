@@ -626,6 +626,20 @@ public class Mision{
         return coste;
     }
 
+    /**
+     * Crea una misión con el estado guardado en la partida. Se usa al cargar la partida.
+     * Los prerrequisitos, el material y las ejecuciones no se restauran aquí: se añaden después.
+     *
+     * @param nombreClave nombre en clave de la misión
+     * @param ubicacion ubicación de la misión (puede ser nula)
+     * @param botin botín de la misión (mayor que 0)
+     * @param probFracaso probabilidad de fracaso (entre 0 y 100)
+     * @param duracion duración en horas (si es nula se usa la duración por defecto)
+     * @param plantilla cantidad de secuaces que se necesita de cada rol
+     * @param estado estado guardado de la misión
+     * @return misión con los datos indicados
+     * @throws IllegalArgumentException si el estado es nulo o alguno de los datos que valida la constructora no es válido
+     */
     public static Mision restaurar(String nombreClave, String ubicacion, long botin, double probFracaso,
                                    Integer duracion, Map<TRol, Integer> plantilla, TEstado estado) {
         if (estado == null) {

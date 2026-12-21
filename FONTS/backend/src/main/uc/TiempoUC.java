@@ -65,8 +65,6 @@ public class TiempoUC {
 
         if (hora%HORAS_RENOVACION_TIENDA == 0) {
             SecuacesUC.renovarOferta();
-            //ALEJANDRO: Hay que revisar si hacerlo asi
-            // PD: Llamando a renovarOferta() he tenido que hacer estatica esta funcion y candidatosEnOferta
         }
 
         return terminadas;

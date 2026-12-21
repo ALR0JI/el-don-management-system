@@ -79,8 +79,7 @@ public class SelectorAutomaticoTest {
         if (stock > 0) o.añadir(stock);
         return o;
     }
-    // Anade un requisito de material a la mision. Mision.añadirRequisitoMaterial aun es de la 2.ª entrega (lanza excepcion),
-    // asi que metemos el requisito directamente en la lista privada con reflexion. Cuando se implemente, usar esa funcion
+    // Anade un requisito de material a la mision, metiendolo directamente en su lista privada con reflexion
     @SuppressWarnings("unchecked")
     private static void requiere(Mision m, Objeto objeto, int cantidad) {
         try {

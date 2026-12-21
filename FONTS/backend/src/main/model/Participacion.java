@@ -107,6 +107,18 @@ public class Participacion {
          secuaz.procesarConsecuencia(c, horaActual);
     }
 
+    /**
+     * Crea una participación con los datos guardados en la partida, sin volver a aplicar sus efectos. Se usa al cargar la partida.
+     *
+     * @param secuaz secuaz que participó
+     * @param ejecucion ejecución en la que participó
+     * @param rolDesempenado rol que ocupó
+     * @param cobrado dinero que cobró
+     * @param consecuencia consecuencia que sufrió al terminar
+     * @return participación con los datos indicados
+     * @throws IllegalArgumentException si lo cobrado es negativo, la consecuencia es nula
+     *                                  o alguno de los datos que valida la constructora no es válido
+     */
     public static Participacion restaurar(Secuaz secuaz, Ejecucion ejecucion, TRol rolDesempenado,
                                           long cobrado, TConsecuencia consecuencia) {
         if (cobrado < 0) throw new IllegalArgumentException("Lo cobrado no puede ser negativo");

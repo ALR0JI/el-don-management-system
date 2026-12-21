@@ -1,6 +1,4 @@
-Bloque 05 Ejecucion. Ver el bloque 05 del documento de pruebas.
+Bloque 05 Ejecucion manual. Ver el bloque 05 del documento de pruebas.
 
-partida_ejecucion.txt. Partida preparada para las pruebas J05.1 y J05.7.
-
-partida_sin_personal. Partida preparada para la prueba J05.8.
-
+partida_ejecucion.txt      Partida preparada para las pruebas J05.1 a J05.7.
+partida_sin_personal.txt   Partida preparada para la prueba J05.8.

@@ -177,6 +177,12 @@ public class Objeto {
         return perdidas;
     }
 
+    /**
+     * Recupera el stock del objeto guardado en la partida. Se usa al cargar la partida.
+     *
+     * @param stock unidades guardadas en el almacén
+     * @throws IllegalArgumentException si el stock es negativo
+     */
     public void restaurar(int stock) {
         if (stock < 0) {
             throw new IllegalArgumentException("El stock no puede ser negativo.");

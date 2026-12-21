@@ -1,8 +1,5 @@
 package main.model;
 
-import java.util.List;
-import java.util.Random;
-
 /**
  * Persona que se puede fichar en el mercado de secuaces. Al ficharla se crea un Secuaz con sus datos.
  *

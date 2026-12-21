@@ -107,14 +107,30 @@ public class CtrlDominio {
         datosUC.empezarPartida();
     }
 
+    /**
+     * Indica si hay una partida guardada.
+     *
+     * @return {@code true} si hay una partida guardada, {@code false} en caso contrario
+     * @see DatosUC#hayPartidaGuardada()
+     */
     public boolean hayPartidaGuardada() {
         return datosUC.hayPartidaGuardada();
     }
 
+    /**
+     * Carga la partida guardada y restaura todo su estado.
+     *
+     * @see DatosUC#cargarPartida()
+     */
     public void cargarPartida() {
         datosUC.cargarPartida();
     }
 
+    /**
+     * Guarda la partida completa en su fichero si la partida ya ha empezado.
+     *
+     * @see DatosUC#guardarPartida()
+     */
     public void guardarPartida() {
         datosUC.guardarPartida();
     }

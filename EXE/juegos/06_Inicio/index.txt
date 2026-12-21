@@ -1,5 +1,7 @@
-Juego J06 Secuaces. Ver el bloque 06 del documento de pruebas.
+Juego J06 Inicio de partida y menu. Ver el bloque 06 del documento de pruebas.
+J06.2 empieza con una partida nueva y no usa ningun fichero.
 
-partida_inicio.txt  Partida preparada para el bloque 06: Secuaces.
-partida_panel.txt  Partida preparada para el bloque 06: Secuaces.
-partida_rota.txt  Partida preparada para el bloque 06: Secuaces.
+partida_inicio.txt  Partida preparada para J06.1 y J06.4. Partida corta sin ningun golpe.
+partida_panel.txt   Partida preparada para J06.3. Tiene dos golpes en marcha.
+partida_rota.txt    Partida preparada para J06.5. Igual que partida_inicio.txt, pero la caja
+                    no es un numero y por eso no se puede leer.

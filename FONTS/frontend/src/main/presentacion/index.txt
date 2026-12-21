@@ -1,16 +1,23 @@
 Vistas y controlador de presentacion (paquete presentacion).
-Los ficheros marcados con (vacio) se implementan en la segunda entrega.
 
-CtrlPresentacion.java       Controlador de presentacion
-Main.java                   Punto de entrada de la aplicacion
-Estilo.java                 Tamano de la ventana, colores, fuentes y carga de imagenes
-PanelFondo.java             Panel con imagen de fondo del que heredan las pantallas
-VistaPrincipal.java         Ventana principal (cambia de pantalla con un CardLayout)
-VistaTitulo.java            Pantalla de titulo
-VistaFormularioMision.java  Formulario de mision (vacio)
-VistaFormularioSecuaz.java  Formulario de secuaz (vacio)
-VistaImportar.java          Pantalla de importar secuaces y misiones
-VistaMisiones.java          Listado de misiones (vacio)
-VistaPlanificacion.java     Planificacion de golpes (vacio)
-VistaRondaAutomatica.java   Ronda automatica (vacio)
-VistaSecuaces.java          Listado de secuaces (vacio)
+CtrlPresentacion.java          Controlador de presentacion: unica comunicacion con CtrlDominio
+Main.java                      Punto de entrada de la aplicacion
+Estilo.java                    Tamano de la ventana, colores, fuentes y estilo de botones y tablas
+PanelFondo.java                Panel con imagen de fondo del que heredan VistaTitulo, VistaImportar y VistaPanelInicio
+VistaPrincipal.java            Ventana principal (cambia de pantalla con un CardLayout)
+VistaTitulo.java               Pantalla de titulo
+VistaImportar.java             Pantalla de preparar la partida e importar secuaces y misiones
+VistaPanelInicio.java          Panel principal de la partida
+VistaMenu.java                 Dialogo del menu de pausa
+VistaAvisos.java               Dialogo de avisos con los golpes ejecutados
+VistaSecuaces.java             La banda: lista de secuaces y ficha del seleccionado
+VistaFormularioSecuaz.java     Formulario para crear o editar un secuaz
+VistaEstadisticasSecuaz.java   Dialogo de estadisticas de un secuaz
+VistaWantedIn.java             WantedIn: candidatos que se pueden fichar
+VistaMisiones.java             Golpes: lista de misiones y detalle de la seleccionada
+VistaFormularioMision.java     Formulario para crear o editar una mision
+VistaEjecutar.java             Dialogo para ejecutar una mision de forma manual
+VistaPlanificacion.java        Planificacion de golpes: orden recomendado de las misiones
+VistaRondaAutomatica.java      Ronda automatica: propuesta de misiones y equipos
+VistaMercadoNegro.java         Mercado negro: catalogo de articulos y compra
+VistaEstadisticas.java         Estadisticas de la partida
