@@ -1,11 +1,11 @@
 # Partida guardada de El Don (fichero generado automaticamente)
-# Bloque 04 Planificacion de golpes: J04.1 y J04.3 (copiar a EXE/datos/partida.txt)
+# Bloque 03 Misiones (copiar a EXE/datos/partida.txt)
 [PARTIDA]
 # nombreDon|caja|horaActual
 Don|5000|10
 [MOVIMIENTOS]
 # id|momento|tipo|importe|concepto
-1|4|COMISION|5000|Comision Golpe_Previo
+1|8|COMISION|5000|Comision Robo_Almacen
 [SECUACES]
 # id|nombre|apodo|especialidad|estado|dineroAcumulado|fianza|liberacion
 1|Franklin|El Rapido|CONDUCTOR|OCUPADO|0|0|0
@@ -44,7 +44,7 @@ Katana|0
 Scar dorada|0
 Taladro Térmico|0
 Carga Explosiva C4|0
-Ganzúas Profesionales|0
+Ganzúas Profesionales|2
 Granada de humo|0
 Coctel molotov|0
 Uniforme de Guardia|0
@@ -59,44 +59,52 @@ Plug An$%|0
 Rayban meta|0
 [MISIONES]
 # nombreClave|ubicacion|botin|probFracaso|duracion|estado
-Gran_Final|Reserva|100000|35.0|24|BLOQUEADA
-Golpe_Inicio|Centro|50000|10.0|6|DISPONIBLE
-Golpe_Extra|Casino|40000|30.0|14|BLOQUEADA
-Golpe_Cadena|Puerto|30000|20.0|10|BLOQUEADA
-Robo_Beta|Avenida|20000|15.0|8|FALLIDA
-Robo_Alpha|Distrito|20000|25.0|12|DISPONIBLE
-Atraco_EnCurso|Autopista|18000|20.0|12|EN_CURSO
-Robo_Menor||15000|15.0|6|DISPONIBLE
-Golpe_Previo|Muelle|10000|10.0|4|COMPLETADA
+Gran_Golpe|Reserva|100000|30.0|24|BLOQUEADA
+Robo_Banco|Distrito|60000|20.0|18|BLOQUEADA
+Golpe_Museo|Paseo|45000|25.0|16|BLOQUEADA
+Robo_Joyeria|Avenida|28000|35.0|14|FALLIDA
+Robo_Almacen|Puerto|20000|10.0|8|COMPLETADA
+Atraco_Furgon|Autopista|18000|20.0|12|EN_CURSO
+Asalto_Farmacia||12000|15.0|6|DISPONIBLE
 [PLANTILLAS]
 # mision|rol|cantidad
-Gran_Final|CONDUCTOR|1
-Golpe_Inicio|CONDUCTOR|1
-Golpe_Extra|CONDUCTOR|1
-Golpe_Cadena|CONDUCTOR|1
-Robo_Beta|CONDUCTOR|1
-Robo_Alpha|CONDUCTOR|1
-Atraco_EnCurso|CONDUCTOR|1
-Atraco_EnCurso|ASALTO|1
-Robo_Menor|CONDUCTOR|1
-Golpe_Previo|CONDUCTOR|1
+Gran_Golpe|CONDUCTOR|1
+Gran_Golpe|ASALTO|2
+Gran_Golpe|HACKER|1
+Robo_Banco|CONDUCTOR|1
+Robo_Banco|CERRAJERO|1
+Golpe_Museo|CONDUCTOR|1
+Golpe_Museo|HACKER|1
+Golpe_Museo|CERRAJERO|1
+Robo_Joyeria|CONDUCTOR|1
+Robo_Joyeria|ASALTO|1
+Robo_Almacen|CONDUCTOR|1
+Robo_Almacen|ASALTO|1
+Atraco_Furgon|CONDUCTOR|1
+Atraco_Furgon|ASALTO|1
+Asalto_Farmacia|CONDUCTOR|1
+Asalto_Farmacia|ASALTO|1
 [PRERREQUISITOS]
 # mision|prerrequisito
-Gran_Final|Golpe_Cadena
-Gran_Final|Robo_Alpha
-Golpe_Extra|Atraco_EnCurso
-Golpe_Cadena|Golpe_Inicio
-Robo_Alpha|Golpe_Previo
+Gran_Golpe|Golpe_Museo
+Gran_Golpe|Robo_Banco
+Robo_Banco|Robo_Almacen
+Robo_Banco|Asalto_Farmacia
+Golpe_Museo|Asalto_Farmacia
 [MATERIAL]
 # mision|objeto|cantidad
+Asalto_Farmacia|Ganzúas Profesionales|1
+Asalto_Farmacia|Carga Explosiva C4|2
 [EJECUCIONES]
 # id|mision|tipo|inicio|fin|probExito|resultado|leida|materialPerdido
-1|Golpe_Previo|MANUAL|0|4|90.0|EXITO|true|
-2|Robo_Beta|MANUAL|4|8|85.0|FRACASO|true|
-3|Atraco_EnCurso|MANUAL|10|200|80.0|EN_CURSO|false|
+1|Robo_Almacen|MANUAL|0|8|90.0|EXITO|true|
+2|Robo_Joyeria|MANUAL|2|8|65.0|FRACASO|true|
+3|Atraco_Furgon|MANUAL|10|200|80.0|EN_CURSO|false|
 [PARTICIPACIONES]
 # ejecucion|secuaz|rol|cobrado|consecuencia
 1|1|CONDUCTOR|3000|NINGUNA
+1|2|ASALTO|4000|NINGUNA
+2|1|CONDUCTOR|0|NINGUNA
 2|2|ASALTO|0|NINGUNA
 3|1|CONDUCTOR|0|NINGUNA
 3|2|ASALTO|0|NINGUNA
