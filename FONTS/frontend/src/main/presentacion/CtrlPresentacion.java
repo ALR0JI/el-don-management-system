@@ -156,13 +156,13 @@ public class CtrlPresentacion {
     }
 
     /**
-     * Abre el diálogo de ejecución manual de una misión.
+     * Abre el diálogo de ejecución manual de una misión. Para el reloj mientras está abierto, igual que
+     * el menú de pausa, para que ningún golpe termine mientras se elige el equipo.
      *
      * @param nombreClave nombre en clave de la misión
      */
     public void abrirEjecutar(String nombreClave) {
-        VistaEjecutar dialogo = new VistaEjecutar(vistaPrincipal.getFrame(), this, nombreClave);
-        dialogo.setVisible(true);
+        mostrarConRelojParado(new VistaEjecutar(vistaPrincipal.getFrame(), this, nombreClave));
     }
 
     /**

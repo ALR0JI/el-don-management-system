@@ -86,7 +86,7 @@ public class VistaFormularioSecuaz extends JDialog {
         configurarCampo(campoNombre, 112);
         panelRaiz.add(campoNombre);
 
-        anadirEtiqueta(panelRaiz, "Apodo *", 160);
+        anadirEtiqueta(panelRaiz, "Apodo", 160);
         configurarCampo(campoApodo, 180);
         panelRaiz.add(campoApodo);
 
@@ -147,10 +147,13 @@ public class VistaFormularioSecuaz extends JDialog {
     private void actionPerformed_botonGuardar(ActionEvent event) {
         String nombre = campoNombre.getText().trim();
         String apodo = campoApodo.getText().trim();
+        if (apodo.isEmpty()) {
+            apodo = null;
+        }
         String especialidad = (String) comboEspecialidad.getSelectedItem();
 
-        if (nombre.isEmpty() || apodo.isEmpty() || especialidad == null) {
-            JOptionPane.showMessageDialog(this, "Rellena el nombre, el apodo y la especialidad.",
+        if (nombre.isEmpty() || especialidad == null) {
+            JOptionPane.showMessageDialog(this, "Rellena el nombre y la especialidad.",
                     "Faltan datos", JOptionPane.WARNING_MESSAGE);
             return;
         }

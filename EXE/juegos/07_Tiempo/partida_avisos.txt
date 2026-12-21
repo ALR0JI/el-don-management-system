@@ -60,14 +60,16 @@ Plug An$%|0
 Rayban meta|0
 [MISIONES]
 # nombreClave|ubicacion|botin|probFracaso|duracion|estado
-Golpe_Joyeria|Rodeo Drive|10000|0.1|4|COMPLETADA
-Robo_Licoreria|Grove Street|20000|0.1|5|FALLIDA
-Asalto_Furgon|Autopista del Sur|40000|0.2|8|EN_CURSO
+Golpe_Joyeria|Rodeo Drive|10000|10.0|4|COMPLETADA
+Robo_Licoreria|Grove Street|20000|10.0|5|FALLIDA
+Asalto_Furgon|Autopista del Sur|40000|20.0|8|EN_CURSO
 [PLANTILLAS]
 # mision|rol|cantidad
+Golpe_Joyeria|CONDUCTOR|1
 Golpe_Joyeria|CERRAJERO|1
 Robo_Licoreria|CONDUCTOR|1
 Robo_Licoreria|ASALTO|1
+Asalto_Furgon|CONDUCTOR|1
 Asalto_Furgon|HACKER|1
 [PRERREQUISITOS]
 # mision|prerrequisito

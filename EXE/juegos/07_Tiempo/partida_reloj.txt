@@ -60,8 +60,8 @@ Plug An$%|0
 Rayban meta|0
 [MISIONES]
 # nombreClave|ubicacion|botin|probFracaso|duracion|estado
-Robo_Licoreria|Grove Street|20000|0.1|5|DISPONIBLE
-Asalto_Furgon|Autopista del Sur|40000|0.2|8|DISPONIBLE
+Robo_Licoreria|Grove Street|20000|10.0|5|DISPONIBLE
+Asalto_Furgon|Autopista del Sur|40000|20.0|8|DISPONIBLE
 [PLANTILLAS]
 # mision|rol|cantidad
 Robo_Licoreria|CONDUCTOR|1
