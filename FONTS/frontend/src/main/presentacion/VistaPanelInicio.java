@@ -96,16 +96,16 @@ public class VistaPanelInicio extends PanelFondo {
         int horaDelDia = hora % 24;
         if (horaDelDia >= 6 && horaDelDia <= 8) {
             cambiarFondo(imagenAmanecer);
-            labelDon.setText(textoBocadillo("Frase de amanecer."));
+            labelDon.setText(textoBocadillo("Tienes los guantes? La máscara? El plan B? Porque si volvemos a repetir lo del martes, nos van a caer cinco estrellas antes de pisar la acera."));
         } else if (horaDelDia >= 9 && horaDelDia <= 18) {
             cambiarFondo(imagenDia);
-            labelDon.setText(textoBocadillo("Frase de dia."));
+            labelDon.setText(textoBocadillo("Otra vez despertándote a estas horas? Ah, shit, here we go again. El café no se va a pagar solo y ese banco no se va a vaciar mirando el techo."));
         } else if (horaDelDia >= 19 && horaDelDia <= 20) {
             cambiarFondo(imagenAtardecer);
-            labelDon.setText(textoBocadillo("Frase de atardecer."));
+            labelDon.setText(textoBocadillo("Mira qué cielo más bonito... lástima que en dos horas vaya a estar iluminado por luces azules y rojas."));
         } else {
             cambiarFondo(imagenNoche);
-            labelDon.setText(textoBocadillo("Frase de noche."));
+            labelDon.setText(textoBocadillo("A estas horas en la ciudad solo quedan los polis, los locos y nosotros. Y sinceramente, no sé de quién me fío menos para conducir el coche de huida."));
         }
     }
 
@@ -184,7 +184,7 @@ public class VistaPanelInicio extends PanelFondo {
         add(botonMenu);
 
         //Bocadillo de Don
-        labelDon.setFont(Estilo.fuenteTexto(Font.BOLD, 15));
+        labelDon.setFont(Estilo.fuenteTexto(Font.BOLD, 12));
         labelDon.setForeground(Estilo.MORADO_OSCURO);
         labelDon.setHorizontalAlignment(SwingConstants.CENTER);
         labelDon.setBounds(892, 22, 196, 96);

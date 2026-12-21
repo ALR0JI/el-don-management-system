@@ -469,8 +469,7 @@ public class VistaSecuaces extends JPanel {
 
     private void configurarCombo(JComboBox<String> combo, int x) {
         combo.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        combo.setBackground(Estilo.PANEL);
-        combo.setForeground(Estilo.TEXTO);
+        Estilo.aplicarColoresSelector(combo, Estilo.PANEL);
         combo.setBounds(x, 16, 132, 32);
         panelContenido.add(combo);
     }

@@ -294,8 +294,7 @@ public class VistaEjecutar extends JDialog {
     private JComboBox<OpcionSecuaz> crearComboPuesto(String rolPuesto, List<String[]> secuacesLibres) {
         JComboBox<OpcionSecuaz> combo = new JComboBox<>();
         combo.setFont(Estilo.fuenteTexto(Font.PLAIN, 12));
-        combo.setBackground(Estilo.MORADO_OSCURO);
-        combo.setForeground(Estilo.TEXTO);
+        Estilo.aplicarColoresSelector(combo, Estilo.MORADO_OSCURO);
 
         combo.addItem(new OpcionSecuaz(-1, "", ""));
 

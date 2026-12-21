@@ -92,8 +92,7 @@ public class VistaFormularioSecuaz extends JDialog {
 
         anadirEtiqueta(panelRaiz, "Especialidad *", 228);
         comboEspecialidad.setFont(Estilo.fuenteTexto(Font.PLAIN, 14));
-        comboEspecialidad.setBackground(Estilo.AVISO_NEUTRO_FONDO);
-        comboEspecialidad.setForeground(Estilo.TEXTO);
+        Estilo.aplicarColoresSelector(comboEspecialidad, Estilo.AVISO_NEUTRO_FONDO);
         comboEspecialidad.setBounds(24, 248, 392, 36);
         comboEspecialidad.setEnabled(!editando);
         panelRaiz.add(comboEspecialidad);

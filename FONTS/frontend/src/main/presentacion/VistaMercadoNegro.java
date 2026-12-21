@@ -117,8 +117,7 @@ public class VistaMercadoNegro extends JPanel {
         panelContenido.add(labelCategoria);
 
         comboCategoria.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        comboCategoria.setBackground(Estilo.PANEL);
-        comboCategoria.setForeground(Estilo.TEXTO);
+        Estilo.aplicarColoresSelector(comboCategoria, Estilo.PANEL);
         comboCategoria.setBounds(96, 16, 140, 32);
         panelContenido.add(comboCategoria);
 

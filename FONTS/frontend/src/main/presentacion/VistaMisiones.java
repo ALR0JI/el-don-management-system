@@ -115,8 +115,7 @@ public class VistaMisiones extends JPanel {
         panelContenido.add(labelMostrar);
 
         comboEstado.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        comboEstado.setBackground(Estilo.PANEL);
-        comboEstado.setForeground(Estilo.TEXTO);
+        Estilo.aplicarColoresSelector(comboEstado, Estilo.PANEL);
         comboEstado.setBounds(82, 16, 150, 32);
         panelContenido.add(comboEstado);
 

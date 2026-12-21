@@ -14,6 +14,7 @@ import java.util.Locale;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -46,6 +47,8 @@ public final class Estilo {
     public static final Color VERDE = new Color(0x7CDB8A);
     public static final Color LINEA_TABLA = new Color(0x3A2550);
     public static final Color SELECCION = new Color(0x6B2A57);
+    //En macOS los selectores se pintan con el aspecto del sistema, con fondo claro
+    private static final boolean ES_MAC = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("mac");
 
     //Avisos
     public static final Color AVISO_OK_FONDO = new Color(0x24402A);
@@ -84,6 +87,24 @@ public final class Estilo {
      */
     public static Font fuenteTexto(int estilo, int tamano) {
         return new Font(Font.SANS_SERIF, estilo, tamano);
+    }
+
+    /**
+     * Pone los colores de un selector. En macOS el selector se dibuja claro, así que lleva fondo blanco y
+     * texto negro para que se lea tanto el selector como su lista. En el resto de sistemas usa el fondo
+     * indicado con el texto claro de la interfaz.
+     *
+     * @param combo selector al que se le ponen los colores
+     * @param fondo color de fondo que se usa fuera de macOS
+     */
+    public static void aplicarColoresSelector(JComboBox<?> combo, Color fondo) {
+        if (ES_MAC) {
+            combo.setBackground(BLANCO);
+            combo.setForeground(Color.BLACK);
+        } else {
+            combo.setBackground(fondo);
+            combo.setForeground(TEXTO);
+        }
     }
 
     /**

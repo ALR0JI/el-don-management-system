@@ -88,8 +88,7 @@ public class VistaWantedIn extends JPanel {
         panelContenido.add(labelEspecialidad);
 
         comboEspecialidad.setFont(Estilo.fuenteTexto(Font.PLAIN, 13));
-        comboEspecialidad.setBackground(Estilo.PANEL);
-        comboEspecialidad.setForeground(Estilo.TEXTO);
+        Estilo.aplicarColoresSelector(comboEspecialidad, Estilo.PANEL);
         comboEspecialidad.setBounds(106, 16, 132, 32);
         panelContenido.add(comboEspecialidad);
 
