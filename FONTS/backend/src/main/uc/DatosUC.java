@@ -653,6 +653,13 @@ public class DatosUC {
                 throw errorFila(CtrlPersistencia.PLANTILLAS, f, e);
             }
         }
+        for (Map.Entry<String, Map<TRol, Integer>> p : plantillas.entrySet()) {
+            try {
+                Mision.validarPlantilla(p.getValue());
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("Seccion " + CtrlPersistencia.PLANTILLAS + ", mision " + p.getKey() + ": " + e.getMessage(), e);
+            }
+        }
 
         for (String[] f : filas(datos, CtrlPersistencia.MISIONES)) {
             try {

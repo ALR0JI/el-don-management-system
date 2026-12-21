@@ -52,23 +52,7 @@ public class Mision{
             throw new IllegalArgumentException("La duracion de la mision ha de ser mayor que 0.");   
         }
 
-        if(plantilla == null || plantilla.isEmpty()){
-            throw new IllegalArgumentException("La plantilla de la mision no puede estar vacia.");   
-        }
-
-        boolean tieneConductor = false;
-        for (Map.Entry<TRol, Integer> entry : plantilla.entrySet()) {
-            if (entry.getValue() == null || entry.getValue() <= 0) {
-                throw new IllegalArgumentException("Todas las cantidades de la plantilla han de ser mayores que 0.");
-            }
-            if (entry.getKey() == TRol.CONDUCTOR) {
-                tieneConductor = true;
-            }
-        }
-
-        if(!tieneConductor){
-            throw new IllegalArgumentException("Todas las plantillas han de tener un conductor.");
-        }
+        validarPlantilla(plantilla);
 
         this.nombreClave = nombreClave;
         this.ubicacion = ubicacion;
@@ -601,6 +585,32 @@ public class Mision{
             }
         }
         return faltante;
+    }
+
+    /**
+     * Comprueba que una plantilla de roles es válida para una misión.
+     *
+     * @param plantilla cantidad de secuaces que pide la plantilla por cada rol
+     * @throws IllegalArgumentException si la plantilla es nula, está vacía, tiene cantidades no positivas o no incluye el rol CONDUCTOR
+     */
+    public static void validarPlantilla(Map<TRol, Integer> plantilla) {
+        if(plantilla == null || plantilla.isEmpty()){
+            throw new IllegalArgumentException("La plantilla de la mision no puede estar vacia");
+        }
+
+        boolean tieneConductor = false;
+        for (Map.Entry<TRol, Integer> entry : plantilla.entrySet()) {
+            if (entry.getValue() == null || entry.getValue() <= 0) {
+                throw new IllegalArgumentException("Todas las cantidades de la plantilla han de ser mayores que 0");
+            }
+            if (entry.getKey() == TRol.CONDUCTOR) {
+                tieneConductor = true;
+            }
+        }
+
+        if(!tieneConductor){
+            throw new IllegalArgumentException("Todas las plantillas han de tener un conductor");
+        }
     }
 
     /**

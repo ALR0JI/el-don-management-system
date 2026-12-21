@@ -104,16 +104,20 @@ public final class Estilo {
         boton.setFocusPainted(false);
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-        //Cambia de color al pasar el raton por encima
+        //Cambia de color al pasar el raton por encima, solo si esta activo para no pisar el color de desactivado
         boton.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent event) {
-                boton.setBackground(colorEncima);
+                if (boton.isEnabled()) {
+                    boton.setBackground(colorEncima);
+                }
             }
 
             @Override
             public void mouseExited(MouseEvent event) {
-                boton.setBackground(colorNormal);
+                if (boton.isEnabled()) {
+                    boton.setBackground(colorNormal);
+                }
             }
         });
     }
